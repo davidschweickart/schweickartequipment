@@ -159,5 +159,33 @@
     "title": "Magnet World",
     "description": "Build an original scene with magnetic shapes on a snapping board.",
     "path": "projects/magnet-world"
+  },
+  {
+    "slug": "american-industrial-dependency",
+    "title": "American Industrial Dependency",
+    "division": "Industries",
+    "description": "Compare foreign ownership and overseas production across a fictional U.S. purchasing portfolio.",
+    "path": "projects/american-industrial-dependency"
+  },
+  {
+    "slug": "agent-performance-lab",
+    "title": "Agent Performance Lab",
+    "division": "Technologies",
+    "description": "Compare task accuracy, completion reliability, elapsed time and cost across agent runs.",
+    "path": "projects/agent-performance-lab"
+  },
+  {
+    "slug": "purchase-order-auditor",
+    "title": "Purchase Order Auditor",
+    "division": "Industries",
+    "description": "Reconcile invoice lines against ordered quantities, receipts and agreed prices.",
+    "path": "projects/purchase-order-auditor"
+  },
+  {
+    "slug": "industrial-economic-impact",
+    "title": "Industrial Economic Impact",
+    "division": "Industries",
+    "description": "Estimate sector costs from price changes, idle equipment and unrecovered production.",
+    "path": "projects/industrial-economic-impact"
   }
 ]

@@ -1,0 +1,51 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Agent Performance Lab</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:5vw 4vw;background:#f5f4ee;color:#103743;font:17px/1.55 system-ui}a{color:#086556}h1{font: bold clamp(33px,5vw,60px)/1.1 Georgia;letter-spacing:-.035em}textarea{background:white;border:1px solid #91aca6;padding:15px;width:100%;font:15px/1.65 monospace;border-radius:6px}button{background:#10434b;border:0;border-radius:5px;padding:11px 18px;color:white;font:bold 15px system-ui;cursor:pointer;margin:10px 6px 10px 0}h2{background:#103743;color:#c0efda;padding:20px;font-size:1.23rem}div{overflow:auto}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:11px;border-bottom:1px solid #dde6df;white-space:nowrap}th{background:#dfece5}small{display:block;margin:20px 0;color:#486366}</style><main><a href="../../index.html">← Schweickart Technologies / Project directory</a><h1>Agent Performance Lab</h1><p>Compare task accuracy, completion reliability, elapsed time and cost across agent runs.</p><label for="rows"><b>Run ID, agent, outcome (pass/fail/error), seconds, USD</b></label>
+<textarea id="rows" rows="5" spellcheck="false" wrap="off">01,Reviewer,pass,8,0.04
+02,Reviewer,error,12,0.02
+03,Sorter,fail,7,0.03
+04,Sorter,pass,5,0.02</textarea>
+<button id="go">Calculate</button><button id="reset">Restore sample</button><small>Fictional examples only · One row per line · No headers or commas inside values · Runs locally</small>
+<h2 id="result" aria-live="polite"></h2><div><table id="grid"></table></div><h3>How to read this</h3><p>Score comparable tasks against a fixed answer key before entry. A fail is a completed wrong answer. An error is an incomplete run. Accuracy excludes errors. Reliability is the completed share. All attempts contribute to elapsed time and cost. Reviewer completes half its tasks and answers its one completed task correctly. This tool evaluates entered results and never calls a model.</p></main>
+<script>
+function run(text){
+const width=5
+
+const check=x=>{if(!x)throw Error('Check column count, unique IDs and field formats. Use nonnegative numbers and the sample layout.')}
+const rows=text.trim().split(/\r?\n/).map(line=>line.split(',').map(x=>x.trim()))
+check(rows.length<=5000&&rows.every(row=>row.length===width&&row.every(Boolean)))
+const seen=new Set()
+function unique(key){check(!seen.has(key));seen.add(key)}
+function num(x,int=false){check(/^\d+(\.\d+)?$/.test(x)&&+x<=1e10&&(!int||Number.isInteger(+x)));return +x}
+function cents(x){check(/^\d+(\.\d{1,2})?$/.test(x));return Math.round(num(x)*100)}
+const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'})
+const pct=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—'
+const groups=new Map()
+for(const [id,name,state,s,c] of rows){
+ unique(id);check(['pass','fail','error'].includes(state))
+ const a=groups.get(name)||{n:0,p:0,e:0,t:0,c:0}
+ a.n++;a.p+=Number(state==='pass');a.e+=Number(state==='error');a.t+=num(s);a.c+=num(c);groups.set(name,a)
+}
+return [rows.length+' attempts · '+groups.size+' agents',['Agent','Attempts','Accuracy','Reliability','Mean seconds','Total cost','Cost per pass'],Array.from(groups,([name,a])=>[name,a.n,pct(a.p,a.n-a.e),pct(a.n-a.e,a.n),(a.t/a.n).toFixed(2),usd(a.c),a.p?usd(a.c/a.p):'—'])]
+}
+const field=document.getElementById('rows')
+const grid=document.getElementById('grid'),result=document.getElementById('result')
+function calculate(){
+ grid.replaceChildren()
+ try{
+ const [summary,labels,values]=run(field.value)
+ result.textContent=summary
+ for(const row of [labels,...values]){
+ const tr=grid.insertRow()
+ for(const value of row){
+ const cell=document.createElement(row===labels?'th':'td')
+ cell.textContent=value
+ tr.append(cell)
+ }
+ }
+ }catch(e){result.textContent=e.message}
+}
+field.oninput=()=>{grid.replaceChildren();result.textContent='Calculate to refresh results'}
+document.getElementById('go').onclick=calculate
+document.getElementById('reset').onclick=()=>{field.value=field.defaultValue;calculate()}
+calculate()
+</script></html>

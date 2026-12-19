@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.3.0
+
+- Added supplier ownership, agent benchmarking, order matching and sector cost scenarios.
+- Added regression checks for overlap, incomplete runs, quantity discrepancies and lost contribution.
+
 ## 0.2.0 · 2026-12-19
 
 - Added 20 standalone browser projects across five divisions and a searchable portfolio with an interactive valve shortage example.

@@ -2,7 +2,7 @@
 
 I’m [David Schweickart](https://davidschweickart.com). I’ve worked in logistics, commercial vehicles, heavy equipment and hydraulic components. These projects explore questions I’ve had to answer in those businesses, from checking a quoted price to finding the part that could stop several production lines.
 
-[Schweickart LLC on GitHub](https://github.com/Schweickart-LLC) · **[Open the live portfolio](https://davidschweickart.github.io/schweickartequipment/)** · [Download the portfolio](https://github.com/davidschweickart/schweickartequipment/archive/refs/heads/main.zip) · [Browse all 23 projects](#project-directory) · [Release notes](CHANGELOG.md)
+[Schweickart LLC on GitHub](https://github.com/Schweickart-LLC) · **[Open the live portfolio](https://davidschweickart.github.io/schweickartequipment/)** · [Download the portfolio](https://github.com/davidschweickart/schweickartequipment/archive/refs/heads/main.zip) · [Browse all 27 projects](#project-directory) · [Release notes](CHANGELOG.md)
 
 For offline use, extract the ZIP and open the top-level `index.html` in a browser. Search by task or filter by division. No installation, account or API key is required. Each project folder includes a guide and its own standalone HTML file.
 
@@ -25,6 +25,9 @@ For offline use, extract the ZIP and open the top-level `index.html` in a browse
 
 | Project | What to try | Demo |
 | --- | --- | --- |
+| [Industrial Economic Impact](projects/industrial-economic-impact/) | Estimate sector costs from price changes, idle equipment and unrecovered production. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/industrial-economic-impact/) |
+| [Purchase Order Auditor](projects/purchase-order-auditor/) | Reconcile invoice lines against ordered quantities, receipts and agreed prices. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/purchase-order-auditor/) |
+| [American Industrial Dependency](projects/american-industrial-dependency/) | Compare foreign ownership and overseas production across a fictional U.S. purchasing portfolio. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/american-industrial-dependency/) |
 | [Industrial Revenue Recovery](industrial-revenue-recovery/) | Check unit prices against an agreement and isolate overbilling from possible shortfalls. | [Run](https://davidschweickart.github.io/schweickartequipment/industrial-revenue-recovery/) |
 | [RFQ Intelligence](rfq-intelligence/) | Track open quotes, win rate by count and the value of awarded work. | [Run](https://davidschweickart.github.io/schweickartequipment/rfq-intelligence/) |
 | [Commercial Commitment Tracker](projects/commercial-commitment-tracker/) | Turn meeting notes into dated actions with a named owner. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/commercial-commitment-tracker/) |
@@ -66,6 +69,7 @@ For offline use, extract the ZIP and open the top-level `index.html` in a browse
 
 | Project | What to try | Demo |
 | --- | --- | --- |
+| [Agent Performance Lab](projects/agent-performance-lab/) | Compare task accuracy, completion reliability, elapsed time and cost across agent runs. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/agent-performance-lab/) |
 | [AI Agent Orchestration](projects/ai-agent-orchestration/) | Simulate a research workflow with dependencies, failure recovery and human approval. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/ai-agent-orchestration/) |
 | [Magnet World](projects/magnet-world/) | Build an original scene with magnetic shapes on a snapping board. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/magnet-world/) |
 
@@ -76,3 +80,4 @@ These are small demonstrations built from fictional examples, original artwork a
 The demos work locally. Only the optional live Federal Register search sends a query, after confirmation. Following an external link opens the publisher’s website. Local exports may contain the data you enter, including metadata in embedded files. Keep personal information and business records out of commits and public issues.
 
 [How to verify the demos](docs/verification.md) · [Data handling and reuse](docs/scope.md) · [Machine-readable catalog](catalog.json)
+

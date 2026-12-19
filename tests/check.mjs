@@ -55,4 +55,26 @@ assert.equal(atlas('eAtOn')[2][0][2],'Danfoss');
 assert.equal(atlas('Parker')[2].length,2);
 assert.equal(atlas('absent')[2].length,0);
 for(const row of atlas('')[2])assert.ok(scripts.get('projects/industrial-acquisition-research').includes(row[3]));
-console.log('Passed catalog, local links, inline script syntax and model checks for '+catalog.length+' projects.');
+function scenario(slug,expected){
+ const path='projects/'+slug;
+ const fn=model(path);
+ const sample=read(path+'/index.html').match(/<textarea[^>]*>([^<]+)</)[1];
+ assert.equal(fn(sample)[0],expected);
+ assert.throws(()=>fn(''));
+ assert.throws(()=>fn(sample+',extra'));
+ return fn;
+}
+const dependency=scenario('american-industrial-dependency','40.0% foreign-owned · 20.0% made abroad · 60.0% either');
+assert.match(dependency('Part,A,DE,DE,1')[0],/100.0% either/);
+assert.throws(()=>dependency('Part,A,DE,US,0'));
+const lab=scenario('agent-performance-lab','4 attempts · 2 agents');
+assert.equal(lab('1,A,error,5,1')[2][0][2],'—');
+assert.equal(lab('1,A,error,5,1\n2,A,pass,1,1')[2][0][6],'$2.00');
+assert.throws(()=>lab('1,A,error,5,1\n1,A,pass,1,1'));
+const audit=scenario('purchase-order-auditor','$200.00 above matched value · $30.00 below');
+assert.match(audit('A,2,2,1,2,2')[0],/^\$0.00 /);
+assert.throws(()=>audit('A,2,2,1,2,2.001'));
+const impact=scenario('industrial-economic-impact','$10,000.00 estimated incremental cost');
+assert.throws(()=>impact('A,10,2,2,-1,1,2'));
+assert.equal(impact('A,10,2,0,0,0,0')[2][0][1],'$0.20');
+console.log('Passed catalog, links, script syntax and model checks for '+catalog.length+' projects.');
