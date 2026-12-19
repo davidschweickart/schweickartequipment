@@ -35,19 +35,10 @@ article p,footer{color:#405966}footer{border-top:1px solid #c7d8d7;padding:28px 
 :focus-visible{outline:3px solid #e29640;outline-offset:3px}
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:26px;padding:30px 0}.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}aside,article{padding:18px}.labels{font-size:.82rem}nav{gap:9px}input[type=search]{width:100%}main{padding-top:24px}}
-</style></head>
+.intro{width:min(1180px,92%);margin:auto;padding:44px 0 60px}.intro h1{font:600 clamp(40px,6vw,78px)/1.05 Georgia;margin:14px 0}.intro>p{margin-bottom:38px;font-size:1.15rem}.intro small{color:#a1dfce}.app{background:#f7faf6;color:#123041;border-top:6px solid #4ebd9e;padding:26px;border-radius:7px;text-decoration:none;display:flex;flex-direction:column}.app small,.app b{color:#065e52}.app b{margin-top:auto}.app:hover{background:#e6f4ed}.app h2{font-size:1.55rem;margin:24px 0 0;line-height:1.2}summary{font-weight:bold;cursor:pointer;padding:16px 0}#catalog{margin-bottom:36px}</style></head>
 <body>
-<header><nav><b>Schweickart LLC</b><div><a href="#catalog">Projects</a><a href="https://davidschweickart.com">David Schweickart</a><a href="https://github.com/davidschweickart/schweickartequipment">GitHub</a></div></nav>
-<div class="hero"><section><small>Industrial tools &amp; research</small><h1>What does a missing part cost?</h1>
-<p>Follow a supply interruption from the purchase order to the factory floor. Explore 27 browser demos for people who sell, build and operate equipment.</p><a style="display:inline-block;padding:12px 16px;background:#a0ecd3;color:#092733;font-weight:700;border-radius:5px" href="intelligence/index.html">Open American Industrial Intelligence →</a></section>
-<aside><small>Try a 10-day outage · Fictional plant</small>
-<h2>One valve per assembly</h2><p>A supplier misses 600 valves. A backup source delivers 280. How many assemblies are still at risk?</p>
-<div class="track" aria-hidden="true"><i style="flex:280"></i><i id="used" style="flex:240"></i><i id="short" style="flex:80"></i></div>
-<div class="labels"><span>280 backup</span><span id="stockUsed">240 from stock</span><span aria-live="polite" id="gap">80 at risk</span></div>
-<div class="measure"><label for="stock">Opening inventory</label><b id="count">240 valves</b></div>
-<input type="range" min="0" max="400" value="240" step="10" id="stock">
-<a href="projects/supply-chain-exposure/index.html">Explore the daily supply model</a></aside></div></header>
-<main id="catalog"><div class="bar"><h2>Projects <small aria-live="polite" id="total">27</small></h2><input type="search" id="search" aria-label="Search projects" placeholder="Search projects"></div>
+<header><nav><b>Schweickart LLC</b><div><a href="#catalog">Supporting tools</a><a href="https://davidschweickart.com">David Schweickart</a><a href="https://github.com/davidschweickart/schweickartequipment">GitHub</a></div></nav>
+<div class="intro"><small>Schweickart LLC &nbsp; / &nbsp; Industrial applications</small><h1>From supplier to invoice</h1><p>Find the source behind a part, check what was billed, or build a company brief.</p><div class="grid"><a class="app" href="intelligence/index.html"><small>01 / Operations</small><h2>American Industrial Intelligence</h2><p>Look up ownership changes and compare manufacturing footprints. Export source records or test exposure by parent company.</p><b>Open application →</b></a><a class="app" href="apps/recovery/index.html"><small>02 / Finance</small><h2>Commercial Revenue Recovery</h2><p>Match three CSV files and review price changes, deductions, duplicate charges and past-due balances. Files stay on this device.</p><b>Open application →</b></a><a class="app" href="apps/research/index.html"><small>03 / Research</small><h2>Industrial Research Agent</h2><p>Investigate a company or component. Trace ownership leads, check government notices and export a brief with source links and research gaps.</p><b>Open application →</b></a></div></div></header><main><details id="catalog"><summary>Supporting tools &amp; earlier examples · 27 projects</summary><div class="bar"><h2>Projects <small aria-live="polite" id="total">27</small></h2><input type="search" id="search" aria-label="Search projects" placeholder="Search projects"></div>
 <div class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Industries</button><button aria-pressed="false">Equipment</button><button aria-pressed="false">Logistics</button><button aria-pressed="false">Media</button><button aria-pressed="false">Technologies</button></div>
 <div class="grid"><article data-division="Industries"><small>Industries</small><h3><a href="industrial-revenue-recovery/index.html">Industrial Revenue Recovery</a></h3><p>Check unit prices against an agreement and isolate overbilling from possible shortfalls.</p></article>
 <article data-division="Industries"><small>Industries</small><h3><a href="projects/supply-chain-exposure/index.html">Supply Chain Exposure</a></h3><p>Test how far safety stock and a backup supplier can cover a plant outage.</p></article>
@@ -76,18 +67,12 @@ article p,footer{color:#405966}footer{border-top:1px solid #c7d8d7;padding:28px 
 <article data-division="Industries"><small>Industries</small><h3><a href="projects/purchase-order-auditor/index.html">Purchase Order Auditor</a></h3><p>Reconcile invoice lines against ordered quantities, receipts and agreed prices.</p></article>
 <article data-division="Industries"><small>Industries</small><h3><a href="projects/industrial-economic-impact/index.html">Industrial Economic Impact</a></h3><p>Estimate sector costs from price changes, idle equipment and unrecovered production.</p></article>
 </div><p hidden id="none">No projects match. Clear the search or choose another division.</p>
-</main>
-<footer><p>Public demonstrations by David Schweickart. Use sample data. The Federal Register Monitor offers an optional live search. External source links open the publisher’s website.</p><a href="https://github.com/davidschweickart/schweickartequipment">Source and documentation</a></footer>
+</details></main>
+<footer><p>By David Schweickart. Live research searches send public terms to Wikidata and the Federal Register. External source links open the publisher’s website.</p><a href="https://github.com/davidschweickart/schweickartequipment">Source and documentation</a></footer>
 <script>
 const get=id=>document.getElementById(id);
-get('stock').oninput=()=>{
- const n=Number(get('stock').value),used=Math.min(320,n);
- get('used').style.flex=String(used);
- get('short').style.flex=String(320-used);
- get('count').textContent=n+' valves';
- get('stockUsed').textContent=used+' from stock';
- get('gap').textContent=(320-used)+' at risk';
-};
+function openCatalog(){if(location.hash==='#catalog')get('catalog').open=true}
+window.addEventListener('hashchange',openCatalog);openCatalog()
 let group='All';
 const buttons=document.querySelectorAll('.filters button');
 function filter(){
@@ -105,5 +90,5 @@ buttons.forEach(btn=>btn.onclick=()=>{
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));filter();
 });
 get('search').oninput=filter;
-window.addEventListener('pageshow',()=>{filter();get('stock').oninput()});
+window.addEventListener('pageshow',()=>{filter()});
 </script></body></html>

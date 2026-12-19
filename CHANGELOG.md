@@ -1,5 +1,10 @@
 # Release notes
 
+## Industrial applications · 2026-12-19
+
+- Consolidated company records, invoice review and research into three applications. Preserved prior tools, with the earlier dashboard at intelligence/scenarios.html.
+- Added local CSV processing, printable and downloadable findings, and user-initiated live research.
+
 ## 0.4.0 · 2026-12-19
 
 - Added the industrial intelligence dashboard, eight source records and five interactive field guides.

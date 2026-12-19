@@ -4,6 +4,8 @@ The public collection contains educational demonstrations. Use the fictional exa
 
 ## Working locally
 
+See the [application guide](../apps/README.md) for commercial input limits and optional network queries.
+
 - Use exported records only where the people and organizations involved have authorized sharing. A saved story can include original image and recording metadata.
 - Public records and archival links have their own terms. Check the source for reuse conditions.
 - The Federal Register Monitor is an on-demand search. It sends the entered words to FederalRegister.gov when you confirm a live search. Use public keywords. It does not run scheduled jobs.

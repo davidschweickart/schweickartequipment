@@ -5,21 +5,13 @@ I’m [David Schweickart](https://davidschweickart.com). I’ve worked in logist
 
 [Schweickart LLC on GitHub](https://github.com/Schweickart-LLC) · **[Open the live portfolio](https://davidschweickart.github.io/schweickartequipment/)** · [Download the portfolio](https://github.com/davidschweickart/schweickartequipment/archive/refs/heads/main.zip) · [Browse all 27 projects](#project-directory) · [Release notes](CHANGELOG.md)
 
-For offline use, extract the ZIP and open the top-level `index.html` in a browser. Search by task or filter by division. No installation, account or API key is required. Each project folder includes a guide and its own standalone HTML file.
+## Applications
 
-[![Example of a ten-day interruption. Of 600 valves due, a backup supplies 280 and stock covers 240, leaving a shortage of 80.](docs/outage.svg)](projects/supply-chain-exposure/)
+- **[American Industrial Intelligence](https://davidschweickart.github.io/schweickartequipment/intelligence/)** — Look up ownership changes and compare manufacturing footprints. Export source records or test exposure by parent company.
+- **[Commercial Revenue Recovery](https://davidschweickart.github.io/schweickartequipment/apps/recovery/)** — Match three CSV files and review price changes, deductions, duplicate charges and past-due balances. Files stay on this device.
+- **[Industrial Research Agent](https://davidschweickart.github.io/schweickartequipment/apps/research/)** — Investigate a company or component. Trace ownership leads, check government notices and export a brief with source links and research gaps.
 
-## [American Industrial Intelligence Dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/)
-
-Browse dated primary records and model a supply interruption. Start with one of five interactive field guides.
-
-- [American Industrial Dependency](https://davidschweickart.github.io/schweickartequipment/projects/american-industrial-dependency/) — Where is the part made?
-- [Industrial Revenue Recovery](https://davidschweickart.github.io/schweickartequipment/industrial-revenue-recovery/) — Which price needs review?
-- [AI Agents & Automation](https://davidschweickart.github.io/schweickartequipment/projects/ai-agent-orchestration/) — What should run again after review?
-- [Supply Chain Exposure](https://davidschweickart.github.io/schweickartequipment/projects/supply-chain-exposure/) — When does the line stop?
-- [Industrial Economic Impact](https://davidschweickart.github.io/schweickartequipment/projects/industrial-economic-impact/) — What does a disruption cost?
-
-[Read the case studies](docs/field-notes.md) · [Contribute a public example](CONTRIBUTING.md) · [Report an issue privately](SECURITY.md)
+[Read the methodology and import specifications](apps/README.md). For offline work, extract the entire ZIP and open index.html in a browser. Keep the folders together. Public API searches require connectivity.
 
 ## Project boards
 
@@ -27,18 +19,9 @@ See which tools are available and what’s proposed next.
 
 [Industrial Intelligence & Research](https://github.com/orgs/Schweickart-LLC/projects/1) · [AI Agents & Automation](https://github.com/orgs/Schweickart-LLC/projects/2) · [Commercial & Financial Tools](https://github.com/orgs/Schweickart-LLC/projects/3) · [Equipment & Logistics](https://github.com/orgs/Schweickart-LLC/projects/4) · [Media & Creative Technology](https://github.com/orgs/Schweickart-LLC/projects/5)
 
-## Six places to start
-
-| Question | Project guide | Standalone repository |
-| --- | --- | --- |
-| Are we billing the agreed price? | [Industrial Revenue Recovery](industrial-revenue-recovery/) | [Source](https://github.com/Schweickart-LLC/industrial-revenue-recovery) |
-| How long can we keep building if deliveries stop? | [Supply Chain Exposure](projects/supply-chain-exposure/) | [Source](https://github.com/Schweickart-LLC/supply-chain-exposure) |
-| Who acquired a particular business? | [Industrial Ownership Atlas](industrial-ownership-atlas/) | [Source](https://github.com/Schweickart-LLC/industrial-ownership-atlas) |
-| Which requests for quotation became orders? | [RFQ Intelligence](rfq-intelligence/) | [Source](https://github.com/Schweickart-LLC/rfq-intelligence) |
-| Would a rental cost less than waiting for repairs? | [Equipment Downtime Impact](projects/equipment-downtime-impact/) | [Source](https://github.com/Schweickart-LLC/equipment-downtime-impact) |
-| How does fuel used while stationary affect truck cost? | [Vocational Fleet Economics](projects/vocational-fleet-economics/) | [Source](https://github.com/Schweickart-LLC/vocational-fleet-economics) |
-
 ## Project directory
+
+These 27 supporting examples remain available at their original addresses. Start with the three applications above for complete workflows.
 
 ### Schweickart Industries
 
@@ -96,7 +79,7 @@ See which tools are available and what’s proposed next.
 
 These are small demonstrations built from fictional examples, original artwork and public sources. A transaction announcement documents an event at a point in time. A scenario result depends on the inputs. Neither establishes a real supplier’s current risk or pricing.
 
-The demos work locally. Only the optional live Federal Register search sends a query, after confirmation. Following an external link opens the publisher’s website. Local exports may contain the data you enter, including metadata in embedded files. Keep personal information and business records out of commits and public issues.
+The demos work locally. Optional public searches send entered terms to the Federal Register and Wikidata. Following an external link opens the publisher’s website. Local exports may contain the data you enter, including metadata in embedded files. Keep personal information and business records out of commits and public issues.
 
 [How to verify the demos](docs/verification.md) · [Data handling and reuse](docs/scope.md) · [Machine-readable catalog](catalog.json)
 
