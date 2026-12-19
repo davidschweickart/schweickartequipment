@@ -8,6 +8,12 @@ For offline use, extract the ZIP and open the top-level `index.html` in a browse
 
 [![Example of a ten-day interruption. Of 600 valves due, a backup supplies 280 and stock covers 240, leaving a shortage of 80.](docs/outage.svg)](projects/supply-chain-exposure/)
 
+## Project boards
+
+See which tools are available and what’s proposed next.
+
+[Industrial Intelligence & Research](https://github.com/orgs/Schweickart-LLC/projects/1) · [AI Agents & Automation](https://github.com/orgs/Schweickart-LLC/projects/2) · [Commercial & Financial Tools](https://github.com/orgs/Schweickart-LLC/projects/3) · [Equipment & Logistics](https://github.com/orgs/Schweickart-LLC/projects/4) · [Media & Creative Technology](https://github.com/orgs/Schweickart-LLC/projects/5)
+
 ## Six places to start
 
 | Question | Project guide | Standalone repository |
