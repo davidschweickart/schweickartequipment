@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; media-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>American Industrial History | Schweickart Media</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#122c3b;--sea:#00665f;--soft:#e0eee9;--line:#cdd7d4;--bg:#f7f5ee}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(1100px,92%);margin:auto}
+header{background:var(--ink);color:white;border-bottom:4px solid #46bfa8}
+nav{display:flex;gap:1em;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:1em 0}
+nav a{color:#d9f8ef;font-size:.9rem}
+a{color:var(--sea);text-underline-offset:.18em}
+b,.tag{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:750}
+.tag{color:var(--sea)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.1;text-wrap:balance;margin:.25em 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,4.5rem);letter-spacing:-.045em;margin-top:.65em}
+h2{font-size:1.85rem}
+h3{font-size:1.35rem}
+p{margin:.7em 0}
+.intro{max-width:68ch;font-size:1.1rem;margin-bottom:1.6rem}
+.panel{padding:clamp(1rem,3vw,2rem);background:white;border:1px solid var(--line);border-radius:6px;min-width:0;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:1.25rem}
+.tools{display:flex;align-items:center;gap:.65em;flex-wrap:wrap}
+label{display:block;font-size:.9rem;font-weight:650;margin-bottom:1rem}
+input,textarea,button{font:inherit;border:1px solid #889c9d;border-radius:4px;padding:.65rem .8rem;color:inherit;background:white;max-width:100%}
+input,textarea{display:block;width:100%;font-size:1rem;font-weight:400;margin:.25rem 0}
+textarea{resize:vertical;min-height:5rem}
+button{cursor:pointer;font-size:.95rem;font-weight:600;min-height:44px}
+button:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+button.primary:hover{background:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #c4671b;outline-offset:3px}
+small,footer,.quiet{font-size:.875rem;color:#45606a}
+footer{padding:1.35rem 0 2.4rem;border-top:1px solid var(--line);margin-top:2rem}
+@media(max-width:720px){.cols{grid-template-columns:1fr}}
+#filter{margin-bottom:1rem}
+#filter label{margin:0;flex:1 1 220px}
+#filter input{margin:0}
+#events{display:grid;gap:1rem}
+#events article{display:grid;grid-template-columns:8rem 1fr;gap:1rem;border-left:5px solid var(--sea)}
+.year{font:2.6rem/1 Georgia,serif;letter-spacing:-.05em}
+.prompt{background:var(--soft);padding:.7rem 1rem}
+summary{cursor:pointer;color:var(--sea);font-weight:600}
+@media(max-width:580px){#events article{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav><b>Schweickart Media</b><a href="../../index.html">← Portfolio</a></nav></header>
+<main>
+<h1>American Industrial History</h1>
+<p class="intro">Follow six turning points in how Americans made goods, moved freight and powered factories. Start with a question or follow a thread through the records.</p>
+<noscript>Enable JavaScript to use this project.</noscript>
+
+<div class="tools" id="filter">
+<label><input type="search" id="query" placeholder="Search records" aria-label="Search records"></label>
+<button aria-pressed="true">All</button>
+<button aria-pressed="false">Production</button>
+<button aria-pressed="false">Freight</button>
+<button aria-pressed="false">Power</button>
+</div>
+<div class="tools"><span id="count" role="status"></span><button id="reset">Clear filters</button></div>
+<br>
+<section id="events" aria-label="Timeline"></section>
+<script>
+const events=[
+ [1794,'Production','The cotton gin and the cost of output',
+ 'Eli Whitney patented a way to separate seeds from short-staple cotton. The machine sped up processing. As cotton grew more profitable, plantation owners expanded cultivation and forced more enslaved people to work the fields.',
+ 'Which work did the machine remove, and whose work increased?',
+ 'Patent for Cotton Gin','patent-for-cotton-gin'],
+ [1862,'Freight','Land and loans for a rail corridor',
+ 'The Pacific Railway Act backed a railroad and telegraph link from the Missouri River toward the Pacific. Federal land grants and loans helped finance a route that private investors had been reluctant to build alone.',
+ 'How would access to a rail line affect where a manufacturer built a plant?',
+ 'Pacific Railway Act','pacific-railway-act'],
+ [1880,'Power','An electric lamp built to last',
+ 'Thomas Edison secured a patent for improvements to incandescent lighting. A carbon filament helped make the lamp practical for regular use.',
+ 'What else would a factory need to switch its lighting to electricity?',
+ 'Edison’s light bulb patent application','thomas-edisons-patent-application-for-the-light-bulb'],
+ [1887,'Freight','Rail rates face federal oversight',
+ 'Large shippers could obtain rebates that small farmers struggled to secure. Congress created the Interstate Commerce Commission to oversee railroad practices.',
+ 'How would two suppliers with the same production costs compete under different freight rates?',
+ 'Interstate Commerce Act','interstate-commerce-act'],
+ [1933,'Power','A river becomes a power network',
+ 'Congress established the Tennessee Valley Authority. Dam projects served power generation, navigation and flood control. The reservoirs also displaced communities.',
+ 'Whose costs might be missing from a factory’s electricity bill?',
+ 'Tennessee Valley Authority Act','tennessee-valley-authority-act'],
+ [1956,'Freight','Building the Interstate network',
+ 'The Federal-Aid Highway Act of 1956 financed construction of a national network of Interstate highways. The project built on earlier plans for long-distance corridors.',
+ 'When might a shipper pay more per mile for a truck that goes directly to a customer?',
+ 'National Interstate and Defense Highways Act','national-interstate-and-defense-highways-act']
+];
+const $=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll('#filter button')];
+function draw(){
+ const term=$('query').value.trim().toLowerCase();
+ const topic=buttons.find(b=>b.getAttribute('aria-pressed')==='true').textContent;
+ const rows=events.filter(r=>(topic==='All'||topic===r[1])&&r.join(' ').toLowerCase().includes(term));
+ $('count').textContent=rows.length+' of '+events.length+' records';
+ $('events').replaceChildren();
+ for(const [year,category,title,summary,prompt,source,path] of rows){
+  const card=document.createElement('article');
+  card.className='panel';
+  // All markup values come from the fixed records above.
+  card.innerHTML='<div class="year">'+year+'</div><div><div class="tag">'+category+'</div><h2>'+title+'</h2><p>'+summary+'</p><details><summary>Question for discussion</summary><p class="prompt">'+prompt+'</p></details><p><a target="_blank" rel="noopener noreferrer" href="https://www.archives.gov/milestone-documents/'+path+'">'+source+' ↗</a></p></div>';
+  $('events').append(card);
+ }
+ if(!rows.length)$('events').textContent='No matching records. Try a different term or clear the filters.';
+}
+buttons.forEach(b=>b.onclick=()=>{buttons.forEach(c=>c.setAttribute('aria-pressed',String(b===c))); draw()});
+$('query').oninput=draw;
+$('reset').onclick=()=>{$('query').value='';buttons[0].click()};
+draw();
+</script>
+
+</main>
+<footer>Selected records from the U.S. National Archives. Each entry summarizes the record and its historical context. Questions are editorial prompts. Links open the archive online.</footer>
+</body>
+</html>

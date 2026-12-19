@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Federal Register Monitor | Schweickart Industries</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#112c40;--teal:#08695f;--cream:#faf7ef;--line:#d7dedc;--muted:#4b626c}
+body{margin:0;background:var(--cream);font:1rem/1.55 system-ui,sans-serif;color:var(--navy);overflow-wrap:anywhere}
+header{background:var(--navy);color:white;border-bottom:5px solid #1b9082}
+main,nav{width:min(1120px,92%);margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav{padding:18px 0}
+nav a{color:#d8f6ee}a{color:var(--teal);text-underline-offset:3px}
+main{padding:clamp(24px,4vw,52px) 0 56px}
+small,.muted,footer{color:var(--muted);font-size:.92rem}
+.kicker{font-size:.8rem;font-weight:750;color:var(--teal);letter-spacing:.12em;text-transform:uppercase}
+h1{font:normal clamp(2.2rem,5vw,3.6rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.25em 0}
+h2{font-size:1.15rem;line-height:1.3;margin:0 0 14px}h3{font-size:1.03rem;margin:4px 0}
+p{margin:.55em 0}.deck{max-width:72ch;font-size:1.07rem;color:var(--muted);margin-bottom:26px}
+.box,article{border:1px solid var(--line);border-radius:10px;background:white;padding:clamp(16px,2.6vw,26px)}
+article{margin-top:12px;padding:18px}
+.split,.pair,.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.split{grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:start}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat{border-radius:8px;color:white;background:var(--navy);padding:17px}
+.stat:first-child{background:var(--teal)}
+.stat strong{font-size:clamp(1.3rem,3vw,1.85rem);display:block;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat span{font-size:.91rem;color:#e1f4f0}
+label{display:block;font-size:.92rem;font-weight:640;margin:0 0 12px}
+input,select,button{padding:10px 12px;border:1px solid #82949d;border-radius:6px;background:white;color:inherit;font:400 1rem/1.4 system-ui,sans-serif;width:100%;min-width:0}
+input,select{margin:5px 0 0}input[type=checkbox]{width:1.15rem;height:1.15rem;vertical-align:middle;accent-color:var(--teal);margin:0 4px 0 0}
+button{width:auto;background:var(--teal);color:white;border-color:var(--teal);font-weight:650;cursor:pointer}
+button:hover{background:var(--navy);color:white}button:disabled{opacity:.6;cursor:wait}
+.light{background:white;color:var(--teal)}
+:focus-visible{outline:3px solid #d57b12;outline-offset:3px}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:26px}
+.badge{background:#e3f4ef;color:#15594f;padding:4px 9px;font-weight:700;border-radius:6px;font-size:.83rem}
+.alert{background:#fff0db;color:#80380e}
+.money{font-variant-numeric:tabular-nums}
+.rule{border-bottom:1px solid var(--line);padding:11px 0}
+.track{height:10px;border-radius:3px;background:#edf1ef;overflow:hidden;margin:7px 0 14px}
+.track div{background:var(--teal);height:100%}
+[hidden]{display:none!important}
+@media(max-width:760px){.split,.stats{grid-template-columns:1fr}.stat{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;padding:14px}.pair{grid-template-columns:1fr;gap:0}.row>*{max-width:100%}}
+</style>
+</head>
+<body>
+<header><nav><strong>Schweickart Industries</strong><a href="../../index.html">← All projects</a></nav></header>
+<main>
+<div class="kicker">Trade intelligence  /  Document search</div>
+<h1>Federal Register Monitor</h1>
+<p class="deck">Find recent notices, proposed rules and final rules that mention an industry or part. Search on demand, then narrow the returned titles for review.</p>
+
+<form class="box" id="query">
+<label>Public search terms<input type="search" maxlength="140" required id="term" value="hydraulic equipment" autocomplete="off" spellcheck="false"></label>
+<label><input type="checkbox" id="consent" required> Send this search to FederalRegister.gov. Use only public keywords.</label>
+<div class="row"><button id="search">Search live documents</button><button type="button" class="light" id="reset">Show fictional examples</button></div>
+<p class="muted">One request per search, up to 20 newest matches. No background alerts. The filter below works offline.</p>
+</form>
+<section aria-label="Search results">
+<div class="stats">
+<div class="stat"><strong id="mode">Example</strong><span>Data source</span></div>
+<div class="stat"><strong id="total">3</strong><span>Source matches</span></div>
+<div class="stat"><strong id="shown">3</strong><span>Displayed here</span></div>
+</div>
+<div id="status" role="status"></div>
+<p id="backup" hidden><a id="direct" target="_blank" rel="noopener noreferrer">Open the same search as JSON on FederalRegister.gov ↗</a></p>
+<div class="pair" style="margin-top:18px">
+<label>Filter titles on this page<input id="filter" type="search" placeholder="e.g. steel"></label>
+<label>Document type<select id="type"><option value="">All types</option><option>Rule</option><option>Proposed Rule</option><option>Notice</option><option>Presidential Document</option></select></label>
+</div>
+<div id="list"></div>
+</section>
+<footer>Use the results to identify documents for review. Verify dates, scope and requirements against the official edition before acting. <a href="https://www.federalregister.gov/developers/documentation/api/v1" target="_blank" rel="noopener noreferrer">Federal Register API documentation ↗</a></footer>
+
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function node(tag,text,style=''){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=style;
+  return el;
+}
+
+const examples=[
+  {type:'Notice',title:'Public input on steel valve supply chains',agencies:[{name:'Example manufacturing office'}]},
+  {type:'Proposed Rule',title:'Proposed reporting changes for imported hydraulic equipment',agencies:[{name:'Sample trade bureau'}]},
+  {type:'Rule',title:'Updated terminology for industrial pump testing',agencies:[{name:'Illustrative standards office'}]}
+];
+let records=[], source='', request=null;
+function display(){
+  const term=$('filter').value.toLowerCase().trim();
+  const kind=$('type').value;
+  const subset=records.filter(item=>(!kind||item.type===kind)&&item.title.toLowerCase().includes(term));
+  $('shown').textContent=subset.length;
+  $('list').replaceChildren();
+  if(!subset.length && source) $('list').append(node('p',records.length?'No titles match these filters.':'No documents returned.'));
+  for(const item of subset){
+    const row=node('article','');
+    const agency=(Array.isArray(item.agencies)?item.agencies:[]).map(a=>a?.name).filter(Boolean).join(' · ');
+    row.append(node('span',item.type||'Document','badge'),node('h3',item.title),
+      node('p',[item.publication_date,agency,item.document_number].filter(Boolean).join(' · '),'muted'));
+    if(source==='Live'&&typeof item.html_url==='string'){
+      try{
+        const url=new URL(item.html_url);
+        if(url.origin==='https://www.federalregister.gov'&&url.pathname.startsWith('/documents/')){
+          const link=node('a','Review document ↗');
+          link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
+          row.append(link);
+        }
+      }catch{}
+    }
+    $('list').append(row);
+  }
+}
+function update(mode,count,items,message){
+  records=items;source=mode;
+  $('mode').textContent=mode||'—';
+  $('total').textContent=typeof count==='number'?count.toLocaleString('en-US'):'—';
+  $('status').textContent=message;
+  $('filter').value='';$('type').value='';
+  display();
+}
+function clearConsent(){ $('consent').checked=false; }
+function sample(){
+  if(request)request.abort();
+  request=null;
+  $('search').disabled=false;
+  $('backup').hidden=true;
+  clearConsent();
+  update('Example',examples.length,examples,'Fictional examples for practice. These are not government publications.');
+}
+$('term').oninput=clearConsent;
+$('filter').oninput=display;
+$('type').onchange=display;
+$('reset').onclick=sample;
+$('query').onsubmit=async event=>{
+  event.preventDefault();
+  const term=$('term').value.trim();
+  if(!term||!$('consent').checked||request){
+    if(!term)$('term').focus();
+    return;
+  }
+  clearConsent();
+  const endpoint=new URL('https://www.federalregister.gov/api/v1/documents.json');
+  endpoint.searchParams.set('conditions[term]',term);
+  endpoint.searchParams.set('per_page','20');
+  endpoint.searchParams.set('order','newest');
+  const current=new AbortController();
+  request=current;
+  const timer=setTimeout(()=>current.abort(),15000);
+  $('search').disabled=true;
+  $('backup').hidden=true;
+  update('',null,[],'Searching FederalRegister.gov for “'+term+'”…');
+  try{
+    const response=await fetch(endpoint,{signal:current.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+    if(!response.ok)throw Error();
+    const result=await response.json();
+    if(!Array.isArray(result.results)||!result.results.every(item=>typeof item?.title==='string'))throw Error();
+    if(request===current)update('Live',result.count??result.results.length,result.results.slice(0,20),'Newest results for “'+term+'” · retrieved '+new Date().toLocaleString());
+  }catch{
+    if(request===current){
+      update('',null,[],'Search unavailable for “'+term+'”. The network, browser or service may have blocked the request. Retry or open the source directly.');
+      $('direct').href=endpoint.href;
+      $('backup').hidden=false;
+    }
+  }finally{
+    clearTimeout(timer);
+    if(request===current){request=null;$('search').disabled=false;}
+  }
+};
+sample();
+
+</script>
+</body>
+</html>

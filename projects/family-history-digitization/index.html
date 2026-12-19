@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Archive Record Builder | Schweickart Media</title>
+<style>
+:root{color-scheme:light;--ink:#102e3f;--deep:#153b4c;--teal:#076f69;--line:#cbd6d1;--sun:#ffc267;--cream:#f6f4eb;--mist:#e2efea}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--ink);color:white}header div,main,footer{width:min(1180px,92%);margin:auto}
+header div{min-height:64px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+header a{color:inherit;font-size:.9rem;text-underline-offset:5px}header strong{font-family:Georgia,serif;font-size:1.25rem;line-height:1.1}
+header strong:before{content:"";display:inline-block;background:var(--sun);width:9px;height:16px;margin-right:9px}
+main{padding-top:clamp(24px,4vw,52px)}h1,h2,p{margin:0}
+h1{font:normal clamp(2.4rem,5vw,4.4rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:7px 0 12px}
+h2{font-size:1.25rem;line-height:1.35}p{max-width:68ch}.tag{color:var(--teal);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.15em}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(315px,1fr);align-items:start;gap:22px;margin-top:28px}
+.card{min-width:0;padding:clamp(16px,2vw,24px);background:white;border:1px solid var(--line);border-radius:14px}
+.stack{display:grid;gap:15px}.stack>*{min-width:0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>*{flex:auto}.sub,footer{font-size:.87rem;color:#415966}footer{margin-top:30px;padding:18px 0 36px;border-top:1px solid var(--line)}
+button,input,select,textarea{font:inherit;min-height:44px;border:1px solid #94aaa9;border-radius:7px;background:white;color:inherit;padding:9px 12px;max-width:100%}
+button{cursor:pointer;font-weight:650}button[disabled]{opacity:.5;cursor:default}button:hover:enabled{background:var(--mist)}
+button.primary,button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}button.primary:hover:enabled,button[aria-pressed=true]:hover{background:#045751}
+:focus-visible{outline:3px solid #c3670a;outline-offset:3px}
+label{display:block;font-weight:650;font-size:.93rem}label>:is(input,select,textarea){display:block;width:100%;margin-top:5px;font-weight:400;font-size:1rem}
+textarea{resize:vertical}input[type=range]{accent-color:var(--teal);padding:0}
+[role=status]{font-size:.9rem;color:#075e59;min-height:1.4em;overflow-wrap:anywhere}
+@media(max-width:810px){.layout{grid-template-columns:100%;gap:16px}header strong{font-size:1rem}header a{font-size:.8rem}main{padding-top:20px}}
+
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.preview{position:sticky;top:12px;overflow-wrap:anywhere}
+.badge{background:var(--mist);color:#084f49;padding:10px 12px;font-weight:bold;border-radius:8px}
+summary{cursor:pointer;padding:6px 0;font-weight:650}pre{font-size:.84rem;background:#f4f6f2;padding:10px;white-space:pre-wrap;max-height:260px;overflow:auto}
+@media(max-width:810px){.preview{position:static}}@media(max-width:560px){.pair{grid-template-columns:1fr}}
+</style></head>
+<body><header><div><strong>Schweickart Media</strong><a href="../../index.html">← Portfolio</a></div></header>
+<main><div class="tag">Family history digitization</div><h1>Archive Record Builder</h1><p>Describe an item, separate evidence from interpretation and record its chain of custody. Save the record as a JSON file alongside the digital copy.</p>
+
+<form id="record" autocomplete="off">
+<div class="layout">
+<div class="stack">
+<section class="card stack" aria-label="Item description">
+<div class="row"><h2>1. Describe the item</h2><button type="button" id="sample">Restore example</button><button type="button" id="blank">Start blank</button></div>
+<p class="sub">The workshop and collection in this example are invented. Use fictional details for testing. No original image or document is needed.</p>
+<div class="pair">
+<label>Local identifier<input id="identifier" pattern="[A-Za-z0-9_][A-Za-z0-9_.]{0,49}" required maxlength="50" title="Start with a letter, number or underscore. Use letters, numbers, underscores and periods only."></label>
+<label>Item type<select id="kind"><option>Photograph</option><option>Letter</option><option>Recording</option><option>Map</option><option>Object</option><option>Other</option></select></label>
+</div>
+<label>Title<input id="title" maxlength="140" required></label>
+<div class="pair">
+<label>Creator<input id="creator" maxlength="120" placeholder="Unknown"></label>
+<label>Place<input id="place" maxlength="120" placeholder="Unknown"></label></div>
+<div class="pair">
+<label>Original date or range<input id="when" maxlength="60" placeholder="e.g. 1920–1925"></label>
+<label>Dating confidence<select id="certainty"><option>Unknown</option><option>Estimated</option><option>Documented</option></select></label>
+</div>
+<label>Visible or recorded evidence<textarea rows="3" id="evidence" maxlength="1500" required></textarea></label>
+<label>Interpretation and uncertainties<textarea rows="2" id="notes" maxlength="1500"></textarea></label>
+</section>
+<section class="card stack" aria-label="Provenance">
+<h2>2. Trace the source</h2>
+<label>Collection and source reference<input id="source" required maxlength="240"></label>
+<label>Custody events, earliest first<textarea id="events" rows="4" maxlength="2500" aria-describedby="eventHelp"></textarea></label>
+<p class="sub" id="eventHelp">Use one line per event. Include a date or “Unknown” and describe what happened. Gaps in the record can stay unknown.</p>
+<div class="pair">
+<label>Digital copy filename<input id="filename" maxlength="160" placeholder="Optional"></label>
+<label>Digitization date<input type="date" id="scan"></label>
+</div>
+<label>Access decision<select id="access"><option>Private pending review</option><option>Restricted</option><option>Cleared for sharing</option></select></label>
+<label>Rights and restrictions<textarea rows="2" id="rights" maxlength="1000"></textarea></label>
+</section>
+</div>
+<section class="card stack preview" aria-label="Export preview">
+<div class="tag">Record preview</div>
+<h2 id="heading"></h2>
+<p id="citation"></p>
+<p class="badge" id="privacy"></p>
+<p class="sub" id="check"></p>
+<details><summary>Inspect JSON</summary><pre id="json"></pre></details>
+<button type="submit" class="primary">Download record</button>
+<p class="sub">Review the export before sharing. The access label is descriptive and cannot restrict who opens the file.</p>
+<p id="message" role="status"></p>
+</section></div></form>
+
+</main>
+<footer>Schweickart Media · Local browser demo. No uploads or tracking. Reloading clears the workspace.</footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+function download(blob,name){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download=name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+
+const form=byId('record'),notice=byId('message');
+const example={
+  identifier:'DEMO_012',kind:'Photograph',title:'Machine shop at the bend in the canal',
+  creator:'Unknown',place:'Northwick Bend (fictional)',when:'1920–1925',certainty:'Estimated',
+  evidence:'The print shows a brick mill, a rope crane and two carts. The reverse reads “West bench, before the addition.”',
+  notes:'The album label suggests the early 1920s. No date is visible on the print itself.',
+  source:'Fictional Canal Workshop Collection, album 2, leaf 6',
+  events:'Unknown — Print placed in a workshop album.\n1984 — Album transferred to the fictional collection.\n2023 — Print scanned and returned to album.',
+  filename:'DEMO_012.tif',scan:'2023-09-08',access:'Private pending review',rights:'Photographer and usage rights are unknown.'
+};
+function readRecord(){
+  const v=Object.fromEntries(Object.keys(example).map(id=>[id,byId(id).value.trim()]));
+  return {
+    format:'Schweickart Media archive record v1',
+    item:{identifier:v.identifier,title:v.title,type:v.kind,creator:v.creator||'Unknown',place:v.place||'Unknown',
+      originalDate:v.when||'Unknown',dateConfidence:v.certainty,evidence:v.evidence,interpretation:v.notes},
+    provenance:{reference:v.source,custodyEvents:v.events.split(/\r?\n/).map(line=>line.trim()).filter(Boolean)},
+    digitization:{filename:v.filename||null,date:v.scan||null},
+    access:{decision:v.access,rightsNotes:v.rights}
+  };
+}
+function review(){
+  const r=readRecord(),i=r.item;
+  const issues=[];
+  notice.textContent='';
+  for(const id of ['identifier','title','evidence','source']){
+    const el=byId(id);
+    el.setCustomValidity(el.value.trim()?'':'Please enter a value.');
+    if(!el.validity.valid)issues.push(el.parentElement.firstChild.textContent);
+  }
+  const dateNeeded=i.dateConfidence!=='Unknown' && !byId('when').value.trim();
+  byId('when').setCustomValidity(dateNeeded?'Enter a date or choose Unknown.':'');
+  if(dateNeeded)issues.push('Original date');
+  const rightsNeeded=r.access.decision==='Cleared for sharing' && !r.access.rightsNotes;
+  byId('rights').setCustomValidity(rightsNeeded?'Describe the basis for sharing.':'');
+  if(rightsNeeded)issues.push('Rights notes');
+  byId('heading').textContent=i.title||'Untitled item';
+  byId('citation').textContent=[i.creator,i.type,i.originalDate+' ('+i.dateConfidence.toLowerCase()+')',r.provenance.reference,i.identifier].filter(Boolean).join(' · ');
+  byId('privacy').textContent=r.access.decision;
+  byId('check').textContent=issues.length?'Check these fields — '+issues.join(', '):r.provenance.custodyEvents.length+' custody events. Check names, dates and access before export.';
+  byId('json').textContent=JSON.stringify(r,null,2);
+}
+function load(sample){
+  form.reset();
+  if(sample)for(const [key,value] of Object.entries(example))byId(key).value=value;
+  review();
+}
+form.oninput=review;
+form.onchange=review;
+byId('sample').onclick=()=>load(true);
+byId('blank').onclick=()=>{load(false);byId('identifier').focus()};
+form.onsubmit=e=>{
+  e.preventDefault();review();if(!form.reportValidity())return;
+  const r=readRecord();
+  download(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}),r.item.identifier+'.json');
+  notice.textContent='Record prepared. Keep the file with the corresponding digital copy.';
+};
+load(true);
+
+</script></body></html>

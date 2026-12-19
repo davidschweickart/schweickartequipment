@@ -1,0 +1,12 @@
+# Release notes
+
+## 0.2.0 · 2026-12-19
+
+- Added 20 standalone browser projects across five divisions and a searchable portfolio with an interactive valve shortage example.
+- Kept the original three project URLs. Added individual guides and return links.
+- Added a fourth transaction to the Ownership Atlas and direct company sources. The transaction brief editor uses the same records.
+- Added catalog checks, example calculations and data handling notes.
+
+## 0.1.0
+
+First publication of Industrial Revenue Recovery, RFQ Intelligence and Industrial Ownership Atlas.

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare waiting for a repair with renting a substitute. Estimate how much productive capacity a rental must restore to cover its cost.">
+<title>Equipment Downtime Impact | Schweickart Equipment</title>
+<style>
+:root{color-scheme:light;--ink:#112c3c;--teal:#076a61;--line:#d2dfda;--paper:#f7f5ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,aside{background:var(--ink);color:white}
+main,nav{max-width:1160px;padding:0 5%;margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+nav{padding-block:1rem}
+nav a{color:#b6f5dd;text-underline-offset:.25em}
+h1{font-size:clamp(2.2rem,5vw,4rem);margin:.45rem 0;letter-spacing:-.05em;line-height:1.05}
+h2{font-size:1.3rem;line-height:1.2;letter-spacing:-.025em;margin:0 0 .7rem}
+p{margin:.6rem 0 1rem;max-width:73ch}
+.kicker{color:var(--teal);font-size:.78rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;margin-top:2.5rem}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:1rem;align-items:start;margin:1.6rem 0}
+section,aside,details{padding:clamp(1rem,2vw,1.6rem);border-radius:.7rem;min-width:0}
+section,details{border:1px solid var(--line);background:white}
+small,footer{font-size:.89rem}
+footer{margin:1.6rem 0 3rem;color:#435c63}
+input,select,button{border-radius:.35rem;font:inherit;padding:.52rem .6rem;border:1px solid #94aba6;color:var(--ink);background:white;min-height:44px}
+input,select{width:100%;display:block;margin-top:.25rem}
+label{font-size:.94rem;font-weight:550;min-width:0}
+label input,label select{font-size:1rem;font-weight:400}
+button,summary{cursor:pointer;font-weight:650}
+button{color:var(--teal);font-size:.93rem;border-color:var(--teal)}
+button:hover,button[aria-pressed=true]{background:var(--teal);color:white}
+:focus-visible{outline:3px solid #ca6a17;outline-offset:2px}
+:invalid{border-color:#bd4817}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+fieldset{border:0;padding:1rem 0;min-width:0;margin:0}
+legend{border-top:1px solid var(--line);padding:.7rem 0 0;width:100%;font-weight:700;color:var(--teal)}
+aside .big{display:block;font-size:clamp(1.7rem,3.5vw,2.65rem);letter-spacing:-.04em;line-height:1.3;color:#a5f6dc;overflow-wrap:anywhere}
+aside .row{border-top:1px solid #466070;padding:.66rem 0}
+aside p,aside small{color:#d7e7e6}
+aside h2{margin-top:1.4rem}
+aside h2:first-child{margin-top:0}
+.bar{display:flex;overflow:hidden;gap:1px;margin:1rem 0 1.5rem;border-radius:3px}
+.bar div{height:.65rem}
+.swatch{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.48rem}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.kicker{margin-top:1.5rem}nav{gap:.3rem}}
+@media(max-width:490px){.fields{grid-template-columns:1fr}nav{font-size:.91rem}}
+</style>
+</head>
+<body>
+<header><nav><strong>Schweickart Equipment</strong><a href="../../index.html">All projects</a></nav></header>
+<main>
+<p class="kicker">Equipment / Synthetic demo</p>
+<h1>Equipment Downtime Impact</h1>
+<p>Compare waiting for a repair with renting a substitute. Estimate how much productive capacity a rental must restore to cover its cost.</p>
+<noscript>Enable JavaScript to explore the sample.</noscript>
+<div class="grid">
+<section id="inputs"><div class="row"><h2>Scenario inputs</h2><button type="button" id="reset">Reset example</button></div>
+<p><small>All amounts in USD. Results update as you edit.</small></p>
+<fieldset><legend>Outage</legend><div class="fields">
+<label>Scheduled hours lost<input id="hours" type="number" value="48" min="0" max="8760" step="any" required></label>
+<label>Units per hour<input id="output" type="number" value="12" min="0" max="100000" step="any" required></label>
+<label>Contribution per unit ($)<input id="margin" type="number" value="35" min="0" max="1000000" step="any" required></label>
+<label>Work caught up later (%)<input id="recovered" type="number" value="25" min="0" max="100" step="any" required></label>
+</div></fieldset>
+<fieldset><legend>Direct costs</legend><div class="fields">
+<label>One-time repair ($)<input id="repair" type="number" value="4800" min="0" max="10000000" step="any" required></label>
+<label>Extra cost per caught-up unit ($)<input id="premium" type="number" value="6" min="0" max="100000" step="any" required></label>
+</div></fieldset>
+<fieldset><legend>Substitute equipment</legend><div class="fields">
+<label>Scheduled hours to arrival<input id="delay" type="number" value="8" min="0" max="8760" step="any" required></label>
+<label>Normal output restored (%)<input id="capacity" type="number" value="80" min="0" max="100" step="any" required></label>
+<label>All-in rental quote ($)<input id="quote" type="number" value="4500" min="0" max="10000000" step="any" required></label>
+</div></fieldset>
+</section>
+<aside id="result" aria-label="Estimate" aria-live="polite" aria-atomic="true"></aside>
+</div>
+<details><summary>Method and limits</summary><p>All hours are scheduled working hours. Missed units equal hours multiplied by expected output. Permanently lost units cost their contribution margin (revenue less avoidable variable costs). Units caught up later incur only their extra recovery cost. The same catch-up share applies to any gap after renting. Include delivery and incremental running costs in the rental quote. Repair cost is common to both options. Assume no double counting of labor or overhead. This single-event model excludes secondary economic effects. Results are rounded for display.</p></details>
+<footer>Fictional examples • No uploads or saved inputs • Reload to restore defaults</footer>
+</main>
+<script>
+'use strict';
+
+function estimate({hours,output,margin,recovered,repair,premium,delay,capacity,quote}){
+  const missed=hours*output, restored=Math.max(0,hours-delay)*output*capacity/100;
+  const share=recovered/100;
+  const losses=n=>[['Lost contribution',n*(1-share)*margin],['Catch-up premium',n*share*premium],['Repair',repair]];
+  const sum=items=>items.reduce((s,[,v])=>s+v,0);
+  const wait=losses(missed), rent=[...losses(missed-restored),['Rental',quote]];
+  const perUnit=(1-share)*margin+share*premium;
+  const ceiling=restored*perUnit, diff=ceiling-quote;
+  const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+  const threshold=quote===0?'0':perUnit===0?'No break-even':fmt(quote/perUnit);
+  const message=Math.abs(diff)<.005?'Equivalent within rounding':diff>0?'Estimated savings with rental':'Estimated extra cost with rental';
+  return big(message,usd(Math.abs(diff),2))+
+    '<p>Break-even all-in rental quote at the selected capacity: '+usd(ceiling,2)+'</p>'+
+    row('Units restored',fmt(restored))+row('Units needed to break even',threshold)+
+    '<h2>Wait for repair</h2>'+big('Event cost',usd(sum(wait)))+report(wait)+
+    '<h2>Rent a substitute</h2>'+big('Event cost',usd(sum(rent)))+report(rent);
+}
+
+const $ = id => document.getElementById(id);
+const usd = (v,d=0) => v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:d});
+const row = (key,value) => '<div class="row"><span>'+key+'</span><strong>'+value+'</strong></div>';
+const big = (label,value) => '<span>'+label+'</span><strong class="big">'+value+'</strong>';
+function report(parts) {
+  const total = parts.reduce((sum,[,v])=>sum+v,0);
+  const colors=['#82e3c8','#f6bf78','#b5c7fe','#fda49c','#dfebf3'];
+  let bars='',items='';
+  parts.forEach(([key,value],i)=>{
+    bars+='<div style="background:'+colors[i]+';width:'+(total ? 100*value/total : 0)+'%"></div>';
+    items+=row('<i class="swatch" style="background:'+colors[i]+'"></i>'+key,usd(value));
+  });
+  return '<div class="bar" aria-hidden="true">'+bars+'</div>'+items;
+}
+function render(){
+  const inputs=Array.from(document.querySelectorAll('input'));
+  const invalid=inputs.find(x=>!x.validity.valid);
+  if(invalid){
+    $('result').textContent='Check '+invalid.labels[0].textContent+' (range '+invalid.min+' to '+invalid.max+').';
+    return;
+  }
+  $('result').innerHTML=estimate(Object.fromEntries(inputs.map(x=>[x.id,x.valueAsNumber])));
+}
+$('inputs').addEventListener('input',render);
+$('reset').onclick=()=>{document.querySelectorAll('input').forEach(x=>x.value=x.defaultValue);render()};
+render();
+
+</script>
+</body>
+</html>

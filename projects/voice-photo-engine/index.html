@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; media-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>Voice–Photo Engine | Schweickart Media</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#122c3b;--sea:#00665f;--soft:#e0eee9;--line:#cdd7d4;--bg:#f7f5ee}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(1100px,92%);margin:auto}
+header{background:var(--ink);color:white;border-bottom:4px solid #46bfa8}
+nav{display:flex;gap:1em;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:1em 0}
+nav a{color:#d9f8ef;font-size:.9rem}
+a{color:var(--sea);text-underline-offset:.18em}
+b,.tag{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:750}
+.tag{color:var(--sea)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.1;text-wrap:balance;margin:.25em 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,4.5rem);letter-spacing:-.045em;margin-top:.65em}
+h2{font-size:1.85rem}
+h3{font-size:1.35rem}
+p{margin:.7em 0}
+.intro{max-width:68ch;font-size:1.1rem;margin-bottom:1.6rem}
+.panel{padding:clamp(1rem,3vw,2rem);background:white;border:1px solid var(--line);border-radius:6px;min-width:0;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:1.25rem}
+.tools{display:flex;align-items:center;gap:.65em;flex-wrap:wrap}
+label{display:block;font-size:.9rem;font-weight:650;margin-bottom:1rem}
+input,textarea,button{font:inherit;border:1px solid #889c9d;border-radius:4px;padding:.65rem .8rem;color:inherit;background:white;max-width:100%}
+input,textarea{display:block;width:100%;font-size:1rem;font-weight:400;margin:.25rem 0}
+textarea{resize:vertical;min-height:5rem}
+button{cursor:pointer;font-size:.95rem;font-weight:600;min-height:44px}
+button:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+button.primary:hover{background:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #c4671b;outline-offset:3px}
+small,footer,.quiet{font-size:.875rem;color:#45606a}
+footer{padding:1.35rem 0 2.4rem;border-top:1px solid var(--line);margin-top:2rem}
+@media(max-width:720px){.cols{grid-template-columns:1fr}}
+#preview{border-top:6px solid var(--sea)}
+#photo,audio{display:block;width:100%;margin:1rem 0}
+#photo{max-height:45vh;object-fit:contain;background:var(--bg)}
+#caption{white-space:pre-wrap}
+#placeholder{padding:3rem 1rem;text-align:center;background:var(--soft)}
+[hidden]{display:none!important}
+#status{color:var(--sea)}
+</style>
+</head>
+<body>
+<header><nav><b>Schweickart Media</b><a href="../../index.html">← Portfolio</a></nav></header>
+<main>
+<h1>Voice–Photo Engine</h1>
+<p class="intro">Pair a photograph with a recorded memory and a caption. Save a playable story that opens in a browser without a connection.</p>
+<noscript>Enable JavaScript to use this project.</noscript>
+
+<div class="cols">
+<section class="panel">
+<h2>Build a story</h2>
+<label>Story title<input id="name" placeholder="The first shift" maxlength="120"></label>
+<label>Photograph · JPEG, PNG or WebP<input type="file" id="image" accept="image/jpeg,image/png,image/webp"></label>
+<label>Describe the image for screen readers<input id="alt" maxlength="300" placeholder="Two mechanics near a lathe"></label>
+<label>Recording · MP3, WAV, OGG, M4A or WebM<input type="file" id="recording" accept="audio/mpeg,audio/wav,audio/x-wav,audio/ogg,audio/mp4,audio/x-m4a,audio/webm"></label>
+<label>Caption or transcript<textarea rows="4" id="note" placeholder="What was happening when this photograph was taken?"></textarea></label>
+<small>Up to 16 MiB combined. Exports include original media and may contain embedded location details. Check permissions before sharing.</small>
+<p class="tools"><button id="save" class="primary" disabled>Save story as HTML</button><button id="clear">Clear</button></p>
+<div id="status" role="status"></div>
+</section>
+<article class="panel" id="preview">
+<div class="tag">Schweickart Media &nbsp; / &nbsp; Oral history</div>
+<h2 id="heading"></h2>
+<div id="placeholder">Choose a photograph to preview the story.</div>
+<img id="photo" hidden alt="">
+<audio id="sound" controls hidden aria-label="Listen to the recording"></audio>
+<p id="caption"></p>
+</article>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const label=id=>$(id).value.trim();
+const ready={image:false,recording:false};
+const urls={};
+let busy=false;
+function review(){
+ $('heading').textContent=label('name')||'Untitled story';
+ $('photo').alt=label('alt');
+ $('caption').textContent=label('note');
+ const size=['image','recording'].reduce((s,id)=>s+($(id).files[0]?.size||0),0);
+ const advice=size>16*1024**2?'Choose smaller files. The combined size exceeds 16 MiB.':
+ Object.keys(ready).some(k=>ready[k]==='error')?'A file could not be read. Check the format and try again.':
+ ![ready.image,ready.recording].every(v=>v===true)?'Choose a supported photo and recording.':
+ !label('name')||!label('alt')?'Add a title and image description.':'';
+ $('status').textContent=busy?'Preparing your file…':advice||'Ready to export. Play the recording to check it.';
+ $('save').disabled=busy||!!advice;
+}
+function select(id,media,allowed){
+ const el=$(media),file=$(id).files[0];
+ el.onload=el.onloadedmetadata=el.onerror=null;
+ if(urls[id])URL.revokeObjectURL(urls[id]);
+ if(media==='sound')el.pause();
+ el.removeAttribute('src');
+ el.hidden=true;
+ if(media==='photo')$('placeholder').hidden=false;
+ ready[id]=false;
+ review();
+ if(!file)return;
+ if(!allowed.includes(file.type)||!file.size||file.size>16*1024**2){ready[id]='error';review();return}
+ urls[id]=URL.createObjectURL(file);
+ el[media==='photo'?'onload':'onloadedmetadata']=()=>{
+  ready[id]=true;el.hidden=false;
+  if(media==='photo')$('placeholder').hidden=true;
+  review();
+ };
+ el.onerror=()=>{ready[id]='error';el.hidden=true;review()};
+ el.src=urls[id];
+}
+$('image').onchange=()=>select('image','photo',['image/jpeg','image/png','image/webp']);
+$('recording').onchange=()=>select('recording','sound',['audio/mpeg','audio/wav','audio/x-wav','audio/ogg','audio/mp4','audio/x-m4a','audio/webm']);
+['name','note','alt'].forEach(id=>$(id).oninput=review);
+$('clear').onclick=()=>{
+ document.querySelectorAll('input,textarea').forEach(el=>el.value='');
+ $('image').onchange();$('recording').onchange();review();
+};
+function data(file){
+ return new Promise((ok,fail)=>{
+  const reader=new FileReader();
+  reader.onload=()=>ok(reader.result);
+  reader.onerror=reader.onabort=fail;
+  reader.readAsDataURL(file);
+ });
+}
+$('save').onclick=async()=>{
+ const controls=document.querySelectorAll('input,textarea,#clear');
+ busy=true;controls.forEach(c=>c.disabled=true);review();
+ let ok=false;
+ try{
+  const [image,sound]=await Promise.all(['image','recording'].map(id=>data($(id).files[0])));
+  const doc=document.implementation.createHTMLDocument(label('name'));
+  doc.head.insertAdjacentHTML('afterbegin','<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">');
+  const css=document.createElement('style');
+  css.textContent='body{margin:4vh auto;width:min(92%,740px);background:#f7f5ee;color:#122c3b;font:18px/1.6 system-ui;overflow-wrap:anywhere}img,audio{width:100%;max-height:60vh;object-fit:contain}p{white-space:pre-wrap}.tag{color:#00665f}';
+  doc.head.append(css);
+  const card=$('preview').cloneNode(true);
+  card.querySelector('#placeholder').remove();
+  card.querySelector('img').src=image;
+  card.querySelector('audio').src=sound;
+  doc.body.append(card);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['<!doctype html><html lang="en">',doc.head.outerHTML,doc.body.outerHTML,'</html>'],{type:'text/html'}));
+  a.download='recorded-story.html';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  ok=true;
+ }finally{
+  busy=false;controls.forEach(c=>c.disabled=false);review();
+  $('status').textContent=ok?'Download requested. Open the file to check the story.':'Export failed. Try smaller files.';
+ }
+};
+review();
+</script>
+
+</main>
+<footer>This is a local editor. Refreshing clears your workspace. The exported file contains a copy of both original media files, including any embedded metadata. Share only with permission.</footer>
+</body>
+</html>

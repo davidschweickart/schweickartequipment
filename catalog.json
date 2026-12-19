@@ -1,0 +1,163 @@
+[
+  {
+    "division": "Industries",
+    "slug": "industrial-revenue-recovery",
+    "title": "Industrial Revenue Recovery",
+    "description": "Check unit prices against an agreement and isolate overbilling from possible shortfalls.",
+    "path": "industrial-revenue-recovery"
+  },
+  {
+    "division": "Industries",
+    "slug": "rfq-intelligence",
+    "title": "RFQ Intelligence",
+    "description": "Track open quotes, win rate by count and the value of awarded work.",
+    "path": "rfq-intelligence"
+  },
+  {
+    "division": "Industries",
+    "slug": "commercial-commitment-tracker",
+    "title": "Commercial Commitment Tracker",
+    "description": "Turn meeting notes into dated actions with a named owner.",
+    "path": "projects/commercial-commitment-tracker"
+  },
+  {
+    "division": "Industries",
+    "slug": "trade-show-intelligence",
+    "title": "Trade Show Intelligence",
+    "description": "Prioritize conversations after a show and organize the next call.",
+    "path": "projects/trade-show-intelligence"
+  },
+  {
+    "division": "Industries",
+    "slug": "government-contract-tracker",
+    "title": "Government Contract Tracker",
+    "description": "Track bid deadlines and review opportunities before committing resources.",
+    "path": "projects/government-contract-tracker"
+  },
+  {
+    "division": "Industries",
+    "slug": "supply-chain-exposure",
+    "title": "Supply Chain Exposure",
+    "description": "Test how far safety stock and a backup supplier can cover a plant outage.",
+    "path": "projects/supply-chain-exposure"
+  },
+  {
+    "division": "Industries",
+    "slug": "industrial-dependency-map",
+    "title": "Industrial Dependency Map",
+    "description": "Trace a disruption through multiple tiers of a supply chain.",
+    "path": "projects/industrial-dependency-map"
+  },
+  {
+    "division": "Industries",
+    "slug": "supplier-readiness",
+    "title": "Supplier Readiness",
+    "description": "Check the evidence behind a supplier’s ability to take on work.",
+    "path": "projects/supplier-readiness"
+  },
+  {
+    "division": "Industries",
+    "slug": "industrial-leadership-index",
+    "title": "Industrial Leadership Index",
+    "description": "Change the weights behind a comparison of fictional manufacturers.",
+    "path": "projects/industrial-leadership-index"
+  },
+  {
+    "division": "Industries",
+    "slug": "trade-intelligence-engine",
+    "title": "Trade Intelligence Engine",
+    "description": "Model how a change in duty affects landed cost per unit.",
+    "path": "projects/trade-intelligence-engine"
+  },
+  {
+    "division": "Industries",
+    "slug": "federal-register-monitor",
+    "title": "Federal Register Monitor",
+    "description": "Explore sample notices or run an optional live public search.",
+    "path": "projects/federal-register-monitor"
+  },
+  {
+    "division": "Equipment",
+    "slug": "heavy-equipment-database",
+    "title": "Heavy Equipment Database",
+    "description": "Compare fictional machines side by side and export a shortlist.",
+    "path": "projects/heavy-equipment-database"
+  },
+  {
+    "division": "Equipment",
+    "slug": "equipment-downtime-impact",
+    "title": "Equipment Downtime Impact",
+    "description": "Compare the cost of waiting for repairs with the cost of renting a substitute.",
+    "path": "projects/equipment-downtime-impact"
+  },
+  {
+    "division": "Logistics",
+    "slug": "vocational-fleet-economics",
+    "title": "Vocational Fleet Economics",
+    "description": "Stress-test ownership cost against a change in fuel price, including stationary PTO use.",
+    "path": "projects/vocational-fleet-economics"
+  },
+  {
+    "division": "Media",
+    "slug": "industrial-ownership-atlas",
+    "title": "Industrial Ownership Atlas",
+    "description": "Search completed industrial acquisitions by year, buyer or business.",
+    "path": "industrial-ownership-atlas"
+  },
+  {
+    "division": "Media",
+    "slug": "industrial-acquisition-research",
+    "title": "Industrial Acquisition Research",
+    "description": "Build a sourced transaction brief and separate evidence from open questions.",
+    "path": "projects/industrial-acquisition-research"
+  },
+  {
+    "division": "Media",
+    "slug": "industrial-newsroom",
+    "title": "Industrial Newsroom",
+    "description": "Assemble a weekly issue from source links and reporting notes.",
+    "path": "projects/industrial-newsroom"
+  },
+  {
+    "division": "Media",
+    "slug": "american-industrial-history",
+    "title": "American Industrial History",
+    "description": "Explore primary records from American industrial history.",
+    "path": "projects/american-industrial-history"
+  },
+  {
+    "division": "Media",
+    "slug": "family-history-digitization",
+    "title": "Family History Digitization",
+    "description": "Record provenance, rights and context for an archival item.",
+    "path": "projects/family-history-digitization"
+  },
+  {
+    "division": "Media",
+    "slug": "voice-photo-engine",
+    "title": "Voice–Photo Engine",
+    "description": "Pair a photo with narration and capture its story in a local record.",
+    "path": "projects/voice-photo-engine"
+  },
+  {
+    "division": "Media",
+    "slug": "memecut-studio",
+    "title": "MemeCut Studio",
+    "description": "Caption a picture on your device and export a PNG.",
+    "path": "projects/memecut-studio"
+  },
+  {
+    "division": "Technologies",
+    "slug": "ai-agent-orchestration",
+    "title": "AI Agent Orchestration",
+    "description": "Simulate a research workflow with dependencies, failure recovery and human approval.",
+    "path": "projects/ai-agent-orchestration"
+  },
+  {
+    "division": "Technologies",
+    "slug": "magnet-world",
+    "title": "Magnet World",
+    "description": "Build an original scene with magnetic shapes on a snapping board.",
+    "path": "projects/magnet-world"
+  }
+]

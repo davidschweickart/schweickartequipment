@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Chain Exposure | Schweickart Industries</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#102f43;--green:#006b61;--mint:#d9eee6;--line:#cdd9d6;--paper:#f7f5ee;--light:#48606b;--amber:#9a4218}
+body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.5 system-ui,sans-serif}
+a{color:inherit}nav{display:flex;justify-content:space-between;align-items:center;gap:1em;background:var(--navy);color:white;padding:16px max(calc((100% - 1080px)/2),5vw);font-size:.87rem}
+nav b{letter-spacing:.09em;font-size:.8rem}nav a{white-space:nowrap;text-underline-offset:4px}
+main{width:min(1080px,90%);margin:36px auto}h1,h2,p{margin:0 0 .6em}h1{font:normal clamp(2.25rem,5vw,3.5rem)/1.06 Georgia,serif;letter-spacing:-.035em}h2{font-size:1.14rem}
+header>p{max-width:65ch;color:var(--light);font-size:1.08rem}header small{color:var(--green);font-weight:750;text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:.8rem}
+section,aside{padding:clamp(15px,2.5vw,26px);border-radius:10px;border:1px solid var(--line);background:white;min-width:0}
+button,select,input{font:inherit;color:inherit;border:1px solid #819899;border-radius:6px;padding:9px 12px;background:white;min-height:44px}
+button{cursor:pointer;font-weight:650;font-size:.92rem}button:hover{background:var(--mint)}
+button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#004f49}
+:focus-visible{outline:3px solid #bb5417;outline-offset:3px}
+small,footer{font-size:.88rem;color:var(--light)}footer{margin:24px 0;border-top:1px solid var(--line);padding-top:1em}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:22px 0}
+.summary{background:var(--navy);color:white;padding:22px;border-radius:8px;margin-bottom:22px}
+.summary p{margin:0}.summary small{color:#dbece9}
+.big{display:block;line-height:1.16;font:normal 2rem/1.15 Georgia,serif;margin:.35em 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{margin:24px auto}nav b{font-size:.72rem}}
+@media print{nav,.actions{display:none}body,main{margin:0;width:100%}section,aside{padding:12px}.summary,.summary small{background:white;color:black}.grid{display:block}}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{display:block;font-weight:600;font-size:.91rem}input,select{display:block;width:100%;margin-top:5px;font-size:1rem;font-weight:400}
+.qty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:12px 0 20px}
+#shares{height:13px;display:flex;border-radius:4px;overflow:hidden;margin:15px 0 6px;background:var(--paper)}
+#shares span{background:var(--green)}#shares span+span{background:#93cbb9}#shares span:last-child{background:#315574}
+dl{margin:0 0 20px}dl>div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px;padding:11px 0}dd{margin:0;font-weight:700;text-align:right}
+#err{color:var(--amber);font-weight:650}h2{margin-top:12px}section h2:first-child{margin-top:0}
+@media(max-width:400px){.pair{grid-template-columns:1fr}.qty input{padding:8px 4px}}
+
+</style>
+</head>
+<body>
+<nav><b>SCHWEICKART INDUSTRIES</b><a href="../../index.html">← Portfolio</a></nav>
+<main>
+<header><small>Sourcing scenario · Fictional example</small>
+<h1>Supply Chain Exposure</h1><p>If one supplier stops shipping, how far will stock and an emergency source stretch? Model a plant that uses one valve per assembly.</p></header>
+<noscript>Enable JavaScript to use this local demonstration.</noscript>
+
+<div class="grid">
+<section aria-label="Inputs">
+<h2>Daily deliveries by supplier</h2>
+<small>Enter whole valves per operating day. Deliveries add up to normal daily demand.</small>
+<div class="qty">
+<label>Mill A<input type="number" id="a" min="0" max="99999" value="60"></label>
+<label>Mill B<input type="number" id="b" min="0" max="99999" value="30"></label>
+<label>Mill C<input type="number" id="c" min="0" max="99999" value="10"></label>
+</div>
+<h2>Interruption and backup</h2>
+<div class="pair">
+<label>Offline supplier<select id="offline"><option>Mill A</option><option>Mill B</option><option>Mill C</option></select></label>
+<label>Days offline<input type="number" id="days" min="1" max="365" value="10"></label>
+<label>Opening stock<input type="number" id="stock" min="0" max="99999999" value="240"></label>
+<label>Days before backup<input type="number" id="delay" min="0" max="365" value="3"></label>
+<label>Backup valves per day<input type="number" id="backup" min="0" max="99999" value="40"></label>
+</div>
+<div class="actions"><button id="restore">Reset example</button><button class="primary" id="full">Try full backup</button></div>
+<small>Backup starts after the delay. Zero means day one. Full backup matches the selected supplier’s daily volume.</small>
+</section>
+<aside aria-live="polite" aria-label="Result">
+<p id="err"></p>
+<div id="output">
+<div class="summary"><small>During the interruption</small><strong id="gap" class="big"></strong><p id="first"></p></div>
+<h2>Normal sourcing mix</h2>
+<div id="shares" aria-hidden="true"><span></span><span></span><span></span></div>
+<p id="mix"></p>
+<dl>
+<div><dt>Daily demand</dt><dd id="need"></dd></div>
+<div><dt>Deliveries lost</dt><dd id="lost"></dd></div>
+<div><dt>Emergency supply</dt><dd id="extra"></dd></div>
+<div><dt>Stock consumed</dt><dd id="used"></dd></div>
+<div><dt>Stock remaining</dt><dd id="remaining"></dd></div>
+</dl>
+<small>Assumes steady demand and on-time deliveries from other suppliers. Backup only replaces missing deliveries. Any unmet demand stays unfilled.</small>
+</div>
+</aside>
+</div>
+
+<footer>Schweickart Industries · Synthetic data. Changes stay in this tab and clear on reload.</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+const inputs = [...document.querySelectorAll('input')];
+const format = n => n.toLocaleString('en-US');
+function update(){
+  const rates = ['a','b','c'].map(id => $(id).valueAsNumber);
+  const total = rates.reduce((a,b) => a+b,0);
+  const invalid = inputs.find(x => !Number.isInteger(x.valueAsNumber) || !x.validity.valid);
+  $('output').hidden = !!invalid || total === 0;
+  $('full').disabled = $('output').hidden;
+  $('err').textContent = invalid ? invalid.parentElement.textContent + ' requires a whole number from ' + invalid.min + ' to ' + invalid.max + '.' : total === 0 ? 'Enter at least one positive delivery rate.' : '';
+  if ($('output').hidden) return;
+  const lostDaily = rates[$('offline').selectedIndex];
+  const [days,stock,delay,backup] = ['days','stock','delay','backup'].map(id => $(id).valueAsNumber);
+  let remaining=stock, extra=0, gap=0, first=0;
+  for(let day=1; day<=days; day++){
+    const inbound = day > delay ? Math.min(lostDaily,backup) : 0;
+    extra += inbound;
+    const draw = Math.min(remaining,lostDaily-inbound);
+    remaining -= draw;
+    const shortage = lostDaily-inbound-draw;
+    if (shortage && !first) first=day;
+    gap += shortage;
+  }
+  $('gap').textContent = format(gap) + (gap===1?' assembly short':' assemblies short');
+  $('first').textContent = first ? 'First shortage on day '+first+'.' : 'Demand covered throughout the outage.';
+  $('mix').textContent = rates.map((v,i)=>{
+    const pct = v/total*100;
+    $('shares').children[i].style.width = pct+'%';
+    return 'Mill '+ 'ABC'[i] + ' ' + Number(pct.toFixed(1))+'%';
+  }).join(' · ');
+  const vals = {need:total,lost:lostDaily*days,extra,used:stock-remaining,remaining};
+  Object.entries(vals).forEach(([key,val]) => $(key).textContent = format(val));
+}
+document.addEventListener('input',update);
+$('offline').onchange = update;
+$('restore').onclick = () => {
+  inputs.forEach(input => input.value = input.defaultValue);
+  $('offline').selectedIndex = 0;
+  update();
+};
+$('full').onclick = () => {
+  $('backup').value = inputs[$('offline').selectedIndex].value;
+  update();
+};
+update();
+
+</script>
+</body>
+</html>

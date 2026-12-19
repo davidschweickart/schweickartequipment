@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 214" role="img" aria-labelledby="title desc">
+<title id="title">How many assemblies will the plant miss?</title>
+<desc id="desc">In this fictional ten-day outage, 280 backup valves and 240 valves in stock replace 520 of 600 missed deliveries. The plant falls 80 short.</desc>
+<rect width="1000" height="214" fill="#0c2c3b" rx="10"/>
+<g font-family="system-ui,sans-serif" fill="#fff">
+<text x="44" y="44" font-size="18" fill="#7ce0cb" font-weight="bold" letter-spacing="2">SUPPLY CHAIN EXPOSURE  /  SAMPLE SCENARIO</text>
+<text x="44" y="89" font-size="31" font-weight="bold">10 days without a supplier. 600 valves due.</text>
+<g transform="translate(44 113)">
+<rect width="420" height="30" fill="#54cdb6"/><rect x="426" width="360" height="30" fill="#9ebfd8"/><rect x="792" width="120" height="30" fill="#ffc37b"/>
+<g font-size="21"><text y="66">280 from backup</text><text x="426" y="66">240 in stock</text><text x="792" y="66" fill="#ffc37b">80 short</text></g></g></g></svg>

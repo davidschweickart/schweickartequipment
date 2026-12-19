@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; media-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>Industrial Newsroom | Schweickart Media</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#122c3b;--sea:#00665f;--soft:#e0eee9;--line:#cdd7d4;--bg:#f7f5ee}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(1100px,92%);margin:auto}
+header{background:var(--ink);color:white;border-bottom:4px solid #46bfa8}
+nav{display:flex;gap:1em;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:1em 0}
+nav a{color:#d9f8ef;font-size:.9rem}
+a{color:var(--sea);text-underline-offset:.18em}
+b,.tag{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:750}
+.tag{color:var(--sea)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.1;text-wrap:balance;margin:.25em 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,4.5rem);letter-spacing:-.045em;margin-top:.65em}
+h2{font-size:1.85rem}
+h3{font-size:1.35rem}
+p{margin:.7em 0}
+.intro{max-width:68ch;font-size:1.1rem;margin-bottom:1.6rem}
+.panel{padding:clamp(1rem,3vw,2rem);background:white;border:1px solid var(--line);border-radius:6px;min-width:0;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:1.25rem}
+.tools{display:flex;align-items:center;gap:.65em;flex-wrap:wrap}
+label{display:block;font-size:.9rem;font-weight:650;margin-bottom:1rem}
+input,textarea,button{font:inherit;border:1px solid #889c9d;border-radius:4px;padding:.65rem .8rem;color:inherit;background:white;max-width:100%}
+input,textarea{display:block;width:100%;font-size:1rem;font-weight:400;margin:.25rem 0}
+textarea{resize:vertical;min-height:5rem}
+button{cursor:pointer;font-size:.95rem;font-weight:600;min-height:44px}
+button:hover{background:var(--soft)}
+button.primary,button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+button.primary:hover{background:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #c4671b;outline-offset:3px}
+small,footer,.quiet{font-size:.875rem;color:#45606a}
+footer{padding:1.35rem 0 2.4rem;border-top:1px solid var(--line);margin-top:2rem}
+@media(max-width:720px){.cols{grid-template-columns:1fr}}
+#preview{border-top:6px solid var(--sea)}
+#preview p{white-space:pre-wrap}
+#preview article{padding:1rem 0;border-top:1px solid var(--line)}
+fieldset{margin:1rem 0;border:1px solid var(--line);border-radius:4px;min-width:0;padding:1rem}
+legend{color:var(--sea);padding:0 .5em;font-weight:700}
+#feedback{min-height:2em}
+@media(min-width:850px){#preview{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}}
+</style>
+</head>
+<body>
+<header><nav><b>Schweickart Media</b><a href="../../index.html">← Portfolio</a></nav></header>
+<main>
+<h1>Industrial Newsroom</h1>
+<p class="intro">Shape three to five source notes into a weekly briefing. Try the historical sample or start a new draft with your own reporting.</p>
+<noscript>Enable JavaScript to use this project.</noscript>
+
+<div class="cols">
+<section class="panel">
+<h2>Source notes</h2>
+<label>Issue title<input id="title" maxlength="140"></label>
+<div id="notes"></div>
+<div class="tools"><button id="add">Add item</button><button id="empty">New draft</button><button id="sample">Restore sample</button></div>
+</section>
+<section id="preview" class="panel" aria-label="Preview and export">
+<div class="tag">Schweickart Media &nbsp; / &nbsp; Preview</div>
+<h2 id="heading"></h2>
+<p class="tools"><button id="html" class="primary">Save HTML</button><button id="text">Save text</button></p>
+<p id="feedback" class="quiet" role="status"></p>
+<div id="items"></div>
+</section>
+</div>
+<template>
+<fieldset>
+<legend></legend>
+<label>Headline<input maxlength="160"></label>
+<label>What happened<textarea rows="3"></textarea></label>
+<label>Why it matters<textarea rows="2"></textarea></label>
+<label>Primary source URL<input type="url" placeholder="https://…" autocomplete="off"></label>
+<div class="tools"><button type="button" class="up">Move up</button><button type="button" class="remove">Remove</button></div>
+</fieldset>
+</template>
+<script>
+const $=id=>document.getElementById(id);
+const fields=()=>[...$('notes').children];
+const extract=f=>[...f.querySelectorAll('input,textarea')];
+const archive='https://www.archives.gov/milestone-documents/';
+const sample=[
+ ['Rails to the Pacific','The 1862 Pacific Railway Act used land and loans to support railroad construction.','A freight route can influence factory locations for generations.',archive+'pacific-railway-act'],
+ ['A federal eye on rail rates','The Interstate Commerce Act of 1887 created a commission to oversee railroads.','A shipping discount can give a large producer a cost advantage over smaller competitors.',archive+'interstate-commerce-act'],
+ ['Freight takes the highway','Congress funded a national Interstate construction program in 1956.','Direct truck service can change which customers a regional supplier can reach.',archive+'national-interstate-and-defense-highways-act']
+];
+function source(value){
+ try{
+  const u=new URL(value);
+  if(u.protocol==='https:'&&!u.username&&!u.password)return u;
+ }catch{}
+ return null;
+}
+function add(values=[]){
+ const f=document.querySelector('template').content.firstElementChild.cloneNode(true);
+ extract(f).forEach((el,i)=>el.value=values[i]||'');
+ f.querySelector('.remove').onclick=()=>{
+  if(extract(f).some(el=>el.value)&&!confirm('Remove this item?'))return;
+  f.remove();render();
+ };
+ f.querySelector('.up').onclick=()=>{
+  const prev=f.previousElementSibling;
+  if(prev){$('notes').insertBefore(f,prev);render();extract(f)[0].focus()}
+ };
+ $('notes').append(f);
+}
+function reset(example){
+ $('title').value=example?'Freight in America · Historical edition':'';
+ $('notes').replaceChildren();
+ (example?sample:[[],[],[]]).forEach(add);render();
+}
+function element(tag,text){
+ const el=document.createElement(tag);el.textContent=text;return el;
+}
+function render(){
+ const cards=fields();
+ $('heading').textContent=$('title').value.trim()||'Untitled issue';
+ $('items').replaceChildren();
+ $('add').disabled=cards.length>=5;
+ let complete=0;
+ cards.forEach((f,i)=>{
+  f.querySelector('legend').textContent='Item '+(i+1);
+  f.querySelector('.remove').disabled=cards.length<=3;
+  f.querySelector('.up').disabled=i===0;
+  const [name,fact,why,link]=extract(f).map(el=>el.value.trim());
+  const url=source(link);
+  const item=element('article','');
+  item.append(element('h3',name||'Item '+(i+1)),element('p',fact||'Add a reported fact.'),element('p',why||'Explain its significance.'));
+  if(url){
+   const anchor=element('a',url.hostname+' ↗');
+   anchor.href=url.href;anchor.target='_blank';anchor.rel='noopener noreferrer';
+   item.append(anchor);
+   if(name&&fact&&why)complete++;
+  }else item.append(element('small','Enter an HTTPS source link without credentials.'));
+  $('items').append(item);
+ });
+ const ready=complete===cards.length&&!!$('title').value.trim();
+ $('feedback').textContent=complete+' of '+cards.length+' items complete. '+(ready?'Check sources before sharing. Links have not been verified automatically.':'Fill in the title and all fields to export.');
+ $('html').disabled=$('text').disabled=!ready;
+}
+function save(html){
+ const heading=$('heading').textContent;
+ const copy=element('main','');
+ copy.append(element('strong','Schweickart Media'),element('h1',heading),$('items').cloneNode(true));
+ const data=html?'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Schweickart Media</title><style>body{max-width:680px;margin:4% auto;padding:1rem;color:#122c3b;font:17px/1.55 system-ui;overflow-wrap:anywhere}h1,h3{font-family:Georgia,serif;line-height:1.15}h3{font-size:1.4rem}p{white-space:pre-wrap}a,strong{color:#00665f}article{border-top:1px solid #cdd7d4;margin:1em 0}</style>'+copy.outerHTML+'</html>':
+  ['Schweickart Media',heading,...fields().map(f=>extract(f).map(el=>el.value.trim()).join('\n'))].join('\n\n');
+ const a=document.createElement('a');
+ a.download=html?'briefing.html':'briefing.txt';
+ a.href=URL.createObjectURL(new Blob([data],{type:html?'text/html':'text/plain'}));a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+$('add').onclick=()=>{add();render();extract(fields().at(-1))[0].focus()};
+$('notes').oninput=$('title').oninput=render;
+$('empty').onclick=()=>{if(confirm('Replace this issue with a blank one?'))reset(false)};
+$('sample').onclick=()=>{if(confirm('Replace the draft with the sample issue?'))reset(true)};
+$('html').onclick=()=>save(true);
+$('text').onclick=()=>save(false);
+reset(true);
+</script>
+
+</main>
+<footer>Edits stay in this tab until you reload or close it. Export a copy before leaving. Verify each source and draft before circulation. This tool does not send mail.</footer>
+</body>
+</html>

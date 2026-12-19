@@ -1,18 +1,23 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RFQ Intelligence</title>
-<style>
-body{max-width:940px;margin:6vh auto;padding:0 5%;font:17px/1.55 system-ui;color:#152e40;background:#f6f5ef}
-header{border-top:6px solid #147268;padding-top:18px;font-weight:bold;letter-spacing:.09em;color:#14635d}
-h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.04;margin:32px 0 14px;letter-spacing:-.045em}
-textarea,input{font:16px/1.6 monospace;display:block;width:100%;box-sizing:border-box;padding:12px;margin:8px 0}
-button,output{background:#123346;color:white;padding:12px 18px;border:0;font:inherit}
-button{cursor:pointer;background:#12665d}output{display:block;margin-top:26px;font-weight:bold}
-div{overflow:auto}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:12px;border-bottom:1px solid #ddd}a{color:#00655b}
+<title>RFQ Intelligence | Schweickart</title><style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;margin:0;background:#f6f5ee;color:#122f42}
+header{background:#0e293b;color:white;border-bottom:4px solid #199886}
+nav,main{width:min(100% - 36px,1020px);margin:auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+nav a{color:#e4fffc}nav strong,small{font:700 .8rem/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+main{padding:clamp(28px,5vw,65px) 0}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.03;letter-spacing:-.045em;margin:0 0 22px}
+p{max-width:72ch} textarea,select,input{display:block;font:1rem/1.6 ui-monospace,monospace;background:white;color:inherit;padding:12px;border:1px solid #789298;border-radius:4px;width:100%;margin:8px 0 16px}
+button,output{font:inherit;display:block;background:#0f3043;color:white;padding:14px 18px;border:0;border-radius:4px;font-weight:650}
+button{cursor:pointer;background:#00695f}button:hover{background:#0c504e}button:disabled{background:#566775;cursor:default}output{margin-top:24px}
+div{overflow:auto}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:12px;border-bottom:1px solid #cbd8da}th{background:#e0ebe8}
+a,small{color:#00675e}label{font-weight:650}section{padding:clamp(14px,3vw,28px);background:white;margin:20px 0;border:1px solid #cad8d7;border-radius:6px}
+h2{font-size:1.35rem;margin:.4em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}
+:focus-visible{outline:3px solid #ce7819;outline-offset:3px}
 </style>
-<header>SCHWEICKART EQUIPMENT</header>
-<h1>RFQ Intelligence</h1><strong>Where are quotes turning into orders?</strong><p>Use one row per request. Enter USD quote value and status Won, Lost, Open or Declined. Win rate counts decided bids only. The last column records the reason or next action.</p>
-<label for="data">RFQ,Segment,Value,Status,Note · Separate fields with commas. Omit headers and commas inside fields.</label>
+<header><nav><a href="../index.html">← All projects</a><strong>Schweickart Industries</strong></nav></header>
+<main><h1>RFQ Intelligence</h1><strong>Where are quotes turning into orders?</strong><p>Use one row per request. Enter USD quote value and status Won, Lost, Open or Declined. Win rate counts decided bids only. The last column records the reason or next action.</p>
+<p><small>Fictional data · Changes stay in this tab</small></p><label for="data">RFQ,Segment,Value,Status,Note · Separate fields with commas. Omit headers and commas inside fields.</label>
 <textarea id="data" rows="6" spellcheck="false">Q01,Fleet,45000,Won,Delivery
 Q02,Mining,90000,Open,Confirm duty cycle
 Q03,Fleet,28000,Lost,Price
@@ -20,10 +25,6 @@ Q04,Mining,18000,Declined,Capacity</textarea>
 <button id="reset">Restore sample</button>
 <output aria-live="polite"></output><div><table></table></div>
 <script>
-function integer(s){
- if(!/^[1-9]\d{0,6}$/.test(s)) throw Error('Enter positive whole units up to 9999999.');
- return Number(s);
-}
 function cents(s){
  if(!/^\d{1,10}(\.\d{1,2})?$/.test(s)) throw Error('Check prices. Use up to two decimal places.');
  return Math.round(Number(s)*100);
@@ -54,7 +55,7 @@ function analyze(rows){
     default:throw Error('Check status for '+id);
    }
  }
- const rate=won+lost?(100*won/(won+lost)).toFixed(1)+'%':'No decisions';
+ const rate=won+lost?(100*won/(won+lost)).toFixed(1)+'%':'N/A';
  return [rate+' win rate · '+money(booked)+' won · '+money(open)+' open',['RFQ','Segment','Value','Status','Reason or next action'],rows.map(([id,s,v,t,n])=>[id,s,money(cents(v)),t,n])];
 }
 function run(input){return analyze(parse(input))}
@@ -78,4 +79,5 @@ function render(){
 field.oninput=render;
 document.querySelector('#reset').onclick=()=>{field.value=original;render();};
 render();
-</script></html>
+</script>
+</main></html>

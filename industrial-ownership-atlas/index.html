@@ -1,47 +1,54 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Industrial Ownership Atlas</title>
-<style>
-body{max-width:940px;margin:6vh auto;padding:0 5%;font:17px/1.55 system-ui;color:#152e40;background:#f6f5ef}
-header{border-top:6px solid #147268;padding-top:18px;font-weight:bold;letter-spacing:.09em;color:#14635d}
-h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.04;margin:32px 0 14px;letter-spacing:-.045em}
-textarea,input{font:16px/1.6 monospace;display:block;width:100%;box-sizing:border-box;padding:12px;margin:8px 0}
-button,output{background:#123346;color:white;padding:12px 18px;border:0;font:inherit}
-button{cursor:pointer;background:#12665d}output{display:block;margin-top:26px;font-weight:bold}
-div{overflow:auto}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:12px;border-bottom:1px solid #ddd}a{color:#00655b}
+<title>Industrial Ownership Atlas | Schweickart</title><style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;margin:0;background:#f6f5ee;color:#122f42}
+header{background:#0e293b;color:white;border-bottom:4px solid #199886}
+nav,main{width:min(100% - 36px,1020px);margin:auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+nav a{color:#e4fffc}nav strong,small{font:700 .8rem/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+main{padding:clamp(28px,5vw,65px) 0}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.03;letter-spacing:-.045em;margin:0 0 22px}
+p{max-width:72ch} textarea,select,input{display:block;font:1rem/1.6 ui-monospace,monospace;background:white;color:inherit;padding:12px;border:1px solid #789298;border-radius:4px;width:100%;margin:8px 0 16px}
+button,output{font:inherit;display:block;background:#0f3043;color:white;padding:14px 18px;border:0;border-radius:4px;font-weight:650}
+button{cursor:pointer;background:#00695f}button:hover{background:#0c504e}button:disabled{background:#566775;cursor:default}output{margin-top:24px}
+div{overflow:auto}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:12px;border-bottom:1px solid #cbd8da}th{background:#e0ebe8}
+a,small{color:#00675e}label{font-weight:650}section{padding:clamp(14px,3vw,28px);background:white;margin:20px 0;border:1px solid #cad8d7;border-radius:6px}
+h2{font-size:1.35rem;margin:.4em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}
+:focus-visible{outline:3px solid #ce7819;outline-offset:3px}
 </style>
-<header>SCHWEICKART EQUIPMENT</header>
-<h1>Industrial Ownership Atlas</h1><strong>Who acquired this business?</strong><p>Search a small historical sample by buyer, business, or year. Each link opens company evidence. These transactions do not establish current ownership of individual plants or product lines.</p>
-<label for="data">Search transactions</label>
+<header><nav><a href="../index.html">← All projects</a><strong>Schweickart Media</strong></nav></header>
+<main><h1>Industrial Ownership Atlas</h1><strong>Who acquired this business?</strong><p>Search four transactions by buyer, business, or year. Each link opens company evidence. These transactions do not establish current ownership of individual plants or product lines.</p>
+<p><a href="../projects/industrial-acquisition-research/index.html">Build a transaction brief →</a></p><label for="data">Search transactions</label>
 <input id="data" type="search" placeholder="Try Eaton">
 <button id="reset">Show all</button>
 <output aria-live="polite"></output><div><table></table></div>
 <script>
-function integer(s){
- if(!/^[1-9]\d{0,6}$/.test(s)) throw Error('Enter positive whole units up to 9999999.');
- return Number(s);
-}
-function cents(s){
- if(!/^\d{1,10}(\.\d{1,2})?$/.test(s)) throw Error('Check prices. Use up to two decimal places.');
- return Math.round(Number(s)*100);
-}
-function money(n){
- if(!Number.isSafeInteger(n)) throw Error('Amount exceeds precision limit.');
- return (n/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
-}
-function parse(input){
- return input.trim().split(/\r?\n/).map((line,i)=>{
-   const row=line.split(',').map(s=>s.trim());
-   if(row.length!==5||row.includes('')) throw Error('Expected five fields on line '+(i+1));
-   return row;
- });
-}
 function analyze(query){
  const events=[
- ['2021','Eaton hydraulics business','Danfoss','https://www.danfoss.com/en/about-danfoss/news/cf/eaton-hydraulics-acquisition-finalized/'],
- ['2022','Meggitt PLC','Parker Hannifin','https://investors.parker.com/news-events/press-releases/detail/15/parker-completes-acquisition-of-meggitt-plc'],
- ['2023','HydraForce','Bosch Rexroth','https://www.bosch-presse.de/pressportal/us/en/suche.html?search=Mansuetti']
- ];
+  [
+    "2019",
+    "LORD Corporation",
+    "Parker Hannifin",
+    "https://investors.parker.com/news-events/press-releases/detail/91/parker-hannifin-completes-lord-acquisition"
+  ],
+  [
+    "2021",
+    "Eaton hydraulics business",
+    "Danfoss",
+    "https://www.eaton.com/us/en-us/company/news-insights/news-releases/2021/eaton-completes-sale-of-its-hydraulics-business-for--3-3-billion.html"
+  ],
+  [
+    "2022",
+    "Meggitt PLC",
+    "Parker Hannifin",
+    "https://investors.parker.com/news-events/press-releases/detail/15/parker-completes-acquisition-of-meggitt-plc"
+  ],
+  [
+    "2023",
+    "HydraForce",
+    "Bosch Rexroth",
+    "https://www.boschrexroth.com/en/ch/company/press/bosch-rexroth-completes-hydraforce-acquisition-15488.html"
+  ]
+];
  const matches=events.filter(row=>row.slice(0,3).join(' ').toLowerCase().includes(query.trim().toLowerCase()));
  return [matches.length+' of '+events.length+' acquisitions',['Year','Business acquired','Buyer','Source'],matches];
 }
@@ -71,4 +78,5 @@ function render(){
 field.oninput=render;
 document.querySelector('#reset').onclick=()=>{field.value=original;render();};
 render();
-</script></html>
+</script>
+</main></html>

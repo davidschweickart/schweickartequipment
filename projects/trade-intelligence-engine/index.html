@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Trade Intelligence Engine | Schweickart Industries</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#112c40;--teal:#08695f;--cream:#faf7ef;--line:#d7dedc;--muted:#4b626c}
+body{margin:0;background:var(--cream);font:1rem/1.55 system-ui,sans-serif;color:var(--navy);overflow-wrap:anywhere}
+header{background:var(--navy);color:white;border-bottom:5px solid #1b9082}
+main,nav{width:min(1120px,92%);margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav{padding:18px 0}
+nav a{color:#d8f6ee}a{color:var(--teal);text-underline-offset:3px}
+main{padding:clamp(24px,4vw,52px) 0 56px}
+small,.muted,footer{color:var(--muted);font-size:.92rem}
+.kicker{font-size:.8rem;font-weight:750;color:var(--teal);letter-spacing:.12em;text-transform:uppercase}
+h1{font:normal clamp(2.2rem,5vw,3.6rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.25em 0}
+h2{font-size:1.15rem;line-height:1.3;margin:0 0 14px}h3{font-size:1.03rem;margin:4px 0}
+p{margin:.55em 0}.deck{max-width:72ch;font-size:1.07rem;color:var(--muted);margin-bottom:26px}
+.box,article{border:1px solid var(--line);border-radius:10px;background:white;padding:clamp(16px,2.6vw,26px)}
+article{margin-top:12px;padding:18px}
+.split,.pair,.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.split{grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:start}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat{border-radius:8px;color:white;background:var(--navy);padding:17px}
+.stat:first-child{background:var(--teal)}
+.stat strong{font-size:clamp(1.3rem,3vw,1.85rem);display:block;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat span{font-size:.91rem;color:#e1f4f0}
+label{display:block;font-size:.92rem;font-weight:640;margin:0 0 12px}
+input,select,button{padding:10px 12px;border:1px solid #82949d;border-radius:6px;background:white;color:inherit;font:400 1rem/1.4 system-ui,sans-serif;width:100%;min-width:0}
+input,select{margin:5px 0 0}input[type=checkbox]{width:1.15rem;height:1.15rem;vertical-align:middle;accent-color:var(--teal);margin:0 4px 0 0}
+button{width:auto;background:var(--teal);color:white;border-color:var(--teal);font-weight:650;cursor:pointer}
+button:hover{background:var(--navy);color:white}button:disabled{opacity:.6;cursor:wait}
+.light{background:white;color:var(--teal)}
+:focus-visible{outline:3px solid #d57b12;outline-offset:3px}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:26px}
+.badge{background:#e3f4ef;color:#15594f;padding:4px 9px;font-weight:700;border-radius:6px;font-size:.83rem}
+.alert{background:#fff0db;color:#80380e}
+.money{font-variant-numeric:tabular-nums}
+.rule{border-bottom:1px solid var(--line);padding:11px 0}
+.track{height:10px;border-radius:3px;background:#edf1ef;overflow:hidden;margin:7px 0 14px}
+.track div{background:var(--teal);height:100%}
+[hidden]{display:none!important}
+@media(max-width:760px){.split,.stats{grid-template-columns:1fr}.stat{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;padding:14px}.pair{grid-template-columns:1fr;gap:0}.row>*{max-width:100%}}
+</style>
+</head>
+<body>
+<header><nav><strong>Schweickart Industries</strong><a href="../../index.html">← All projects</a></nav></header>
+<main>
+<div class="kicker">Trade intelligence  /  Scenario model</div>
+<h1>Trade Intelligence Engine</h1>
+<p class="deck">How much would a new duty change the cost of an incoming shipment? Compare two rates and see the effect on gross margin before you reprice a quote.</p>
+
+<div class="split">
+<form class="box" id="scenario" autocomplete="off">
+<h2>Shipment assumptions</h2>
+<p class="muted">Fictional batch of replacement valves. All amounts in USD.</p>
+<label>Units in shipment<input id="units" type="number" min="1" max="1000000" step="1" value="400" required></label>
+<label>Goods cost per unit<input id="cost" type="number" min="0" max="1000000" step=".01" value="80" required></label>
+<label>Assumed dutiable value per unit<input id="basis" type="number" min="0" max="1000000" step=".01" value="80" required></label>
+<label>Freight and other costs per shipment<input id="fees" type="number" min="0" max="100000000" step=".01" value="2000" required></label>
+<div class="pair">
+<label>Base rate (%)<input id="base" type="number" min="0" max="1000" step=".01" value="4" required></label>
+<label>New total rate (%)<input id="next" type="number" min="0" max="1000" step=".01" value="19" required></label>
+</div>
+<label>Planned selling price per unit<input id="price" type="number" min=".01" max="1000000" step=".01" value="125" required></label>
+<button type="reset" class="light">Restore example</button>
+</form>
+<section class="box" aria-live="polite">
+<div id="invalid" hidden>Please complete all fields with values inside the permitted ranges.</div>
+<div id="results">
+<h2>Shipment cost change</h2>
+<div class="stat"><strong id="delta"></strong><span id="change"></span></div>
+<p class="kicker" style="margin-top:26px">Landed cost per unit</p>
+<div class="row"><span>Base case</span><strong class="money" id="oldCost"></strong></div>
+<div class="track"><div id="oldBar" style="background:#5d7686"></div></div>
+<div class="row"><span>New case</span><strong class="money" id="newCost"></strong></div>
+<div class="track"><div id="newBar"></div></div>
+<div id="lines"></div>
+<h2 style="margin-top:24px">What would protect gross profit?</h2>
+<p id="target"></p>
+<p class="muted">This holds gross profit dollars per unit constant. Gross margin as a percentage can still change.</p>
+</div>
+</section>
+</div>
+<footer>Use assumed combined rates, including any incremental duty in the new rate. This model does not determine tariff classification, origin, exclusions, customs value or the duties actually owed. Verify those inputs independently. Totals use unrounded unit costs.</footer>
+
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function node(tag,text,style=''){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=style;
+  return el;
+}
+
+const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const pct=n=>(n*100).toFixed(1)+'%';
+function calculate(){
+  const valid=$('scenario').checkValidity();
+  $('invalid').hidden=valid;
+  $('results').hidden=!valid;
+  if(!valid)return;
+  const [units,cost,basis,fees,base,next,price]=['units','cost','basis','fees','base','next','price'].map(id=>$(id).valueAsNumber);
+  const landed=rate=>cost+fees/units+basis*rate/100;
+  const a=landed(base),b=landed(next),difference=basis*(next-base)/100;
+  const direction=difference>0?'increase':difference<0?'decrease':'change';
+  $('delta').textContent=money(Math.abs(difference*units))+' '+direction;
+  $('change').textContent=money(Math.abs(difference))+' '+direction+' per unit';
+  $('oldCost').textContent=money(a);
+  $('newCost').textContent=money(b);
+  const scale=Math.max(a,b)||1;
+  $('oldBar').style.width=a/scale*100+'%';
+  $('newBar').style.width=b/scale*100+'%';
+  $('lines').replaceChildren();
+  for(const [title,from,to] of [
+    ['Total duty',money(basis*units*base/100),money(basis*units*next/100)],
+    ['Total landed cost',money(a*units),money(b*units)],
+    ['Gross profit per unit',money(price-a),money(price-b)],
+    ['Gross margin',pct((price-a)/price),pct((price-b)/price)]
+  ]){
+    const row=node('div','','row rule');
+    row.append(node('span',title),node('strong',from+' → '+to,'money'));
+    $('lines').append(row);
+  }
+  $('target').textContent=price+difference>0
+    ? 'At '+money(price+difference)+' per unit, the new case would match the original gross profit of '+money(price-a)+' per unit.'
+    : 'At any positive selling price, the new gross profit exceeds the original loss per unit.';
+}
+$('scenario').oninput=calculate;
+$('scenario').onreset=()=>setTimeout(calculate,0);
+$('scenario').onsubmit=event=>event.preventDefault();
+calculate();
+
+</script>
+</body>
+</html>

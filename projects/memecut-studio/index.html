@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>MemeCut Studio | Schweickart Media</title>
+<style>
+:root{color-scheme:light;--ink:#102e3f;--deep:#153b4c;--teal:#076f69;--line:#cbd6d1;--sun:#ffc267;--cream:#f6f4eb;--mist:#e2efea}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--ink);color:white}header div,main,footer{width:min(1180px,92%);margin:auto}
+header div{min-height:64px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+header a{color:inherit;font-size:.9rem;text-underline-offset:5px}header strong{font-family:Georgia,serif;font-size:1.25rem;line-height:1.1}
+header strong:before{content:"";display:inline-block;background:var(--sun);width:9px;height:16px;margin-right:9px}
+main{padding-top:clamp(24px,4vw,52px)}h1,h2,p{margin:0}
+h1{font:normal clamp(2.4rem,5vw,4.4rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:7px 0 12px}
+h2{font-size:1.25rem;line-height:1.35}p{max-width:68ch}.tag{color:var(--teal);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.15em}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(315px,1fr);align-items:start;gap:22px;margin-top:28px}
+.card{min-width:0;padding:clamp(16px,2vw,24px);background:white;border:1px solid var(--line);border-radius:14px}
+.stack{display:grid;gap:15px}.stack>*{min-width:0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>*{flex:auto}.sub,footer{font-size:.87rem;color:#415966}footer{margin-top:30px;padding:18px 0 36px;border-top:1px solid var(--line)}
+button,input,select,textarea{font:inherit;min-height:44px;border:1px solid #94aaa9;border-radius:7px;background:white;color:inherit;padding:9px 12px;max-width:100%}
+button{cursor:pointer;font-weight:650}button[disabled]{opacity:.5;cursor:default}button:hover:enabled{background:var(--mist)}
+button.primary,button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}button.primary:hover:enabled,button[aria-pressed=true]:hover{background:#045751}
+:focus-visible{outline:3px solid #c3670a;outline-offset:3px}
+label{display:block;font-weight:650;font-size:.93rem}label>:is(input,select,textarea){display:block;width:100%;margin-top:5px;font-weight:400;font-size:1rem}
+textarea{resize:vertical}input[type=range]{accent-color:var(--teal);padding:0}
+[role=status]{font-size:.9rem;color:#075e59;min-height:1.4em;overflow-wrap:anywhere}
+@media(max-width:810px){.layout{grid-template-columns:100%;gap:16px}header strong{font-size:1rem}header a{font-size:.8rem}main{padding-top:20px}}
+
+canvas{width:100%;max-height:70vh;object-fit:contain;background:var(--mist);border-radius:6px}
+input[type=file]{padding:6px;font-size:.85rem}input::file-selector-button{border:0;padding:9px;background:var(--mist);color:var(--ink);cursor:pointer}
+</style></head>
+<body><header><div><strong>Schweickart Media</strong><a href="../../index.html">← Portfolio</a></div></header>
+<main><div class="tag">Image editor</div><h1>MemeCut Studio</h1><p>Put a caption on an illustration or a local photo, then save a PNG. The image stays in this browser.</p>
+
+<div class="layout">
+<section class="card stack" aria-label="Preview">
+<canvas id="art" width="1200" height="900" role="img" aria-label="Captioned illustration of a forklift in a warehouse"></canvas>
+<p class="sub" id="size"></p></section>
+<section class="card stack" aria-label="Editor">
+<h2>Compose your image</h2>
+<label>Choose a local photo<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
+<p class="sub">JPEG, PNG or WebP up to 10 MB. Use an image you have permission to share.</p>
+<label>Top caption<input type="text" id="top" maxlength="90" value="THE RUSH ORDER"></label>
+<label>Bottom caption<input type="text" id="bottom" maxlength="90" value="WAITING FOR APPROVAL"></label>
+<label>Caption style<select id="theme"><option value="navy">Navy and amber</option><option value="white">Black and white</option><option value="teal">Teal and cream</option></select></label>
+<label>Type size<input type="range" min="4" max="11" value="7" id="font"></label>
+<div class="row"><button id="reset">Reset sample</button><button class="primary" id="save">Save PNG</button></div>
+<p role="status" id="message"></p>
+</section></div>
+
+</main>
+<footer>Schweickart Media · Local browser demo. No uploads or tracking. Reloading clears the workspace.</footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+function download(blob,name){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download=name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+
+const canvas=byId('art'), ctx=canvas.getContext('2d'), notice=byId('message');
+let photo=null, job=0;
+function warehouse(){
+  const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
+  const circle=(x,y,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill()};
+  const navy='#123343', steel='#315563',amber='#ffb647';
+  rect(0,0,1200,900,'#d5e6e1');
+  for(let x=20;x<1200;x+=200){
+    rect(x,170,174,150,'#fdf6db');
+    rect(x+85,170,5,150,'#b4cdc8');
+    rect(x,240,174,5,'#b4cdc8');
+    rect(x+180,150,15,500,'#98b9b6');
+  }
+  rect(0,615,1200,285,'#98b9b6');
+  rect(0,716,1200,12,'#ffe2a6');
+  const crate=(x,y,w,h)=>{
+    rect(x,y,w,h,'#ab7747');rect(x+6,y+6,w-12,h-12,'#daab71');
+    rect(x+w*.44,y+5,w*.12,h-10,'#f7c892');rect(x+16,y+20,w*.2,h*.2,'#fff7dc');
+  };
+  for(let x=-24;x<210;x+=128){crate(x,500,124,112);crate(x,384,124,112)}
+  ctx.fillStyle='#638e8e';ctx.beginPath();ctx.ellipse(620,665,444,30,0,0,Math.PI*2);ctx.fill();
+  rect(282,306,369,26,navy);rect(308,325,21,200,navy);
+  rect(610,318,21,200,navy);rect(337,277,36,29,'#eb7732');
+  rect(342,388,29,96,steel);rect(368,461,84,30,steel);
+  rect(535,410,20,88,steel);rect(504,398,80,13,steel);
+  rect(247,478,434,156,amber);rect(243,553,124,53,steel);
+  for(let i=0;i<5;i++)rect(255+i*21,558,8,42,navy);
+  rect(402,500,160,73,navy);rect(479,515,10,43,amber);rect(463,531,42,10,amber);
+  for(const x of [342,605]){circle(x,615,64,navy);circle(x,615,34,steel);circle(x,615,16,'#f3e8ca')}
+  rect(677,225,26,419,navy);rect(712,225,14,349,steel);rect(720,548,369,17,navy);
+  crate(752,350,294,194);
+  ctx.fillStyle=navy;ctx.font='bold 55px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('↑↑',987,480);
+}
+function paint(){
+  const w=canvas.width,h=canvas.height;
+  ctx.fillStyle='#f5f4e9';ctx.fillRect(0,0,w,h);
+  if(photo)ctx.drawImage(photo,0,0,w,h);else warehouse();
+  const colors={navy:['#0e2a3b','#ffce75'],white:['#111','#fff'],teal:['#035d5b','#fff8df']}[byId('theme').value];
+  const band=Math.round(h*.18);
+  ['top','bottom'].forEach((id,i)=>{
+    const text=byId(id).value.trim();
+    if(!text)return;
+    const y=i?h-band:0;
+    ctx.fillStyle=colors[0];ctx.fillRect(0,y,w,band);
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    const size=Math.min(w*Number(byId('font').value)/100,band*.72);
+    ctx.font='900 '+size+'px sans-serif';
+    const lines=[text];
+    if(ctx.measureText(text).width>w*.94 && text.includes(' ')){
+      const spaces=Array.from(text.matchAll(/ /g),m=>m.index);
+      const split=spaces.sort((a,b)=>Math.abs(a-text.length/2)-Math.abs(b-text.length/2))[0];
+      lines.splice(0,1,text.slice(0,split),text.slice(split+1));
+    }
+    const font=Math.min(size,band*.75/lines.length,...lines.map(s=>size*w*.94/Math.max(1,ctx.measureText(s).width)));
+    ctx.font='900 '+font+'px sans-serif';ctx.fillStyle=colors[1];
+    lines.forEach((s,j)=>ctx.fillText(s,w/2,y+band*(j+.5)/lines.length,w*.94));
+  });
+  byId('size').textContent=(photo?'Local image':'Original illustration')+' · '+w+' × '+h+' px';
+  canvas.setAttribute('aria-label',[byId('top').value,photo?'Selected photo':'Forklift illustration',byId('bottom').value].join(' — '));
+}
+byId('photo').onchange=async event=>{
+  const file=event.target.files[0], token=++job;
+  if(!file)return;
+  if(file.size>10000000 || !['image/jpeg','image/png','image/webp'].includes(file.type)){
+    notice.textContent='Choose a supported file up to 10 MB. The preview is unchanged.';return;
+  }
+  const url=URL.createObjectURL(file);
+  try{
+    const img=new Image();img.src=url;
+    await img.decode();
+    if(token!==job)return;
+    const w=img.naturalWidth,h=img.naturalHeight;
+    if(w*h>40000000||Math.max(w/h,h/w)>5)throw Error();
+    const ratio=Math.min(1,2400/Math.max(w,h));
+    photo=img;canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+    paint();notice.textContent='Photo ready.';
+  }catch(error){
+    if(token===job)notice.textContent='Could not open this image. Try a smaller photo with a less extreme aspect ratio.';
+  }finally{URL.revokeObjectURL(url)}
+};
+for(const id of ['top','bottom','font','theme'])byId(id).oninput=()=>{notice.textContent='';paint()};
+byId('reset').onclick=()=>{
+  job++;photo=null;canvas.width=1200;canvas.height=900;
+  byId('photo').value='';byId('top').value='THE RUSH ORDER';byId('bottom').value='WAITING FOR APPROVAL';
+  byId('font').value=7;byId('theme').value='navy';notice.textContent='';paint();
+};
+byId('save').onclick=()=>canvas.toBlob(blob=>{
+  if(blob){download(blob,'memecut.png');notice.textContent='PNG prepared.'}
+  else notice.textContent='Export failed. Try a smaller image.';
+},'image/png');
+paint();
+
+</script></body></html>

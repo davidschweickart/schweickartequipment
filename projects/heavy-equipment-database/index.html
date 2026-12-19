@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Search twelve fictional machine specifications by application, weight and engine power. Select two or three machines to compare them side by side.">
+<title>Heavy Equipment Database | Schweickart Equipment</title>
+<style>
+:root{color-scheme:light;--ink:#112c3c;--teal:#076a61;--line:#d2dfda;--paper:#f7f5ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,aside{background:var(--ink);color:white}
+main,nav{max-width:1160px;padding:0 5%;margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+nav{padding-block:1rem}
+nav a{color:#b6f5dd;text-underline-offset:.25em}
+h1{font-size:clamp(2.2rem,5vw,4rem);margin:.45rem 0;letter-spacing:-.05em;line-height:1.05}
+h2{font-size:1.3rem;line-height:1.2;letter-spacing:-.025em;margin:0 0 .7rem}
+p{margin:.6rem 0 1rem;max-width:73ch}
+.kicker{color:var(--teal);font-size:.78rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;margin-top:2.5rem}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:1rem;align-items:start;margin:1.6rem 0}
+section,aside,details{padding:clamp(1rem,2vw,1.6rem);border-radius:.7rem;min-width:0}
+section,details{border:1px solid var(--line);background:white}
+small,footer{font-size:.89rem}
+footer{margin:1.6rem 0 3rem;color:#435c63}
+input,select,button{border-radius:.35rem;font:inherit;padding:.52rem .6rem;border:1px solid #94aba6;color:var(--ink);background:white;min-height:44px}
+input,select{width:100%;display:block;margin-top:.25rem}
+label{font-size:.94rem;font-weight:550;min-width:0}
+label input,label select{font-size:1rem;font-weight:400}
+button,summary{cursor:pointer;font-weight:650}
+button{color:var(--teal);font-size:.93rem;border-color:var(--teal)}
+button:hover,button[aria-pressed=true]{background:var(--teal);color:white}
+:focus-visible{outline:3px solid #ca6a17;outline-offset:2px}
+:invalid{border-color:#bd4817}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+fieldset{border:0;padding:1rem 0;min-width:0;margin:0}
+legend{border-top:1px solid var(--line);padding:.7rem 0 0;width:100%;font-weight:700;color:var(--teal)}
+aside .big{display:block;font-size:clamp(1.7rem,3.5vw,2.65rem);letter-spacing:-.04em;line-height:1.3;color:#a5f6dc;overflow-wrap:anywhere}
+aside .row{border-top:1px solid #466070;padding:.66rem 0}
+aside p,aside small{color:#d7e7e6}
+aside h2{margin-top:1.4rem}
+aside h2:first-child{margin-top:0}
+.bar{display:flex;overflow:hidden;gap:1px;margin:1rem 0 1.5rem;border-radius:3px}
+.bar div{height:.65rem}
+.swatch{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.48rem}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.kicker{margin-top:1.5rem}nav{gap:.3rem}}
+@media(max-width:490px){.fields{grid-template-columns:1fr}nav{font-size:.91rem}}
+
+.grid{display:block}
+section,aside{margin:1.2rem 0}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:1rem;margin-bottom:1rem}
+#cards section{margin:0}
+#cards button{width:100%;margin-top:1rem}
+#cards .row{border-top:1px solid var(--line);padding:.35rem 0}
+#cards small{color:var(--teal);font-weight:700}
+#comparison{overflow:auto}
+table{border-collapse:collapse;width:100%;margin-top:1rem}
+th,td{text-align:left;padding:.45rem .8rem;border-top:1px solid #476273}
+th{color:#abf0dd}
+button:disabled{opacity:.62;cursor:default}
+</style>
+</head>
+<body>
+<header><nav><strong>Schweickart Equipment</strong><a href="../../index.html">All projects</a></nav></header>
+<main>
+<p class="kicker">Equipment / Synthetic demo</p>
+<h1>Heavy Equipment Database</h1>
+<p>Search twelve fictional machine specifications by application, weight and engine power. Select two or three machines to compare them side by side.</p>
+<noscript>Enable JavaScript to explore the sample.</noscript>
+<section>
+<div class="fields">
+<label>Search by model or application<input id="search" type="search" placeholder="Try trenching"></label>
+<label>Machine type<select id="type"><option value="">All types</option></select></label>
+<label>Maximum operating weight (lb)<input type="number" id="weight" min="0" step="any" placeholder="No limit"></label>
+<label>Minimum engine power (hp)<input type="number" id="power" min="0" step="any" placeholder="No minimum"></label>
+</div><br>
+<div class="row"><strong id="status" role="status"></strong>
+<div class="row"><button id="reset">Clear filters</button><button id="export">Export matches (CSV)</button></div></div>
+</section>
+<aside aria-label="Comparison"><div class="row"><h2 id="count">Compare machines</h2><button id="clear">Clear comparison</button></div>
+<div id="comparison" role="region" tabindex="0" aria-label="Selected models"></div>
+</aside>
+<div id="cards"></div>
+<details><summary>Reading the sample data</summary>
+<p>All models, series names and specifications are invented. The catalog uses operating weight, nominal engine power and illustrative hydraulic pump flow. Flow alone does not establish implement compatibility. Verify actual configurations and ratings with the manufacturer. The CSV contains the currently filtered catalog, independent of the selected comparison.</p></details>
+<footer>Fictional examples • No uploads or saved inputs • Reload to restore defaults</footer>
+</main>
+<script>
+'use strict';
+
+// Model, family, application, operating pounds, engine horsepower, hydraulic gallons per minute.
+const machines=[
+ ['AX-45','Excavator','Urban trenching',10200,44,24],
+ ['AX-85','Excavator','Utility trenching',18450,69,39],
+ ['AX-220','Excavator','Bulk excavation',49800,164,108],
+ ['WL-10','Wheel loader','Yard loading',16200,101,29],
+ ['WL-20','Wheel loader','Aggregate handling',33800,192,57],
+ ['WL-40','Wheel loader','Quarry loading',56200,284,81],
+ ['CT-60','Track loader','Landscape grading',7900,62,18],
+ ['CT-75','Track loader','Light site preparation',9700,74,23],
+ ['CT-95','Track loader','Material handling',11750,94,32],
+ ['DZ-5','Dozer','Finish grading',20200,96,35],
+ ['DZ-7','Dozer','Road grading',37900,166,54],
+ ['DZ-9','Dozer','Bulk earthmoving',65800,292,76]
+];
+const $=id=>document.getElementById(id);
+const picked=new Set();
+const cols=['Model','Machine type','Application','Weight (lb)','Power (hp)','Flow (gpm)'];
+const format=v=>v.toLocaleString('en-US');
+const inputs=['search','type','weight','power'];
+for(const type of new Set(machines.map(m=>m[1]))) $('type').add(new Option(type,type));
+function filtered(){
+  if(!$('weight').validity.valid || !$('power').validity.valid) return null;
+  const q=$('search').value.trim().toLowerCase();
+  return machines.filter(m=>m.slice(0,3).join(' ').toLowerCase().includes(q) &&
+    (!$('type').value||m[1]===$('type').value) &&
+    (!$('weight').value||m[3]<=Number($('weight').value)) && m[4]>=Number($('power').value));
+}
+function compare(){
+  const rows=[...picked];
+  $('count').textContent='Compare machines ('+rows.length+'/3)';
+  $('clear').disabled=!rows.length;
+  $('comparison').innerHTML=rows.length ?
+    '<table><thead><tr><th>Model</th>'+rows.map(m=>'<th scope="col">'+m[0]+'</th>').join('')+'</tr></thead><tbody>'+
+    cols.slice(1).map((name,i)=>'<tr><th scope="row">'+name+'</th>'+rows.map(m=>'<td>'+format(m[i+1])+'</td>').join('')+'</tr>').join('')+
+    '</tbody></table>' : '<p>Use the Compare buttons below. Selections stay in place when you filter.</p>';
+  for(const el of document.querySelectorAll('button[data-id]')){
+    const m=machines[Number(el.dataset.id)];
+    const active=picked.has(m);
+    el.setAttribute('aria-pressed',String(active));
+    el.disabled=!active && rows.length===3;
+    el.textContent=(active?'Remove ':'Compare ')+m[0];
+  }
+}
+function render(){
+  const rows=filtered();
+  $('status').textContent=rows?rows.length+' of '+machines.length+' machines':'Use nonnegative numbers in both filters.';
+  $('export').disabled=!rows?.length;
+  $('cards').innerHTML=(rows||[]).map(m=>
+    '<section><small>'+m[1]+'</small><h2>'+m[0]+'</h2><p>'+m[2]+'</p>'+
+    cols.slice(3).map((label,i)=>'<div class="row"><span>'+label+'</span><strong>'+format(m[i+3])+'</strong></div>').join('')+
+    '<button data-id="'+machines.indexOf(m)+'">Compare</button></section>').join('');
+  compare();
+}
+$('cards').onclick=e=>{
+  const m=machines[Number(e.target.dataset.id)];
+  if(!m) return;
+  if(picked.has(m)) picked.delete(m);
+  else if(picked.size<3) picked.add(m);
+  compare();
+};
+$('clear').onclick=()=>{picked.clear();compare()};
+$('reset').onclick=()=>{for(const id of inputs) $(id).value='';render()};
+for(const id of inputs) $(id).addEventListener('input',render);
+$('export').onclick=()=>{
+  const rows=filtered();
+  if(!rows?.length) return;
+  const csv=[cols,...rows].map(row=>row.join(',')).join('\r\n');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  link.download='synthetic-equipment.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+render();
+
+</script>
+</body>
+</html>

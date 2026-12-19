@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Readiness Exercise | Schweickart Industries</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#102f43;--green:#006b61;--mint:#d9eee6;--line:#cdd9d6;--paper:#f7f5ee;--light:#48606b;--amber:#9a4218}
+body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.5 system-ui,sans-serif}
+a{color:inherit}nav{display:flex;justify-content:space-between;align-items:center;gap:1em;background:var(--navy);color:white;padding:16px max(calc((100% - 1080px)/2),5vw);font-size:.87rem}
+nav b{letter-spacing:.09em;font-size:.8rem}nav a{white-space:nowrap;text-underline-offset:4px}
+main{width:min(1080px,90%);margin:36px auto}h1,h2,p{margin:0 0 .6em}h1{font:normal clamp(2.25rem,5vw,3.5rem)/1.06 Georgia,serif;letter-spacing:-.035em}h2{font-size:1.14rem}
+header>p{max-width:65ch;color:var(--light);font-size:1.08rem}header small{color:var(--green);font-weight:750;text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:.8rem}
+section,aside{padding:clamp(15px,2.5vw,26px);border-radius:10px;border:1px solid var(--line);background:white;min-width:0}
+button,select,input{font:inherit;color:inherit;border:1px solid #819899;border-radius:6px;padding:9px 12px;background:white;min-height:44px}
+button{cursor:pointer;font-weight:650;font-size:.92rem}button:hover{background:var(--mint)}
+button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#004f49}
+:focus-visible{outline:3px solid #bb5417;outline-offset:3px}
+small,footer{font-size:.88rem;color:var(--light)}footer{margin:24px 0;border-top:1px solid var(--line);padding-top:1em}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:22px 0}
+.summary{background:var(--navy);color:white;padding:22px;border-radius:8px;margin-bottom:22px}
+.summary p{margin:0}.summary small{color:#dbece9}
+.big{display:block;line-height:1.16;font:normal 2rem/1.15 Georgia,serif;margin:.35em 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{margin:24px auto}nav b{font-size:.72rem}}
+@media print{nav,.actions{display:none}body,main{margin:0;width:100%}section,aside{padding:12px}.summary,.summary small{background:white;color:black}.grid{display:block}}
+
+.order{display:flex;flex-wrap:wrap;gap:10px 32px;padding:16px 20px;background:var(--mint);border-radius:8px;margin:18px 0}
+.check{display:grid;grid-template-columns:1fr 146px;gap:10px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}
+.check label{display:block;font-weight:700}.check small{display:block;margin-top:4px}
+em{display:inline-block;margin-left:6px;font-weight:bold;font-size:.71rem;letter-spacing:.06em;color:var(--amber);font-style:normal;text-transform:uppercase}
+select{font-size:.91rem;max-width:100%}
+ol{padding-left:20px}li{margin:0 0 16px;padding-left:6px}li small{display:block;margin-bottom:2px}
+.grid{align-items:start}progress{width:100%;accent-color:var(--green);margin-top:.6em}
+@media(max-width:440px){.check{grid-template-columns:1fr}.check select{width:100%}}
+
+</style>
+</head>
+<body>
+<nav><b>SCHWEICKART INDUSTRIES</b><a href="../../index.html">← Portfolio</a></nav>
+<main>
+<header><small>Sourcing workshop · Fictional example</small>
+<h1>Supplier Readiness Exercise</h1><p>Could an alternate supplier cover the next production run? Review the evidence for a fictional order and build an action list for the next call.</p></header>
+<noscript>Enable JavaScript to use this local demonstration.</noscript>
+
+<div class="order"><strong>Trial order</strong><span>400 valve blocks</span><span>Revision C</span><span>10 operating days to receipt</span></div>
+<div class="actions">
+<button id="sample">Load example</button><button id="clear">Start blank</button><button class="primary" id="print">Print review</button>
+</div>
+<div class="grid">
+<section>
+<h2>Evidence checklist</h2>
+<p><small>Choose Verified only when the record meets the condition. Use Incomplete for gaps and Unknown for missing evidence.</small></p>
+<div id="checks"></div>
+</section>
+<aside>
+<div class="summary" aria-live="polite">
+<small id="score"></small><strong id="result" class="big"></strong>
+<p id="reason"></p>
+<progress id="bar" aria-label="Verified checks" max="6" value="0"></progress>
+</div>
+<h2>Action list</h2>
+<ol id="tasks"></ol>
+<small>Gates take priority. Once all gates are verified, close remaining items before requesting a release review. This practice exercise cannot authorize a purchase or supplier approval.</small>
+</aside>
+</div>
+
+<footer>Schweickart Industries · Synthetic data. Changes stay in this tab and clear on reload.</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+// Each row holds the evidence check, the responsible role, the next action, the gate flag and sample response.
+const criteria = [
+ ['Drawing control','The supplier acknowledged the revision C drawing.','Engineering','Send the current drawing and request written acknowledgement.',true,2],
+ ['Sample inspection','The quality team accepted a sample against revision C.','Quality','Review the sample report and document any unresolved dimensions.',true,1],
+ ['Capacity','The production schedule reserves 400 units before dispatch.','Planning','Get a dated production slot and confirm the reserved quantity.',true,2],
+ ['Delivery window','The carrier can deliver 400 units by day 10.','Logistics','Confirm dispatch and arrival dates with the carrier.',true,0],
+ ['Quote terms','Pricing, packaging and freight responsibilities are documented.','Purchasing','Reconcile the quoted cost and freight terms with the trial order.',false,2],
+ ['Escalation contact','The supplier named a backup contact for order delays.','Supplier manager','Confirm the primary and backup contacts for missed milestones.',false,1]
+];
+const choices = ['Unknown','Incomplete','Verified'];
+const fields = criteria.map(([title,condition,owner,action,gate,sample],i)=>{
+  const row=document.createElement('div');
+  row.className='check';
+  const left=document.createElement('div');
+  const label=document.createElement('label');
+  label.htmlFor='evidence'+i;
+  label.textContent=title;
+  if(gate){
+    const tag=document.createElement('em');
+    tag.textContent='Gate';
+    label.append(tag);
+  }
+  const hint=document.createElement('small');
+  hint.id='hint'+i;
+  hint.textContent=condition;
+  const field=document.createElement('select');
+  field.id=label.htmlFor;
+  field.setAttribute('aria-describedby',hint.id);
+  choices.forEach((name,index)=>field.add(new Option(name,index)));
+  field.selectedIndex=sample;
+  field.onchange=review;
+  left.append(label,hint);
+  row.append(left,field);
+  $('checks').append(row);
+  return field;
+});
+function review(){
+  const open=criteria.map((row,i)=>[...row,fields[i].selectedIndex])
+    .filter(row=>row[6]!==2)
+    .sort((a,b)=>Number(b[4])-Number(a[4]));
+  const gates=open.filter(row=>row[4]).length;
+  const done=criteria.length-open.length;
+  $('bar').max=criteria.length;
+  $('bar').value=done;
+  $('score').textContent=done+' of '+criteria.length+' checks verified';
+  $('result').textContent=gates?'Hold for evidence':open.length?'Close remaining items':'Ready for review';
+  $('reason').textContent=gates?gates+(gates===1?' gate remains open.':' gates remain open.'):open.length?'All gates verified. Follow up on the items below.':'All checks verified. Request a human release decision.';
+  $('tasks').replaceChildren();
+  for(const [title,condition,owner,action,gate,sample,status] of open){
+    const item=document.createElement('li');
+    const caption=document.createElement('small');
+    caption.textContent=owner+' · '+choices[status]+(gate?' · Gate':'');
+    item.append(caption,action);
+    $('tasks').append(item);
+  }
+  if(!open.length){
+    const item=document.createElement('li');
+    item.textContent='Route the completed record to the accountable buyer for review.';
+    $('tasks').append(item);
+  }
+}
+$('sample').onclick=()=>{fields.forEach((f,i)=>f.selectedIndex=criteria[i][5]); review();};
+$('clear').onclick=()=>{fields.forEach(f=>f.selectedIndex=0); review();};
+$('print').onclick=()=>window.print();
+review();
+
+</script>
+</body>
+</html>

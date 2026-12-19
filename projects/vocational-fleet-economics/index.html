@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimate truck ownership costs over a full loan term. Separate road fuel from stationary power take-off (PTO) fuel and test a diesel price increase.">
+<title>Vocational Fleet Economics | Schweickart Logistics</title>
+<style>
+:root{color-scheme:light;--ink:#112c3c;--teal:#076a61;--line:#d2dfda;--paper:#f7f5ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,aside{background:var(--ink);color:white}
+main,nav{max-width:1160px;padding:0 5%;margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+nav{padding-block:1rem}
+nav a{color:#b6f5dd;text-underline-offset:.25em}
+h1{font-size:clamp(2.2rem,5vw,4rem);margin:.45rem 0;letter-spacing:-.05em;line-height:1.05}
+h2{font-size:1.3rem;line-height:1.2;letter-spacing:-.025em;margin:0 0 .7rem}
+p{margin:.6rem 0 1rem;max-width:73ch}
+.kicker{color:var(--teal);font-size:.78rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;margin-top:2.5rem}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:1rem;align-items:start;margin:1.6rem 0}
+section,aside,details{padding:clamp(1rem,2vw,1.6rem);border-radius:.7rem;min-width:0}
+section,details{border:1px solid var(--line);background:white}
+small,footer{font-size:.89rem}
+footer{margin:1.6rem 0 3rem;color:#435c63}
+input,select,button{border-radius:.35rem;font:inherit;padding:.52rem .6rem;border:1px solid #94aba6;color:var(--ink);background:white;min-height:44px}
+input,select{width:100%;display:block;margin-top:.25rem}
+label{font-size:.94rem;font-weight:550;min-width:0}
+label input,label select{font-size:1rem;font-weight:400}
+button,summary{cursor:pointer;font-weight:650}
+button{color:var(--teal);font-size:.93rem;border-color:var(--teal)}
+button:hover,button[aria-pressed=true]{background:var(--teal);color:white}
+:focus-visible{outline:3px solid #ca6a17;outline-offset:2px}
+:invalid{border-color:#bd4817}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+fieldset{border:0;padding:1rem 0;min-width:0;margin:0}
+legend{border-top:1px solid var(--line);padding:.7rem 0 0;width:100%;font-weight:700;color:var(--teal)}
+aside .big{display:block;font-size:clamp(1.7rem,3.5vw,2.65rem);letter-spacing:-.04em;line-height:1.3;color:#a5f6dc;overflow-wrap:anywhere}
+aside .row{border-top:1px solid #466070;padding:.66rem 0}
+aside p,aside small{color:#d7e7e6}
+aside h2{margin-top:1.4rem}
+aside h2:first-child{margin-top:0}
+.bar{display:flex;overflow:hidden;gap:1px;margin:1rem 0 1.5rem;border-radius:3px}
+.bar div{height:.65rem}
+.swatch{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.48rem}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.kicker{margin-top:1.5rem}nav{gap:.3rem}}
+@media(max-width:490px){.fields{grid-template-columns:1fr}nav{font-size:.91rem}}
+</style>
+</head>
+<body>
+<header><nav><strong>Schweickart Logistics</strong><a href="../../index.html">All projects</a></nav></header>
+<main>
+<p class="kicker">Equipment / Synthetic demo</p>
+<h1>Vocational Fleet Economics</h1>
+<p>Estimate truck ownership costs over a full loan term. Separate road fuel from stationary power take-off (PTO) fuel and test a diesel price increase.</p>
+<noscript>Enable JavaScript to explore the sample.</noscript>
+<div class="grid">
+<section id="inputs"><div class="row"><h2>Scenario inputs</h2><button type="button" id="reset">Reset example</button></div>
+<p><small>All amounts in USD. Results update as you edit.</small></p>
+<fieldset><legend>Ownership per truck</legend><div class="fields">
+<label>Purchase ($)<input id="cost" type="number" value="185000" min="1" max="10000000" step="any" required></label>
+<label>Resale at term end ($)<input id="resale" type="number" value="60000" min="0" max="10000000" step="any" required></label>
+<label>Down payment (%)<input id="down" type="number" value="20" min="0" max="100" step="any" required></label>
+<label>Annual interest (%)<input id="rate" type="number" value="6" min="0" max="50" step="any" required></label>
+<label>Term (years)<input id="years" type="number" value="5" min="1" max="20" step="1" required></label>
+<label>Identical trucks<input id="units" type="number" value="8" min="1" max="10000" step="1" required></label>
+</div></fieldset>
+<fieldset><legend>Annual use per truck</legend><div class="fields">
+<label>Road miles<input id="miles" type="number" value="30000" min="1" max="500000" step="any" required></label>
+<label>Road MPG<input id="mpg" type="number" value="6" min="0.1" max="100" step="any" required></label>
+<label>Stationary PTO hours<input id="pto" type="number" value="500" min="0" max="8760" step="any" required></label>
+<label>PTO gallons per hour<input id="burn" type="number" value="1.5" min="0" max="100" step="any" required></label>
+<label>Diesel ($/gal)<input id="fuel" type="number" value="4" min="0" max="100" step="any" required></label>
+<label>Price increase ($/gal)<input id="shock" type="number" value="0.75" min="0" max="100" step="any" required></label>
+</div></fieldset>
+<fieldset><legend>Other costs per truck</legend><div class="fields">
+<label>Maintenance ($/mile)<input id="service" type="number" value="0.35" min="0" max="40" step="any" required></label>
+<label>Insurance and fees ($/yr)<input id="fixed" type="number" value="6500" min="0" max="1000000" step="any" required></label>
+</div></fieldset>
+</section>
+<aside id="result" aria-label="Estimate" aria-live="polite" aria-atomic="true"></aside>
+</div>
+<details><summary>Method and limits</summary><p>Each truck runs the same annual duty cycle. A level monthly loan finances the purchase price less the down payment. The annual cost includes straight-line depreciation and average interest over the term. Loan principal is already reflected in depreciation. Road MPG excludes stationary PTO use. Maintenance is mileage-based. The estimate excludes driver wages, downtime, inflation, tax effects and the time value of money. Results are rounded for display.</p></details>
+<footer>Fictional examples • No uploads or saved inputs • Reload to restore defaults</footer>
+</main>
+<script>
+'use strict';
+
+function estimate({cost,resale,down,rate,years,units,miles,mpg,pto,burn,fuel,shock,service,fixed}){
+  if(resale>cost) return 'Resale must be at or below purchase price.';
+  const principal=cost*(1-down/100), periods=12*years, r=rate/1200;
+  const payment=r ? principal*r/-Math.expm1(-periods*Math.log1p(r)) : principal/periods;
+  const interest=Math.max(0,periods*payment-principal)/years;
+  const gallons=miles/mpg+pto*burn;
+  const parts=[['Depreciation',(cost-resale)/years],['Interest',interest],
+    ['Diesel',gallons*fuel],['Maintenance',service*miles],['Insurance and fees',fixed]];
+  const annual=parts.reduce((sum,[,v])=>sum+v,0);
+  return big('Annual fleet cost',usd(annual*units))+
+    '<p>'+usd(annual/miles,2)+' per road mile including PTO use</p>'+
+    row('Full-term fleet cost',usd(annual*units*years))+
+    row('Monthly payment per truck',usd(payment,2))+
+    '<h2>One truck per year</h2>'+big('Ownership and operation',usd(annual))+report(parts)+
+    '<h2>Fuel sensitivity</h2>'+row('Annual fleet gallons',(gallons*units).toLocaleString('en-US',{maximumFractionDigits:1}))+
+    row('Additional annual fuel cost',usd(gallons*shock*units))+
+    row('Fleet at '+usd(fuel+shock,2)+'/gal',usd((annual+gallons*shock)*units));
+}
+
+const $ = id => document.getElementById(id);
+const usd = (v,d=0) => v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:d});
+const row = (key,value) => '<div class="row"><span>'+key+'</span><strong>'+value+'</strong></div>';
+const big = (label,value) => '<span>'+label+'</span><strong class="big">'+value+'</strong>';
+function report(parts) {
+  const total = parts.reduce((sum,[,v])=>sum+v,0);
+  const colors=['#82e3c8','#f6bf78','#b5c7fe','#fda49c','#dfebf3'];
+  let bars='',items='';
+  parts.forEach(([key,value],i)=>{
+    bars+='<div style="background:'+colors[i]+';width:'+(total ? 100*value/total : 0)+'%"></div>';
+    items+=row('<i class="swatch" style="background:'+colors[i]+'"></i>'+key,usd(value));
+  });
+  return '<div class="bar" aria-hidden="true">'+bars+'</div>'+items;
+}
+function render(){
+  const inputs=Array.from(document.querySelectorAll('input'));
+  const invalid=inputs.find(x=>!x.validity.valid);
+  if(invalid){
+    $('result').textContent='Check '+invalid.labels[0].textContent+' (range '+invalid.min+' to '+invalid.max+').';
+    return;
+  }
+  $('result').innerHTML=estimate(Object.fromEntries(inputs.map(x=>[x.id,x.valueAsNumber])));
+}
+$('inputs').addEventListener('input',render);
+$('reset').onclick=()=>{document.querySelectorAll('input').forEach(x=>x.value=x.defaultValue);render()};
+render();
+
+</script>
+</body>
+</html>

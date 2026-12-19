@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent Orchestration | Schweickart</title><style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;margin:0;background:#f6f5ee;color:#122f42}
+header{background:#0e293b;color:white;border-bottom:4px solid #199886}
+nav,main{width:min(100% - 36px,1020px);margin:auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+nav a{color:#e4fffc}nav strong,small{font:700 .8rem/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+main{padding:clamp(28px,5vw,65px) 0}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.03;letter-spacing:-.045em;margin:0 0 22px}
+p{max-width:72ch} textarea,select,input{display:block;font:1rem/1.6 ui-monospace,monospace;background:white;color:inherit;padding:12px;border:1px solid #789298;border-radius:4px;width:100%;margin:8px 0 16px}
+button,output{font:inherit;display:block;background:#0f3043;color:white;padding:14px 18px;border:0;border-radius:4px;font-weight:650}
+button{cursor:pointer;background:#00695f}button:hover{background:#0c504e}button:disabled{background:#566775;cursor:default}output{margin-top:24px}
+div{overflow:auto}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:12px;border-bottom:1px solid #cbd8da}th{background:#e0ebe8}
+a,small{color:#00675e}label{font-weight:650}section{padding:clamp(14px,3vw,28px);background:white;margin:20px 0;border:1px solid #cad8d7;border-radius:6px}
+h2{font-size:1.35rem;margin:.4em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}
+:focus-visible{outline:3px solid #ce7819;outline-offset:3px}
+</style>
+<header><nav><a href="../../index.html">← All projects</a><strong>Schweickart Technologies</strong></nav></header>
+<main><h1>AI Agent Orchestration</h1><p>Walk a research assignment through independent checks, reject an unsupported draft and see what must run again. This is a local workflow simulator. It calls no models and sends nothing.</p>
+<label for="assignment">Research assignment</label>
+<select id="assignment"><option>Check a supplier ownership change</option><option>Review a fleet cost estimate</option></select>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><button id="step">Run next stage</button><button id="reset">Reset</button></div>
+<output aria-live="polite" id="status"></output>
+<div><table><thead><tr><th>Role</th><th>Depends on</th><th>State</th><th>Result</th></tr></thead><tbody id="stages"></tbody></table></div>
+<section><small>Human review</small><h2>Check the draft before approval</h2>
+<p id="draft"></p><div style="display:flex;flex-wrap:wrap;gap:12px"><button id="revise">Return for revision</button><button id="approve">Approve locally</button></div></section>
+<details><summary>Run history</summary><ol id="log"></ol></details>
+<script>
+const $=id=>document.getElementById(id);
+const graph=[
+ {name:'Intake',requires:[]},
+ {name:'Evidence',requires:[0]},
+ {name:'Scope check',requires:[0]},
+ {name:'Editor',requires:[1,2]},
+ {name:'Reviewer',requires:[3]}
+];
+const scenarios=[
+ ['Identify the acquired business.','A fictional release records a sale of the valve division.','The parent company was outside the transaction.','A buyer acquired the valve division.','The example covers the valve division only. Current ownership still needs verification.'],
+ ['Evaluate an illustrative fleet quote.','The example covers 10 vehicles at $80,000 each.','Taxes and financing are excluded.','The purchase subtotal is $800,000.','Ten vehicles at $80,000 each total $800,000 before taxes and financing.']
+];
+let state,historyLog,revised,scenario;
+function ready(i){return !state[i] && graph[i].requires.every(p=>state[p])}
+function redraw(){
+ $('stages').replaceChildren();
+ graph.forEach(({name,requires},i)=>{
+  const row=$('stages').insertRow();
+  for(const item of [name,requires.map(p=>graph[p].name).join(' + ')||'—',state[i]?'Done':ready(i)?'Ready':'Waiting',state[i]||'—'])row.insertCell().textContent=item;
+ });
+ $('status').textContent=state[4]?'Approved locally · No external action':state[3]?'Waiting for your review':state.filter(Boolean).length+' of 5 roles finished';
+ $('draft').textContent=state[3]||'Run the editor to produce a draft.';
+ $('step').disabled=!!state[3];
+ $('revise').disabled=$('approve').disabled=!ready(4);
+ $('log').replaceChildren();
+ historyLog.forEach(event=>{const li=document.createElement('li');li.textContent=event;$('log').append(li)});
+}
+function reset(){
+ state=graph.map(()=>null);historyLog=[];revised=false;scenario=scenarios[$('assignment').selectedIndex];redraw();
+}
+$('step').onclick=()=>{
+ const batch=[0,1,2,3].filter(ready);
+ for(const i of batch)state[i]=scenario[i===3&&revised?4:i];
+ historyLog.push('Completed '+batch.map(i=>graph[i].name).join(' and '));redraw();
+};
+$('revise').onclick=()=>{
+ if(!ready(4))return;
+ revised=true;state[2]=state[3]=null;
+ historyLog.push('Reviewer requested explicit scope. Evidence retained.');redraw();
+};
+$('approve').onclick=()=>{
+ if(!ready(4))return;
+ state[4]='Approved';historyLog.push('Approved in this tab.');redraw();
+};
+$('assignment').onchange=$('reset').onclick=reset;reset();
+</script>
+</main></html>

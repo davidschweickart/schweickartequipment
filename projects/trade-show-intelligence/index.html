@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Trade Show Intelligence | Schweickart Industries</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122d43;--sea:#076961;--rule:#ccd9d5;--fog:#e5f3ed;--orange:#a04214}
+body{margin:0;background:#f7f5ee;color:var(--ink);font:1rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{margin:auto;width:min(1080px,92%)}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+nav{padding:1.3rem 0;border-bottom:1px solid var(--rule)}
+a{color:var(--sea);text-underline-offset:4px}
+.eyebrow{font-size:.77rem;font-weight:750;color:var(--sea);letter-spacing:.12em;text-transform:uppercase}
+h1,h2,p{margin:0}h1{font:normal clamp(2.15rem,5vw,3.55rem)/1.05 Georgia,serif;letter-spacing:-.036em;margin:.55rem 0 1rem}
+h2{font-size:1.2rem;letter-spacing:-.02em}
+.intro{margin:2.2rem 0 1.5rem}.intro p{max-width:48rem}
+.box,.strip,article{background:white;padding:clamp(1rem,2.5vw,1.6rem);border-radius:12px;border:1px solid var(--rule);margin:1rem 0;overflow-wrap:anywhere}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);color:white;gap:.5rem;border:none}
+.strip strong{font-size:clamp(1.45rem,3vw,2.1rem);display:block;line-height:1.15;letter-spacing:-.03em}
+.strip small{color:#c5ebe1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin:1rem 0}
+article{margin:0;display:flex;flex-direction:column;gap:.8rem}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #799491;border-radius:6px;padding:.55rem .8rem;background:white;max-width:100%;min-height:44px}
+button{cursor:pointer;font-weight:650;color:var(--sea);border-color:var(--sea)}
+button:hover,.active{color:white;background:var(--sea)}
+button.active:hover{background:#094e4a}
+:focus-visible{outline:3px solid #bd571b;outline-offset:3px}
+label{display:block;font-size:.95rem;font-weight:650}
+textarea{display:block;width:100%;font:1rem/1.6 monospace;resize:vertical;margin:.8rem 0}
+.muted,footer{color:#446071;font-size:.92rem}
+footer{margin:2rem auto;padding:1rem 0;border-top:1px solid var(--rule)}
+.tag{font-size:.85rem;background:var(--fog);color:var(--sea);padding:.23rem .65rem;border-radius:5px;font-weight:650}
+.warn{color:var(--orange)}
+.grow{flex:1}.gap{margin-top:.85rem}
+@media(max-width:540px){.strip{padding:.95rem .65rem}.strip small{font-size:.76rem}nav{font-size:.85rem}.intro{margin-top:1.4rem}}
+</style>
+<nav><b>Schweickart Industries</b><a href="../../index.html">← Portfolio</a></nav>
+<main>
+<div class="intro"><div class="eyebrow">Field sales &nbsp; / &nbsp; Fictional demo</div>
+<h1>Trade Show Intelligence</h1>
+<p>Which booth conversations deserve a call first? Rank the requests and compare that order with the deadlines you promised.</p></div>
+<section class="box">
+<div class="row"><h2>Booth review</h2><button id="reset">Restore example</button></div>
+<p class="muted gap">Review six fictional conversations. Adjust each score as you qualify the request. Complete a follow-up to move it out of the open queue.</p>
+<div class="row gap">
+<label>View <select id="view"><option>Open</option><option>Completed</option><option>All</option></select></label>
+<label>Sort by <select id="order"><option>Score</option><option>Due date</option></select></label>
+<button id="save" class="active">Download this view</button>
+</div>
+</section>
+<div class="strip" id="stats" aria-live="polite"></div>
+<h2 id="count" aria-live="polite"></h2>
+<p class="muted gap">Fit earns up to 50 points, timing up to 30 and a requested next step up to 20. High priority starts at 75. This is a manual ranking, not a win probability.</p>
+<div id="cards" class="grid"></div>
+<template id="lead"><article>
+<div class="row"><b></b><span class="tag"></span></div>
+<h2></h2><p class="grow"></p>
+<label>Application fit <select><option value="50">Direct +50</option><option value="25">Possible +25</option><option value="0">Unknown +0</option></select></label>
+<label>Purchase timing <select><option value="30">0–90 days +30</option><option value="15">91–180 days +15</option><option value="0">Later or unclear +0</option></select></label>
+<label>Next step <select><option value="20">Requested +20</option><option value="0">Unconfirmed +0</option></select></label>
+<button></button></article></template>
+
+</main>
+<footer>Fictional examples only. Changes stay in this tab and clear on reload. Keep confidential details out of this demo.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function summary(stats){
+  $('stats').replaceChildren(...stats.map(([number,label])=>{
+    const box=document.createElement('div'),value=document.createElement('strong'),key=document.createElement('small');
+    value.textContent=number; key.textContent=label; box.append(value,key);
+    return box;
+  }));
+}
+function download(filename,lines){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));
+  link.download=filename;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+}
+const samples=[
+  ['B01','Fleet retrofit','Send mounting dimensions','2026-06-12',50,30,20],
+  ['B02','Dealer training','Share course outline','2026-06-10',25,15,20],
+  ['B03','Pilot build','Arrange a fit review','2026-06-11',50,15,20],
+  ['B04','Spare valves','Review compatibility internally','2026-06-09',25,30,0],
+  ['B05','New platform','Check internal capacity','2026-06-17',50,0,0],
+  ['B06','Parts catalog','Prepare a catalog extract','2026-06-09',0,0,20]
+];
+let leads=[];
+const score=l=>l.points.reduce((a,b)=>a+b,0);
+function reset(){
+  leads=samples.map(([id,title,next,due,...points])=>({id,title,next,due,points,done:false}));
+  $('view').selectedIndex=0;
+  $('order').selectedIndex=0;
+  render();
+}
+function render(){
+  const open=leads.filter(l=>!l.done);
+  summary([[open.length,'Open'],[open.filter(l=>score(l)>=75).length,'High priority open'],[leads.length-open.length,'Completed']]);
+  const rows=leads.filter(l=>$('view').value==='All'||(l.done?'Completed':'Open')===$('view').value);
+  rows.sort((a,b)=>{
+    const byScore=score(b)-score(a),byDate=a.due.localeCompare(b.due);
+    return ($('order').value==='Score'?byScore||byDate:byDate||byScore)||a.id.localeCompare(b.id);
+  });
+  $('count').textContent=rows.length?$('view').value+' · '+rows.length:'No matching conversations';
+  $('save').disabled=!rows.length;
+  $('save').onclick=()=>download('booth-queue.txt',[
+    'Fictional trade show queue · '+$('view').value+' · sorted by '+$('order').value,
+    'ID | Application | Due | Next action | Fit | Timing | Request | Total | Status',
+    ...rows.map(l=>[l.id,l.title,l.due,l.next,...l.points,score(l),l.done?'Completed':'Open'].join(' | '))
+  ]);
+  $('cards').replaceChildren(...rows.map(l=>{
+    const node=$('lead').content.firstElementChild.cloneNode(true);
+    node.querySelector('b').textContent=l.id+' · '+(l.done?'Completed':'Due '+l.due);
+    node.querySelector('span').textContent=(score(l)>=75?'High · ':'')+score(l)+'/100';
+    node.querySelector('h2').textContent=l.title;
+    node.querySelector('p').textContent=l.next;
+    node.querySelectorAll('select').forEach((select,i)=>{
+      select.id=l.id+'-'+i;
+      select.value=l.points[i];
+      select.setAttribute('aria-label',select.parentNode.firstChild.textContent+'for '+l.title);
+      select.onchange=()=>{l.points[i]=Number(select.value);render();$(select.id).focus();};
+    });
+    const button=node.querySelector('button');
+    button.textContent=l.done?'Reopen':'Mark complete';
+    button.setAttribute('aria-label',button.textContent+' — '+l.title);
+    button.onclick=()=>{l.done=!l.done;render();$('view').focus();};
+    return node;
+  }));
+}
+$('view').onchange=$('order').onchange=render;
+$('reset').onclick=reset;
+reset();
+
+</script>
+</html>

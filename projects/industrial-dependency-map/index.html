@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industrial Dependency Map | Schweickart Industries</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#102f43;--green:#006b61;--mint:#d9eee6;--line:#cdd9d6;--paper:#f7f5ee;--light:#48606b;--amber:#9a4218}
+body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.5 system-ui,sans-serif}
+a{color:inherit}nav{display:flex;justify-content:space-between;align-items:center;gap:1em;background:var(--navy);color:white;padding:16px max(calc((100% - 1080px)/2),5vw);font-size:.87rem}
+nav b{letter-spacing:.09em;font-size:.8rem}nav a{white-space:nowrap;text-underline-offset:4px}
+main{width:min(1080px,90%);margin:36px auto}h1,h2,p{margin:0 0 .6em}h1{font:normal clamp(2.25rem,5vw,3.5rem)/1.06 Georgia,serif;letter-spacing:-.035em}h2{font-size:1.14rem}
+header>p{max-width:65ch;color:var(--light);font-size:1.08rem}header small{color:var(--green);font-weight:750;text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:.8rem}
+section,aside{padding:clamp(15px,2.5vw,26px);border-radius:10px;border:1px solid var(--line);background:white;min-width:0}
+button,select,input{font:inherit;color:inherit;border:1px solid #819899;border-radius:6px;padding:9px 12px;background:white;min-height:44px}
+button{cursor:pointer;font-weight:650;font-size:.92rem}button:hover{background:var(--mint)}
+button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#004f49}
+:focus-visible{outline:3px solid #bb5417;outline-offset:3px}
+small,footer{font-size:.88rem;color:var(--light)}footer{margin:24px 0;border-top:1px solid var(--line);padding-top:1em}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:22px 0}
+.summary{background:var(--navy);color:white;padding:22px;border-radius:8px;margin-bottom:22px}
+.summary p{margin:0}.summary small{color:#dbece9}
+.big{display:block;line-height:1.16;font:normal 2rem/1.15 Georgia,serif;margin:.35em 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{margin:24px auto}nav b{font-size:.72rem}}
+@media print{nav,.actions{display:none}body,main{margin:0;width:100%}section,aside{padding:12px}.summary,.summary small{background:white;color:black}.grid{display:block}}
+
+#network{position:relative;display:flex;justify-content:space-between;background:white;border:1px solid var(--line);border-radius:10px;padding:20px 2%;gap:8%}
+.group{display:flex;flex:1;flex-direction:column;min-width:0;z-index:1;pointer-events:none}
+.group h2{text-align:center;color:var(--light);font-size:.9rem;letter-spacing:.04em}
+.nodes{display:flex;flex-direction:column;flex:1;justify-content:space-around;gap:20px}
+.nodes button{pointer-events:auto;width:100%;background:#f6f8f7;color:var(--light);border:1px solid #bacbc6;overflow-wrap:anywhere}
+.nodes button.linked{background:var(--mint);color:#00594f;border:1px solid var(--green)}
+.nodes button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.nodes button:hover{outline:2px solid #006b61;outline-offset:1px}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.path{border-bottom:1px solid var(--line);padding:9px 0}.path:last-child{border-bottom:0}
+#paths{margin:0;padding:0;list-style:none}.grid{grid-template-columns:1fr 1.5fr}
+.summary{margin-bottom:0}
+@media(max-width:760px){#network{flex-direction:column;gap:44px;padding:12px 8px}.nodes{flex-direction:row;gap:4px}.nodes button{font-size:.79rem;padding:7px 2px}.group h2{background:white;border-radius:3px;align-self:flex-start;line-height:1.17;margin:0 0 10px;font-size:.78rem}.grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<nav><b>SCHWEICKART INDUSTRIES</b><a href="../../index.html">← Portfolio</a></nav>
+<main>
+<header><small>Shared inputs · Fictional example</small>
+<h1>Industrial Dependency Map</h1><p>Which product lines depend on the same source? Select any node to trace its required inputs and the products that rely on it.</p></header>
+<noscript>Enable JavaScript to use this local demonstration.</noscript>
+
+<div class="actions"><button class="primary" id="common">Find the most shared source</button><button id="reset">Reset example</button></div>
+<div id="network">
+<svg aria-hidden="true" id="edges"></svg>
+<div class="group"><h2>1 · Sources</h2><div class="nodes" id="sources"></div></div>
+<div class="group"><h2>2 · Components</h2><div class="nodes" id="parts"></div></div>
+<div class="group"><h2>3 · Product lines</h2><div class="nodes" id="lines"></div></div>
+</div>
+<div class="grid" aria-live="polite">
+<div class="summary"><small id="focus"></small><strong class="big" id="count"></strong><p id="explain"></p></div>
+<section><h2>Routes through this node</h2><ul id="paths"></ul></section>
+</div>
+<p>Each route runs from a source to a component to a product line. Every listed input is required. A common source indicates potential exposure even when product lines use different components.</p>
+<small>This fictional network assumes no substitutes. It describes connections without forecasting shutdowns, time delays or available stock.</small>
+
+<footer>Schweickart Industries · Synthetic data. Changes stay in this tab and clear on reload.</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+const groups = {
+  sources:['Foundry','Seal plant','Wire mill'],
+  parts:['Valve body','Lift cylinder','Hose kit','Cable loom'],
+  lines:['Loader','Tipper','Sweeper']
+};
+const links = [[0,3],[0,4],[1,4],[1,5],[2,6],[3,7],[3,8],[4,7],[4,8],[5,7],[5,9],[6,9]];
+const names = Object.values(groups).flat();
+const routeList = links.flatMap(([a,b]) => links.filter(([c])=>b===c).map(([,d])=>[a,b,d]));
+const through = id => routeList.filter(route => route.includes(id));
+const unique = (routes,i) => [...new Set(routes.map(route => route[i]))];
+let chosen=0;
+const nodes=[];
+for(const [group,labels] of Object.entries(groups)){
+  labels.forEach(label=>{
+    const id=nodes.length;
+    const btn=document.createElement('button');
+    btn.textContent=label;
+    btn.onclick=()=>select(id);
+    $(group).append(btn);
+    nodes.push(btn);
+  });
+}
+function draw(){
+  const svg=$('edges');
+  svg.replaceChildren();
+  const box=svg.getBoundingClientRect();
+  const vertical=getComputedStyle($('network')).flexDirection==='column';
+  const routes=through(chosen);
+  const edges=links.map(([a,b])=>{
+    const on=routes.some(r=>r.includes(a)&&r.includes(b));
+    const p=nodes[a].getBoundingClientRect(), q=nodes[b].getBoundingClientRect();
+    const x1=(vertical?p.left+p.width/2:p.right)-box.left;
+    const y1=(vertical?p.bottom:p.top+p.height/2)-box.top;
+    const x2=(vertical?q.left+q.width/2:q.left)-box.left;
+    const y2=(vertical?q.top:q.top+q.height/2)-box.top;
+    const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const midX=(x1+x2)/2,midY=(y1+y2)/2;
+    const curve=vertical?[x1,midY,x2,midY]:[midX,y1,midX,y2];
+    line.setAttribute('d','M '+[x1,y1]+' C '+curve+' '+[x2,y2]);
+    line.setAttribute('stroke',on?'#00786b':'#c4d2d0');
+    line.setAttribute('stroke-width',on?3:1.5);
+    line.setAttribute('fill','none');
+    if(!on)line.setAttribute('stroke-dasharray','4 3');
+    return {on,line};
+  });
+  edges.sort((a,b)=>Number(a.on)-Number(b.on)).forEach(e=>svg.append(e.line));
+}
+function select(id){
+  chosen=id;
+  const routes=through(id);
+  const lines=unique(routes,2), sources=unique(routes,0);
+  nodes.forEach((btn,i)=>{
+    btn.setAttribute('aria-pressed',String(id===i));
+    btn.classList.toggle('linked',routes.some(r=>r.includes(i)));
+  });
+  $('focus').textContent='Selected node · '+names[id];
+  const atEnd=id>=names.length-groups.lines.length;
+  $('count').textContent=atEnd?sources.length+' required source'+(sources.length===1?'':'s'):lines.length+' of '+groups.lines.length+' lines exposed';
+  $('explain').textContent=(atEnd?sources:lines).map(i=>names[i]).join(' · ');
+  $('paths').replaceChildren();
+  for(const r of routes){
+    const li=document.createElement('li');
+    li.className='path';
+    li.textContent=r.map(i=>names[i]).join(' → ');
+    $('paths').append(li);
+  }
+  draw();
+}
+$('common').onclick=()=>{
+  const counts=groups.sources.map((_,i)=>unique(through(i),2).length);
+  select(counts.indexOf(Math.max(...counts)));
+};
+$('reset').onclick=()=>select(0);
+select(chosen);
+window.addEventListener('resize',draw);
+if('ResizeObserver' in window) new ResizeObserver(draw).observe($('network'));
+
+</script>
+</body>
+</html>

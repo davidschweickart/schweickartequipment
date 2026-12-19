@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industrial Acquisition Research | Schweickart</title><style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;margin:0;background:#f6f5ee;color:#122f42}
+header{background:#0e293b;color:white;border-bottom:4px solid #199886}
+nav,main{width:min(100% - 36px,1020px);margin:auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+nav a{color:#e4fffc}nav strong,small{font:700 .8rem/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+main{padding:clamp(28px,5vw,65px) 0}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.03;letter-spacing:-.045em;margin:0 0 22px}
+p{max-width:72ch} textarea,select,input{display:block;font:1rem/1.6 ui-monospace,monospace;background:white;color:inherit;padding:12px;border:1px solid #789298;border-radius:4px;width:100%;margin:8px 0 16px}
+button,output{font:inherit;display:block;background:#0f3043;color:white;padding:14px 18px;border:0;border-radius:4px;font-weight:650}
+button{cursor:pointer;background:#00695f}button:hover{background:#0c504e}button:disabled{background:#566775;cursor:default}output{margin-top:24px}
+div{overflow:auto}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:12px;border-bottom:1px solid #cbd8da}th{background:#e0ebe8}
+a,small{color:#00675e}label{font-weight:650}section{padding:clamp(14px,3vw,28px);background:white;margin:20px 0;border:1px solid #cad8d7;border-radius:6px}
+h2{font-size:1.35rem;margin:.4em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}
+:focus-visible{outline:3px solid #ce7819;outline-offset:3px}
+</style>
+<header><nav><a href="../../index.html">← All projects</a><strong>Schweickart Media</strong></nav></header>
+<main><h1>Industrial Acquisition Research</h1><p>Choose a transaction, review the primary source and prepare a research brief. Publication dates and closing dates can differ.</p>
+<label for="deal">Completion announcement</label><select id="deal"></select>
+<section><small id="date"></small><h2 id="title"></h2><p id="fact"></p>
+<a id="source" target="_blank" rel="noopener noreferrer">Review the company announcement ↗</a></section>
+<label for="question">Open research question</label><textarea rows="2" id="question"></textarea>
+<label for="notes">Working notes · unverified</label><textarea id="notes" placeholder="Identify a second source or a gap in the record." rows="3"></textarea>
+<p>Each transaction keeps its own notes until you reload. Leave sensitive information out of exported files.</p>
+<button id="download">Download brief (.md)</button>
+<section><small>Text preview</small><pre id="preview"></pre></section>
+<script>
+const deals=[
+  [
+    "2019-10-29",
+    "LORD Corporation",
+    "Parker Hannifin",
+    "https://investors.parker.com/news-events/press-releases/detail/91/parker-hannifin-completes-lord-acquisition",
+    "Parker announced its purchase of LORD Corporation.",
+    "Which product families changed distribution channels after the acquisition?"
+  ],
+  [
+    "2021-08-02",
+    "Eaton hydraulics business",
+    "Danfoss",
+    "https://www.eaton.com/us/en-us/company/news-insights/news-releases/2021/eaton-completes-sale-of-its-hydraulics-business-for--3-3-billion.html",
+    "Eaton reported selling its hydraulics business to Danfoss. The transaction concerned a business unit.",
+    "Which assets were subsequently divested, and who currently supplies each part?"
+  ],
+  [
+    "2022-09-13",
+    "Meggitt PLC",
+    "Parker Hannifin",
+    "https://investors.parker.com/news-events/press-releases/detail/15/parker-completes-acquisition-of-meggitt-plc",
+    "Parker announced completion of its acquisition of Meggitt PLC.",
+    "What do later annual reports say about the acquired operations?"
+  ],
+  [
+    "2023-02-07",
+    "HydraForce",
+    "Bosch Rexroth",
+    "https://www.boschrexroth.com/en/ch/company/press/bosch-rexroth-completes-hydraforce-acquisition-15488.html",
+    "Bosch Rexroth reported that the acquisition closed on February 3, 2023.",
+    "Which facility and product details can be confirmed using newer records?"
+  ]
+].map(([date,asset,buyer,url,fact,question])=>({date,asset,buyer,url,fact,question,notes:''}));
+const el=id=>document.getElementById(id);
+deals.forEach((d,i)=>el('deal').add(new Option(d.asset+' / '+d.buyer,i)));
+const selected=()=>deals[Number(el('deal').value)];
+function show(){
+ const d=selected();
+ el('date').textContent='Published '+d.date;
+ el('title').textContent=d.asset+' → '+d.buyer;
+ el('fact').textContent=d.fact;
+ el('source').href=d.url;
+ el('question').value=d.question;
+ el('notes').value=d.notes;
+ preview();
+}
+function preview(){
+ const d=selected();
+ const quote=text=>text.split(/\r?\n/).map(line=>'    '+line).join('\n');
+ el('preview').textContent=`# ${d.asset} → ${d.buyer}
+
+## Reported transaction
+${d.fact}
+
+[Company statement, ${d.date}](${d.url})
+
+## Open question
+
+${quote(d.question||'None recorded')}
+
+## Unverified notes
+
+${quote(d.notes||'None recorded')}
+
+Current ownership, pricing and competitive effects require separate evidence.`;
+}
+el('deal').onchange=show;
+for(const id of ['notes','question'])el(id).oninput=()=>{selected()[id]=el(id).value;preview()};
+el('download').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([el('preview').textContent],{type:'text/markdown'}));
+ a.download='transaction-'+selected().date+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+show();
+</script>
+</main></html>

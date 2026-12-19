@@ -1,0 +1,58 @@
+// Run from the repository root with Node.js 18 or newer.
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { Script } from 'node:vm';
+
+const read = path => readFileSync(path,'utf8');
+const catalog = JSON.parse(read('catalog.json'));
+const root = read('index.html');
+const guide = read('README.md');
+const paths = new Set(catalog.map(c=>c.path));
+assert.equal(paths.size, catalog.length);
+assert.equal(new Set(catalog.map(c=>c.slug)).size, catalog.length);
+assert.equal([...root.matchAll(/<article /g)].length,catalog.length);
+assert.equal(new Set(catalog.map(c=>c.division)).size,5);
+const scripts = new Map();
+
+for(const path of ['',...paths]){
+  const prefix = path ? path+'/' : '';
+  const html = read(prefix+'index.html');
+  const md = read(prefix+'README.md');
+  if(path){
+    assert.ok(root.includes('href="'+path+'/index.html"'),path);
+    assert.ok(guide.includes(']('+path+'/)'),path);
+    assert.ok(html.includes('href="'+(path.includes('/')?'../../':'../')+'index.html"'),path);
+  }
+  for(const match of [...md.matchAll(/\]\(([^)]+)\)/g),...html.matchAll(/<a [^>]*?href="([^"]+)"/g)]){
+    const url=match[1].split('#')[0];
+    if(!url || url.startsWith('https:')) continue;
+    assert.ok(existsSync(resolve(prefix,url)),prefix+url);
+  }
+  const code=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
+  assert.ok(code.length,path);
+  new Script(code,{filename:prefix+'index.html'});
+  scripts.set(path,code);
+  assert.doesNotMatch(html,/<script[^>]+src=|<iframe|sendBeacon\(|XMLHttpRequest|localStorage|sessionStorage/i);
+  if(path!=='projects/federal-register-monitor') assert.doesNotMatch(code,/\bfetch\s*\(/);
+}
+function model(path){
+  // Test only the model declared before the first UI binding.
+  const source=scripts.get(path).split('const field=')[0];
+  return new Script(source+'\nrun').runInNewContext();
+}
+const price=model('industrial-revenue-recovery');
+assert.equal(price('A,Part,20,145.25,140\nB,Other,4,300,305')[0],'$105.00 underbilled · $20.00 overbilled');
+assert.equal(price('A,Part,5,10.05,10')[0],'$0.25 underbilled · $0.00 overbilled');
+assert.throws(()=>price('A,X,-5,1,2'));
+assert.throws(()=>price('A,X,2,0.001,0'));
+const rfq=model('rfq-intelligence');
+assert.match(rfq('A,X,500,Won,OK\nB,Y,1,Lost,Price\nC,Z,90,Open,Next\nD,T,4,Declined,Size')[0],/^50.0%.*\$500.00 won.*\$90.00 open/);
+assert.match(rfq('A,X,1,Open,Next')[0],/^N\/A/);
+assert.throws(()=>rfq('A,X,500,Won,OK\nA,Y,1,Lost,Price'));
+const atlas=model('industrial-ownership-atlas');
+assert.equal(atlas('eAtOn')[2][0][2],'Danfoss');
+assert.equal(atlas('Parker')[2].length,2);
+assert.equal(atlas('absent')[2].length,0);
+for(const row of atlas('')[2])assert.ok(scripts.get('projects/industrial-acquisition-research').includes(row[3]));
+console.log('Passed catalog, local links, inline script syntax and model checks for '+catalog.length+' projects.');
