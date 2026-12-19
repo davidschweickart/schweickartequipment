@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industrial Revenue Recovery</title>
+<style>
+body{max-width:940px;margin:6vh auto;padding:0 5%;font:17px/1.55 system-ui;color:#152e40;background:#f6f5ef}
+header{border-top:6px solid #147268;padding-top:18px;font-weight:bold;letter-spacing:.09em;color:#14635d}
+h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.04;margin:32px 0 14px;letter-spacing:-.045em}
+textarea,input{font:16px/1.6 monospace;display:block;width:100%;box-sizing:border-box;padding:12px;margin:8px 0}
+button,output{background:#123346;color:white;padding:12px 18px;border:0;font:inherit}
+button{cursor:pointer;background:#12665d}output{display:block;margin-top:26px;font-weight:bold}
+div{overflow:auto}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:12px;border-bottom:1px solid #ddd}a{color:#00655b}
+</style>
+<header>SCHWEICKART EQUIPMENT</header>
+<h1>Industrial Revenue Recovery</h1><strong>Which invoice lines need a pricing review?</strong><p>Enter one line per invoice item using the applicable agreement price and billed price in USD. Positive differences are candidates for review. Check dates, credits and exceptions before pursuing a claim.</p>
+<label for="data">Invoice,Part,Units,Agreement,Billed · Separate fields with commas. Omit headers and commas inside fields.</label>
+<textarea id="data" rows="6" spellcheck="false">A101,Pump,20,145.25,140
+A102,Valve,10,86,86
+A103,Motor,4,300,305</textarea>
+<button id="reset">Restore sample</button>
+<output aria-live="polite"></output><div><table></table></div>
+<script>
+function integer(s){
+ if(!/^[1-9]\d{0,6}$/.test(s)) throw Error('Enter positive whole units up to 9999999.');
+ return Number(s);
+}
+function cents(s){
+ if(!/^\d{1,10}(\.\d{1,2})?$/.test(s)) throw Error('Check prices. Use up to two decimal places.');
+ return Math.round(Number(s)*100);
+}
+function money(n){
+ if(!Number.isSafeInteger(n)) throw Error('Amount exceeds precision limit.');
+ return (n/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+}
+function parse(input){
+ return input.trim().split(/\r?\n/).map((line,i)=>{
+   const row=line.split(',').map(s=>s.trim());
+   if(row.length!==5||row.includes('')) throw Error('Expected five fields on line '+(i+1));
+   return row;
+ });
+}
+function analyze(rows){
+ let short=0,over=0;
+ const details=rows.map(([id,part,q,a,b])=>{
+   const delta=integer(q)*(cents(a)-cents(b));
+   short+=Math.max(0,delta);
+   over+=Math.max(0,-delta);
+   return [id,part,delta>0?'Underbilled':delta<0?'Overbilled':'Matched',money(Math.abs(delta))];
+ });
+ return [money(short)+' underbilled · '+money(over)+' overbilled',['Invoice','Part','Review','Difference'],details];
+}
+function run(input){return analyze(parse(input))}
+const field=document.querySelector('#data'), original=field.value;
+function render(){
+ const table=document.querySelector('table'),out=document.querySelector('output');
+ table.replaceChildren();
+ try{
+   const [summary,head,rows]=run(field.value);
+   out.textContent=summary;
+   for(const row of [head,...rows]){
+     const tr=table.insertRow();
+     row.forEach((value,i)=>{
+       const cell=document.createElement(row===head?'th':'td');
+       tr.append(cell);
+       cell.textContent=value;
+     });
+   }
+ }catch(error){out.textContent=error.message;}
+}
+field.oninput=render;
+document.querySelector('#reset').onclick=()=>{field.value=original;render();};
+render();
+</script></html>
