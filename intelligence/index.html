@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>American Industrial Intelligence Dashboard | Schweickart LLC</title>
+<meta name="description" content="Trace industrial acquisitions, U.S. manufacturing plans, trade cases and equipment sales. Model a production interruption with five interactive tools.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102f3d;background:#f5f5ef;font:16px/1.55 system-ui}main,nav{width:min(1140px,92%);margin:auto}header{background:#092733;color:white}nav{padding:24px 0 36px}a{color:#006359;text-underline-offset:4px}nav a{color:#93e3c9}h1{font:600 clamp(36px,5.8vw,76px)/1.04 Georgia;letter-spacing:-.035em;margin:36px 0 20px}h2{font:600 32px Georgia;margin:36px 0 12px}p{max-width:72ch}small,b{font:700 13px/1.5 monospace;letter-spacing:.04em}small{color:#086558}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}article{padding:20px;border:1px solid #cbd6d6;border-top:4px solid #137864;background:white}h3{margin:10px 0;line-height:1.25}input,select,button{font:inherit;max-width:100%;padding:10px;border:1px solid #829999;border-radius:4px;background:white;color:inherit}button{background:#103c4b;color:white;cursor:pointer}label{display:inline-grid;gap:4px;margin:5px 10px 5px 0}output{display:block;padding:18px;background:#103c4b;color:white;margin:14px 0;font-size:1.2em}progress{width:100%;accent-color:#008368}footer{border-top:1px solid #829999;margin-top:32px;padding:22px 0}
+</style>
+<header><nav><a href="../index.html">Schweickart LLC / All 27 tools</a><h1>American Industrial<br>Intelligence Dashboard</h1>
+<p>Who owns the supplier? Where is the part made? What happens when shipments stop?</p><b>RESEARCH EDITION 01  /  19 DEC 2026  /  CURATED SNAPSHOT</b></nav></header>
+<main><h2>Industrial records</h2><p>Selected historical events and company disclosures. Follow the source before drawing conclusions about current ownership, operating status or duties.</p>
+<label>Topic<select id="topic"><option>All</option></select></label><label>Find a company or place<input id="search" type="search" placeholder="Try Parker or Indiana"></label>
+<button id="clear">Reset filters</button><p id="count" role="status"></p><section id="feed"></section>
+<h2>What would an interruption cost?</h2><small>FICTIONAL PLANT / ONE VALVE PER ASSEMBLY</small>
+<p>One supplier delivers 60 of 100 daily valves. A backup starts on day four. Test how much stock protects the line. Only count output you cannot make up later.</p>
+<label>Outage days<input id="days" type="number" min="1" max="365" value="10"></label>
+<label>Valves on hand<input id="stock" type="number" min="0" max="999999" value="240"></label>
+<label>Backup per day<input id="backup" type="number" min="0" max="60" value="40"></label>
+<label>Unrecoverable share (%)<input id="share" type="number" min="0" max="100" value="50"></label>
+<label>Contribution per unit ($)<input id="margin" type="number" min="0" max="1000000" value="250"></label>
+<output id="cost"></output><progress id="bar" max="100" aria-label="Demand covered"></progress>
+<p>Supply concentration is 60% by volume. The bar measures coverage of the missing supplier’s units. Estimated lost contribution excludes idle expense, price changes and downstream effects.</p>
+<h2>Five ways to investigate</h2><section id="tools"></section>
+<footer>Built by <a href="https://davidschweickart.com">David Schweickart</a> · <a href="https://github.com/davidschweickart/schweickartequipment/issues">Suggest a public source</a> · Use only public or fictional information.</footer></main>
+<script>
+const events=[["2026", "Plants", "Deere announces two U.S. facilities", "January plans cover excavator production in Kernersville, North Carolina and distribution near Hebron, Indiana. Opening dates require separate confirmation.", "https://www-cm-us.deere.com/en-us/john-deere-news/two-new-us-facilities"], ["2024", "Equipment", "Caterpillar construction segment", "Fourth-quarter sales fell from $6.519 billion in 2023 to $6.003 billion in 2024, a $516 million change. This is one global segment, not U.S. market share.", "https://www.caterpillar.com/content/dam/caterpillarDotCom/releases/4q24/4q24-caterpillar-inc-financial-results.pdf#page=7"], ["2023", "Ownership", "HydraForce", "Bosch Rexroth completed the acquisition. This record establishes the transaction, not where parts are produced today.", "https://www.boschrexroth.com/en/ch/company/press/bosch-rexroth-completes-hydraforce-acquisition-15488.html"], ["2022", "Trade", "Mobile access equipment from China", "The USITC issued an affirmative threat determination in March. Check product scope and current orders before estimating duties.", "https://www.usitc.gov/press_room/news_release/2022/er0324ll1909.htm"], ["2022", "Ownership", "Meggitt PLC", "Parker Hannifin completed the acquisition. This record establishes the transaction, not where parts are produced today.", "https://investors.parker.com/news-events/press-releases/detail/15/parker-completes-acquisition-of-meggitt-plc"], ["2021", "Ownership", "Eaton hydraulics business", "Danfoss completed the acquisition. This record establishes the transaction, not where parts are produced today.", "https://www.eaton.com/us/en-us/company/news-insights/news-releases/2021/eaton-completes-sale-of-its-hydraulics-business-for--3-3-billion.html"], ["2019", "Plants", "Harley-Davidson consolidates assembly", "The 2021 filing describes consolidation from Kansas City, Missouri into York, Pennsylvania through 2019. A plant exit can also shift work within the U.S.", "https://www.sec.gov/Archives/edgar/data/793952/000079395222000014/hog-20211231.htm"], ["2019", "Ownership", "LORD Corporation", "Parker Hannifin completed the acquisition. This record establishes the transaction, not where parts are produced today.", "https://investors.parker.com/news-events/press-releases/detail/91/parker-hannifin-completes-lord-acquisition"]];
+const tools=[["American Industrial Dependency", "Where is the part made?", "projects/american-industrial-dependency"], ["Industrial Revenue Recovery", "Which price needs review?", "industrial-revenue-recovery"], ["AI Agents & Automation", "What should run again after review?", "projects/ai-agent-orchestration"], ["Supply Chain Exposure", "When does the line stop?", "projects/supply-chain-exposure"], ["Industrial Economic Impact", "What does a disruption cost?", "projects/industrial-economic-impact"]];
+function outage(days,stock,backup,share,margin){
+ const need=days*60,missing=Math.max(0,need-stock-Math.max(0,days-3)*backup)
+ return [missing,missing*share/100*margin,100*(1-missing/need)]
+}
+function select(topic,query){
+ return events.filter(x=>(topic==='All'||topic===x[1])&&x.slice(0,4).join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+}
+const by=id=>document.getElementById(id)
+function card(target,tag,title,body,url,cta){
+ const box=document.createElement('article')
+ for(const [type,text] of [['small',tag],['h3',title],['p',body],['a',cta]]){
+ const n=document.createElement(type);n.textContent=text;if(type==='a')n.href=url;box.append(n)}
+ by(target).append(box)
+}
+for(const s of new Set(events.map(x=>x[1])))by('topic').add(new Option(s,s))
+function show(){
+ const rows=select(by('topic').value,by('search').value)
+ by('feed').replaceChildren()
+ by('count').textContent=rows.length+' of '+events.length+' records · newest first'
+ for(const [date,type,name,note,url] of rows)card('feed',date+' / '+type,name,note,url,'Read original source ↗')
+}
+by('topic').onchange=by('search').oninput=show
+by('clear').onclick=()=>{by('topic').selectedIndex=0;by('search').value='';show()}
+function calculate(){
+ const fields=['days','stock','backup','share','margin'].map(by)
+ const invalid=fields.some(f=>!f.validity.valid||!Number.isInteger(f.valueAsNumber))
+ by('bar').hidden=invalid
+ if(invalid){by('cost').textContent='Use whole numbers inside the indicated limits.';return}
+ const [n,loss,covered]=outage(...fields.map(f=>f.valueAsNumber))
+ by('bar').value=covered
+ by('cost').textContent=n+' assemblies short · '+covered.toFixed(1)+'% covered · '+loss.toLocaleString('en-US',{style:'currency',currency:'USD'})+' lost contribution'
+}
+document.addEventListener('input',calculate)
+for(const [i,[title,question,path]] of tools.entries())card('tools','FIELD GUIDE / 0'+(i+1),title,question,'../'+path+'/index.html','Run example →')
+show();calculate()
+</script></html>

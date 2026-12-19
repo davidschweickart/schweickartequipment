@@ -78,3 +78,24 @@ const impact=scenario('industrial-economic-impact','$10,000.00 estimated increme
 assert.throws(()=>impact('A,10,2,2,-1,1,2'));
 assert.equal(impact('A,10,2,0,0,0,0')[2][0][1],'$0.20');
 console.log('Passed catalog, links, script syntax and model checks for '+catalog.length+' projects.');
+
+const dash=read('intelligence/index.html');
+const dashboard=dash.split('<script>')[1].split('</script>')[0];
+new Script(dashboard);
+const m=new Script(dashboard.split('const by=')[0]+';({outage,select,events,tools})').runInNewContext();
+assert.equal(m.events.length,8);
+assert.equal(m.select('Ownership','parker').length,2);
+assert.equal(m.select('Plants','Indiana').length,1);
+assert.equal(m.select('Trade','Parker').length,0);
+for(const row of m.events)assert.match(row[4],/^https:\/\//);
+assert.equal(m.tools.length,5);
+for(const [title,q,path] of m.tools){
+ assert.ok(paths.has(path));
+ assert.ok(read(path+'/index.html').includes('id="compare"'));
+ assert.ok(read(path+'/preview.svg').includes('<svg'));
+}
+assert.equal(m.outage(10,240,40,50,250)[1],10000);
+assert.equal(m.outage(10,240,60,50,250)[0],0);
+assert.equal(m.outage(2,0,60,100,1)[0],120);
+assert.throws(()=>price('A,X,9999999,9999999999,0'));
+console.log('Dashboard and flagship checks passed');

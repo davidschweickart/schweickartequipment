@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Industrial Revenue Recovery | Schweickart</title><style>
+<meta property="og:title" content="Industrial Revenue Recovery"><meta property="og:image" content="https://davidschweickart.github.io/schweickartequipment/industrial-revenue-recovery/preview.svg"><meta name="description" content="Which price needs review? Correct the pump price. The $105 shortfall disappears, but a $20 excess still needs investigation. Check dates and credits before contacting anyone."><link rel="canonical" href="https://davidschweickart.github.io/schweickartequipment/industrial-revenue-recovery/"><title>Industrial Revenue Recovery | Schweickart</title><style>
 *{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;margin:0;background:#f6f5ee;color:#122f42}
 header{background:#0e293b;color:white;border-bottom:4px solid #199886}
 nav,main{width:min(100% - 36px,1020px);margin:auto}
@@ -16,7 +16,8 @@ h2{font-size:1.35rem;margin:.4em 0}pre{white-space:pre-wrap;overflow-wrap:anywhe
 :focus-visible{outline:3px solid #ce7819;outline-offset:3px}
 </style>
 <header><nav><a href="../index.html">← All projects</a><strong>Schweickart Industries</strong></nav></header>
-<main><h1>Industrial Revenue Recovery</h1><strong>Which invoice lines need a pricing review?</strong><p>Enter one line per invoice item using the applicable agreement price and billed price in USD. Positive differences are candidates for review. Check dates, credits and exceptions before pursuing a claim.</p>
+<main><h1>Industrial Revenue Recovery</h1><section style="padding:18px 22px;border-left:5px solid #067160;background:#e5f2ee;color:#102f3d;margin:18px 0"><a style="color:#075c52" href="../intelligence/index.html">Industrial intelligence dashboard</a> / Guide 02
+<p><b>Which price needs review?</b> Correct the pump price. The $105 shortfall disappears, but a $20 excess still needs investigation. Check dates and credits before contacting anyone.</p><button id="compare" type="button">Load the second scenario</button><p id="notice" role="status" style="margin:0"></p></section><strong>Which invoice lines need a pricing review?</strong><p>Enter one line per invoice item using the applicable agreement price and billed price in USD. Positive differences are candidates for review. Check dates, credits and exceptions before pursuing a claim.</p>
 <p><small>Fictional data · Changes stay in this tab</small></p><label for="data">Invoice,Part,Units,Agreement,Billed · Separate fields with commas. Omit headers and commas inside fields.</label>
 <textarea id="data" rows="6" spellcheck="false">A101,Pump,20,145.25,140
 A102,Valve,10,86,86
@@ -47,8 +48,10 @@ function analyze(rows){
  let short=0,over=0;
  const details=rows.map(([id,part,q,a,b])=>{
    const delta=integer(q)*(cents(a)-cents(b));
+   if(!Number.isSafeInteger(integer(q)*Math.max(cents(a),cents(b))))throw Error('Line amount exceeds exact cent limit.');
    short+=Math.max(0,delta);
    over+=Math.max(0,-delta);
+   if(!Number.isSafeInteger(short)||!Number.isSafeInteger(over))throw Error('Total exceeds exact cent limit.');
    return [id,part,delta>0?'Underbilled':delta<0?'Overbilled':'Matched',money(Math.abs(delta))];
  });
  return [money(short)+' underbilled · '+money(over)+' overbilled',['Invoice','Part','Review','Difference'],details];
@@ -74,5 +77,7 @@ function render(){
 field.oninput=render;
 document.querySelector('#reset').onclick=()=>{field.value=original;render();};
 render();
+
+document.getElementById('compare').onclick=()=>{const el=id=>document.getElementById(id);el('data').value="A101,Pump,20,145.25,145.25\nA102,Valve,10,86,86\nA103,Motor,4,300,305";el('data').dispatchEvent(new Event('input'));el('notice').textContent='Second scenario loaded. Review the results below.'};
 </script>
 </main></html>

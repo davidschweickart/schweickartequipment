@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Agent Orchestration | Schweickart</title><style>
+<meta property="og:title" content="AI Agents &amp; Automation"><meta property="og:image" content="https://davidschweickart.github.io/schweickartequipment/projects/ai-agent-orchestration/preview.svg"><meta name="description" content="What should run again after review? Return a fictional fleet quote for revision. Scope and editing run again while intake and evidence stand. Two of four automated steps are saved versus a full rerun."><link rel="canonical" href="https://davidschweickart.github.io/schweickartequipment/projects/ai-agent-orchestration/"><title>AI Agent Orchestration | Schweickart</title><style>
 *{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;margin:0;background:#f6f5ee;color:#122f42}
 header{background:#0e293b;color:white;border-bottom:4px solid #199886}
 nav,main{width:min(100% - 36px,1020px);margin:auto}
@@ -16,7 +16,8 @@ h2{font-size:1.35rem;margin:.4em 0}pre{white-space:pre-wrap;overflow-wrap:anywhe
 :focus-visible{outline:3px solid #ce7819;outline-offset:3px}
 </style>
 <header><nav><a href="../../index.html">← All projects</a><strong>Schweickart Technologies</strong></nav></header>
-<main><h1>AI Agent Orchestration</h1><p>Walk a research assignment through independent checks, reject an unsupported draft and see what must run again. This is a local workflow simulator. It calls no models and sends nothing.</p>
+<main><h1>AI Agents &amp; Automation</h1><section style="padding:18px 22px;border-left:5px solid #067160;background:#e5f2ee;color:#102f3d;margin:18px 0"><a style="color:#075c52" href="../../intelligence/index.html">Industrial intelligence dashboard</a> / Guide 03
+<p><b>What should run again after review?</b> Return a fictional fleet quote for revision. Scope and editing run again while intake and evidence stand. Two of four automated steps are saved versus a full rerun.</p><button id="compare" type="button">Load the second scenario</button><p id="notice" role="status" style="margin:0"></p></section><p>Walk a research assignment through independent checks, reject an unsupported draft and see what must run again. This is a local workflow simulator. It calls no models and sends nothing.</p>
 <label for="assignment">Research assignment</label>
 <select id="assignment"><option>Check a supplier ownership change</option><option>Review a fleet cost estimate</option></select>
 <div style="display:flex;flex-wrap:wrap;gap:12px"><button id="step">Run next stage</button><button id="reset">Reset</button></div>
@@ -24,7 +25,7 @@ h2{font-size:1.35rem;margin:.4em 0}pre{white-space:pre-wrap;overflow-wrap:anywhe
 <div><table><thead><tr><th>Role</th><th>Depends on</th><th>State</th><th>Result</th></tr></thead><tbody id="stages"></tbody></table></div>
 <section><small>Human review</small><h2>Check the draft before approval</h2>
 <p id="draft"></p><div style="display:flex;flex-wrap:wrap;gap:12px"><button id="revise">Return for revision</button><button id="approve">Approve locally</button></div></section>
-<details><summary>Run history</summary><ol id="log"></ol></details>
+<p><a href="../agent-performance-lab/index.html">Score results in the Agent Performance Lab</a></p><details><summary>Run history</summary><ol id="log"></ol></details>
 <script>
 const $=id=>document.getElementById(id);
 const graph=[
@@ -71,5 +72,7 @@ $('approve').onclick=()=>{
  state[4]='Approved';historyLog.push('Approved in this tab.');redraw();
 };
 $('assignment').onchange=$('reset').onclick=reset;reset();
+
+document.getElementById('compare').onclick=()=>{const el=id=>document.getElementById(id);el('assignment').selectedIndex=1;el('reset').click();for(let n=0;n<3;n++)el('step').click();el('revise').click();el('step').click();el('step').click();el('notice').textContent='Second scenario loaded. Review the results below.'};
 </script>
 </main></html>

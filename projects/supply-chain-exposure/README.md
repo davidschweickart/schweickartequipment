@@ -1,5 +1,30 @@
 # Supply Chain Exposure
 
+[![80 assemblies short over ten days](preview.svg)](https://davidschweickart.github.io/schweickartequipment/projects/supply-chain-exposure/)
+
+**[Run the example](https://davidschweickart.github.io/schweickartequipment/projects/supply-chain-exposure/)** · [Industrial dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/) · [David Schweickart](https://davidschweickart.com)
+
+## When does the line stop?
+
+Increase the emergency source from 40 to 60 valves per day after three days. The shortage falls from 80 to zero and 60 valves remain in stock.
+
+1. Open the sample and record the baseline of **80** (assemblies short over ten days).
+2. Choose **Load the second scenario** and compare the result.
+3. Restore the sample or reload the page to repeat the exercise.
+
+```mermaid
+flowchart TD
+ A["Fictional input"] --> B["Cover demand with backup and stock"]
+ B --> C["Locate the first uncovered day"]
+ C --> D{"Review result"}
+ D -->|Revise| A
+ D -->|Accept| E["Local decision"]
+```
+
+**Next milestone** — Add a second backup with a later start date.
+
+## Method and limits
+
 If one supplier stops shipping, how far will stock and an emergency source stretch? Model a plant that uses one valve per assembly.
 
 Open [index.html](index.html) in a modern browser with JavaScript enabled. From GitHub, use **Download raw file** first. The demo runs offline without dependencies or an account.

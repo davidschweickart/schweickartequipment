@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.4.0 · 2026-12-19
+
+- Added the industrial intelligence dashboard, eight source records and five interactive field guides.
+- Added a second scenario per guide and exact-cent range checks for invoices.
+
 ## 0.3.0
 
 - Added supplier ownership, agent benchmarking, order matching and sector cost scenarios.

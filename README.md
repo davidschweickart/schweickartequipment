@@ -1,4 +1,5 @@
 # Schweickart LLC · Industrial tools and research
+[![Portfolio checks](https://github.com/davidschweickart/schweickartequipment/actions/workflows/verify.yml/badge.svg)](https://github.com/davidschweickart/schweickartequipment/actions/workflows/verify.yml)
 
 I’m [David Schweickart](https://davidschweickart.com). I’ve worked in logistics, commercial vehicles, heavy equipment and hydraulic components. These projects explore questions I’ve had to answer in those businesses, from checking a quoted price to finding the part that could stop several production lines.
 
@@ -7,6 +8,18 @@ I’m [David Schweickart](https://davidschweickart.com). I’ve worked in logist
 For offline use, extract the ZIP and open the top-level `index.html` in a browser. Search by task or filter by division. No installation, account or API key is required. Each project folder includes a guide and its own standalone HTML file.
 
 [![Example of a ten-day interruption. Of 600 valves due, a backup supplies 280 and stock covers 240, leaving a shortage of 80.](docs/outage.svg)](projects/supply-chain-exposure/)
+
+## [American Industrial Intelligence Dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/)
+
+Browse dated primary records and model a supply interruption. Start with one of five interactive field guides.
+
+- [American Industrial Dependency](https://davidschweickart.github.io/schweickartequipment/projects/american-industrial-dependency/) — Where is the part made?
+- [Industrial Revenue Recovery](https://davidschweickart.github.io/schweickartequipment/industrial-revenue-recovery/) — Which price needs review?
+- [AI Agents & Automation](https://davidschweickart.github.io/schweickartequipment/projects/ai-agent-orchestration/) — What should run again after review?
+- [Supply Chain Exposure](https://davidschweickart.github.io/schweickartequipment/projects/supply-chain-exposure/) — When does the line stop?
+- [Industrial Economic Impact](https://davidschweickart.github.io/schweickartequipment/projects/industrial-economic-impact/) — What does a disruption cost?
+
+[Read the case studies](docs/field-notes.md) · [Contribute a public example](CONTRIBUTING.md) · [Report an issue privately](SECURITY.md)
 
 ## Project boards
 
