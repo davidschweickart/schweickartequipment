@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="David Schweickart’s interactive tools for industrial sales, operations and reporting.">
+<title>Schweickart LLC | Industrial tools</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102c39;background:#f6f7f4;font:1rem/1.55 system-ui,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+header{background:#092733;color:#f8faf8}nav,main,footer,.hero{width:min(1180px,92%);margin:auto}
+nav,footer,.bar,.measure,.labels{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+nav{padding:20px 0;border-bottom:1px solid #41606a}nav b{letter-spacing:.04em;font-size:1.1rem}
+nav b:before{display:inline-block;content:"";width:25px;height:16px;transform:skew(-24deg);background:repeating-linear-gradient(90deg,#49d1ae 0px 6px,transparent 6px 9px);margin-right:12px}
+nav a{margin-right:16px;font-size:.95rem}nav a:last-child{margin:0}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:7%;padding:55px 0 60px;align-items:center}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2.5rem,5.4vw,4.65rem);line-height:1.01;letter-spacing:-.052em;max-width:13ch;margin:18px 0}
+.hero p{color:#d1e1e4;max-width:46ch}.hero section>p{font-size:1.14rem}
+small{font:700 .84rem/1.4 ui-monospace,monospace;color:#056455;letter-spacing:.08em;text-transform:uppercase}
+header small{color:#63e5c7}
+aside{padding:25px;background:#123845;border-radius:10px;border:1px solid #375963}aside h2{font-size:1.26rem;margin:10px 0;line-height:1.24}
+aside a{color:#84eed2;font-weight:600}aside p{font-size:.95rem}
+.track{display:flex;margin:20px 0 10px;height:26px;gap:2px}.track i{background:#49c9ae}.track i:nth-child(2){background:#92b5ce}.track i:last-child{background:#ffba6d}
+.labels{font-size:.89rem;gap:6px}.labels span:nth-child(1){color:#69efd1}.labels span:last-child{color:#ffca8e}
+input[type=range]{width:100%;accent-color:#4ed6b9;margin:10px 0 18px}.measure{margin-top:18px}
+main{padding:42px 0}main h2{font-size:2rem;letter-spacing:-.04em}
+input[type=search]{font:inherit;min-width:0;max-width:100%;width:300px;padding:10px 16px;border-radius:6px;border:1px solid #97abab}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+button{background:transparent;border:1px solid #a5b7b9;color:#113643;border-radius:30px;padding:9px 16px;font:600 .94rem system-ui;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#00685c;border-color:#00685c}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+article{position:relative;border:1px solid #d4dfdc;background:white;padding:24px;border-radius:7px;box-shadow:0 2px 3px #0d344309}
+article h3{font-size:1.3rem;line-height:1.25;letter-spacing:-.025em;margin:10px 0}
+article a{text-decoration:none}article a:after{content:'';position:absolute;inset:0}
+article:hover,article:focus-within{border-color:#067160;box-shadow:0 4px 8px #0d344311}
+article p,footer{color:#405966}footer{border-top:1px solid #c7d8d7;padding:28px 0}footer p{max-width:78ch}
+:focus-visible{outline:3px solid #e29640;outline-offset:3px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:26px;padding:30px 0}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}aside,article{padding:18px}.labels{font-size:.82rem}nav{gap:9px}input[type=search]{width:100%}main{padding-top:24px}}
+.intro{width:min(1180px,92%);margin:auto;padding:44px 0 60px}.intro h1{font:600 clamp(40px,6vw,78px)/1.05 Georgia;margin:14px 0}.intro>p{margin-bottom:38px;font-size:1.15rem}.intro small{color:#a1dfce}.app{background:#f7faf6;color:#123041;border-top:6px solid #4ebd9e;padding:26px;border-radius:7px;text-decoration:none;display:flex;flex-direction:column}.app small,.app b{color:#065e52}.app b{margin-top:auto}.app:hover{background:#e6f4ed}.app h2{font-size:1.55rem;margin:24px 0 0;line-height:1.2}summary{font-weight:bold;cursor:pointer;padding:16px 0}#catalog{margin-bottom:36px}</style></head>
+<body>
+<header><nav><b><a href="index.html">← Systems and data</a></b><div><a href="#catalog">Supporting tools</a><a href="https://davidschweickart.com">David Schweickart</a><a href="https://github.com/davidschweickart/schweickartequipment">GitHub</a></div></nav>
+<div class="intro"><small>Schweickart LLC &nbsp; / &nbsp; Industrial applications</small><h1>From supplier to invoice</h1><p>Find the source behind a part, check what was billed, or build a company brief.</p><div class="grid"><a class="app" href="intelligence/index.html"><small>01 / Operations</small><h2>American Industrial Intelligence</h2><p>Look up ownership changes and compare manufacturing footprints. Export source records or test exposure by parent company.</p><b>Open application →</b></a><a class="app" href="apps/recovery/index.html"><small>02 / Finance</small><h2>Commercial Revenue Recovery</h2><p>Match three CSV files and review price changes, deductions, duplicate charges and past-due balances. Files stay on this device.</p><b>Open application →</b></a><a class="app" href="apps/research/index.html"><small>03 / Research</small><h2>Industrial Research Agent</h2><p>Investigate a company or component. Trace ownership leads, check government notices and export a brief with source links and research gaps.</p><b>Open application →</b></a></div></div></header><main><details id="catalog"><summary>Supporting tools &amp; earlier examples · 27 projects</summary><div class="bar"><h2>Projects <small aria-live="polite" id="total">27</small></h2><input type="search" id="search" aria-label="Search projects" placeholder="Search projects"></div>
+<div class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Industries</button><button aria-pressed="false">Equipment</button><button aria-pressed="false">Logistics</button><button aria-pressed="false">Media</button><button aria-pressed="false">Technologies</button></div>
+<div class="grid"><article data-division="Industries"><small>Industries</small><h3><a href="industrial-revenue-recovery/index.html">Industrial Revenue Recovery</a></h3><p>Check unit prices against an agreement and isolate overbilling from possible shortfalls.</p></article>
+<article data-division="Industries"><small>Industries</small><h3><a href="projects/supply-chain-exposure/index.html">Supply Chain Exposure</a></h3><p>Test how far safety stock and a backup supplier can cover a plant outage.</p></article>
+<article data-division="Media"><small>Media</small><h3><a href="industrial-ownership-atlas/index.html">Industrial Ownership Atlas</a></h3><p>Search completed industrial acquisitions by year, buyer or business.</p></article>
+<article data-division="Industries"><small>Industries</small><h3><a href="rfq-intelligence/index.html">RFQ Intelligence</a></h3><p>Track open quotes, win rate by count and the value of awarded work.</p></article>
+<article data-division="Equipment"><small>Equipment</small><h3><a href="projects/equipment-downtime-impact/index.html">Equipment Downtime Impact</a></h3><p>Compare the cost of waiting for repairs with the cost of renting a substitute.</p></article>
+<article data-division="Logistics"><small>Logistics</small><h3><a href="projects/vocational-fleet-economics/index.html">Vocational Fleet Economics</a></h3><p>Stress-test ownership cost against a change in fuel price, including stationary PTO use.</p></article>
+<article data-division="Industries"><small>Industries</small><h3><a href="projects/commercial-commitment-tracker/index.html">Commercial Commitment Tracker</a></h3><p>Turn meeting notes into dated actions with a named owner.</p></article>
+<article data-division="Industries"><small>Industries</small><h3><a href="projects/trade-show-intelligence/index.html">Trade Show Intelligence</a></h3><p>Prioritize conversations after a show and organize the next call.</p></article>
+<article data-division="Industries"><small>Industries</small><h3><a href="projects/government-contract-tracker/index.html">Government Contract Tracker</a></h3><p>Track bid deadlines and review opportunities before committing resources.</p></article>
+<article data-division="Industries"><small>Industries</small><h3><a href="projects/industrial-dependency-map/index.html">Industrial Dependency Map</a></h3><p>Trace a disruption through multiple tiers of a supply chain.</p></article>
+<article data-division="Industries"><small>Industries</small><h3><a href="projects/supplier-readiness/index.html">Supplier Readiness</a></h3><p>Check the evidence behind a supplier’s ability to take on work.</p></article>
+<article data-division="Industries"><small>Industries</small><h3><a href="projects/industrial-leadership-index/index.html">Industrial Leadership Index</a></h3><p>Change the weights behind a comparison of fictional manufacturers.</p></article>
+<article data-division="Industries"><small>Industries</small><h3><a href="projects/trade-intelligence-engine/index.html">Trade Intelligence Engine</a></h3><p>Model how a change in duty affects landed cost per unit.</p></article>
+<article data-division="Industries"><small>Industries</small><h3><a href="projects/federal-register-monitor/index.html">Federal Register Monitor</a></h3><p>Explore sample notices or run an optional live public search.</p></article>
+<article data-division="Equipment"><small>Equipment</small><h3><a href="projects/heavy-equipment-database/index.html">Heavy Equipment Database</a></h3><p>Compare fictional machines side by side and export a shortlist.</p></article>
+<article data-division="Media"><small>Media</small><h3><a href="projects/industrial-acquisition-research/index.html">Industrial Acquisition Research</a></h3><p>Build a sourced transaction brief and separate evidence from open questions.</p></article>
+<article data-division="Media"><small>Media</small><h3><a href="projects/industrial-newsroom/index.html">Industrial Newsroom</a></h3><p>Assemble a weekly issue from source links and reporting notes.</p></article>
+<article data-division="Media"><small>Media</small><h3><a href="projects/american-industrial-history/index.html">American Industrial History</a></h3><p>Explore primary records from American industrial history.</p></article>
+<article data-division="Media"><small>Media</small><h3><a href="projects/family-history-digitization/index.html">Family History Digitization</a></h3><p>Record provenance, rights and context for an archival item.</p></article>
+<article data-division="Media"><small>Media</small><h3><a href="projects/voice-photo-engine/index.html">Voice–Photo Engine</a></h3><p>Pair a photo with narration and capture its story in a local record.</p></article>
+<article data-division="Media"><small>Media</small><h3><a href="projects/memecut-studio/index.html">MemeCut Studio</a></h3><p>Caption a picture on your device and export a PNG.</p></article>
+<article data-division="Technologies"><small>Technologies</small><h3><a href="projects/ai-agent-orchestration/index.html">AI Agent Orchestration</a></h3><p>Simulate a research workflow with dependencies, failure recovery and human approval.</p></article>
+<article data-division="Technologies"><small>Technologies</small><h3><a href="projects/magnet-world/index.html">Magnet World</a></h3><p>Build an original scene with magnetic shapes on a snapping board.</p></article><article data-division="Industries"><small>Industries</small><h3><a href="projects/american-industrial-dependency/index.html">American Industrial Dependency</a></h3><p>Compare foreign ownership and overseas production across a fictional U.S. purchasing portfolio.</p></article>
+<article data-division="Technologies"><small>Technologies</small><h3><a href="projects/agent-performance-lab/index.html">Agent Performance Lab</a></h3><p>Compare task accuracy, completion reliability, elapsed time and cost across agent runs.</p></article>
+<article data-division="Industries"><small>Industries</small><h3><a href="projects/purchase-order-auditor/index.html">Purchase Order Auditor</a></h3><p>Reconcile invoice lines against ordered quantities, receipts and agreed prices.</p></article>
+<article data-division="Industries"><small>Industries</small><h3><a href="projects/industrial-economic-impact/index.html">Industrial Economic Impact</a></h3><p>Estimate sector costs from price changes, idle equipment and unrecovered production.</p></article>
+</div><p hidden id="none">No projects match. Clear the search or choose another division.</p>
+</details></main>
+<footer><p>By David Schweickart. Live research searches send public terms to Wikidata and the Federal Register. External source links open the publisher’s website.</p><a href="https://github.com/davidschweickart/schweickartequipment">Source and documentation</a></footer>
+<script>
+const get=id=>document.getElementById(id);
+function openCatalog(){if(location.hash==='#catalog')get('catalog').open=true}
+window.addEventListener('hashchange',openCatalog);openCatalog()
+let group='All';
+const buttons=document.querySelectorAll('.filters button');
+function filter(){
+ const words=get('search').value.toLowerCase().trim().split(/\s+/);
+ let visible=0;
+ document.querySelectorAll('article').forEach(card=>{
+   card.hidden=(group!=='All'&&card.dataset.division!==group)||!words.every(w=>card.textContent.toLowerCase().includes(w));
+   if(!card.hidden)visible++;
+ });
+ get('total').textContent=visible;
+ get('none').hidden=visible>0;
+}
+buttons.forEach(btn=>btn.onclick=()=>{
+ group=btn.textContent;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));filter();
+});
+get('search').oninput=filter;
+window.addEventListener('pageshow',()=>{filter()});
+</script></body></html>

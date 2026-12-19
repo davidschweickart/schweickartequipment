@@ -1,0 +1,102 @@
+[
+  {
+    "role": "Agent orchestration",
+    "work": "Define the decision, choose specialists and identify dependencies.",
+    "handoff": "Return a brief with evidence, assumptions and unresolved questions."
+  },
+  {
+    "role": "Industrial mission",
+    "work": "Policy, public records, operations, economics, network and editorial specialists examine the same industrial question.",
+    "handoff": "Compare what the records establish with what a supplier could deliver."
+  },
+  {
+    "role": "Evidence review",
+    "work": "Check product identity, buyer documentation, public purchases, formal records and economic context.",
+    "handoff": "Flag mismatches and send unresolved interpretations for expert review."
+  },
+  {
+    "role": "Strategic intelligence",
+    "work": "Compare new industry signals with the previous review.",
+    "handoff": "Prioritize changes worth investigating."
+  },
+  {
+    "role": "Commercial intelligence",
+    "work": "Screen markets, potential applications and consulting opportunities.",
+    "handoff": "Give the commercial reviewer a reason to pursue or pass."
+  },
+  {
+    "role": "Network intelligence",
+    "work": "Organize relevant expertise, event conversations and follow-ups.",
+    "handoff": "Give a person a proposed introduction or question to review."
+  },
+  {
+    "role": "RFQ intelligence",
+    "work": "Group requests by stage and separate decided quotes from open work.",
+    "handoff": "Report win rates and reasons for losses."
+  },
+  {
+    "role": "Revenue recovery",
+    "work": "Compare agreed unit prices with billed amounts and quantities.",
+    "handoff": "Route exceptions for checking dates, credits and contract terms."
+  },
+  {
+    "role": "Commitment tracking",
+    "work": "Extract explicitly assigned actions and deadlines from notes.",
+    "handoff": "Return a follow-up list for confirmation."
+  },
+  {
+    "role": "Opportunity matching",
+    "work": "Match criteria against public opportunities and identify missing requirements.",
+    "handoff": "Prepare a shortlist and draft materials for review."
+  },
+  {
+    "role": "Grants and funding",
+    "work": "Separate eligibility and deadline checks from funding research.",
+    "handoff": "Bring supporting documents and missing items to a human decision."
+  },
+  {
+    "role": "Records and archive",
+    "work": "Index new material, flag duplicates and preserve provenance.",
+    "handoff": "Supply source references to research and media work."
+  },
+  {
+    "role": "Media intelligence",
+    "work": "Find story leads, compare sources and assemble draft issues.",
+    "handoff": "Pass claims and primary links to an editor."
+  },
+  {
+    "role": "Voice and photo",
+    "work": "Pair a recording, image and caption, then check context and sharing rights.",
+    "handoff": "Prepare a private draft for editorial review."
+  },
+  {
+    "role": "Creative production",
+    "work": "Organize visual assets, captions, video ideas and draft collections.",
+    "handoff": "Return a preview and open rights questions."
+  },
+  {
+    "role": "Website management",
+    "work": "Stage revisions, check routes and compare claims against sources.",
+    "handoff": "Return a test link and correction list."
+  },
+  {
+    "role": "Analytics and monitoring",
+    "work": "Review site activity, audience signals and media performance.",
+    "handoff": "Suggest what to investigate or improve next."
+  },
+  {
+    "role": "Quality and compliance",
+    "work": "Challenge unsupported claims and flag private or restricted inputs.",
+    "handoff": "Hold questionable material for human review."
+  },
+  {
+    "role": "Workflow continuity",
+    "work": "Track progress, prepare handoffs and isolate unfinished work.",
+    "handoff": "Resume from the last verified checkpoint."
+  },
+  {
+    "role": "Personal planning",
+    "work": "Organize recurring household tasks, reminders and learning projects.",
+    "handoff": "Return a private checklist."
+  }
+]

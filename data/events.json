@@ -1,0 +1,32 @@
+[
+  {
+    "record_id": "Re4284f046087",
+    "organization": "Deere",
+    "kind": "Facility event",
+    "period": "2026",
+    "location": "US",
+    "finding": "Deere announces two U.S. facilities — January plans cover excavator production in Kernersville, North Carolina and distribution near Hebron, Indiana. Opening dates require separate confirmation.",
+    "citation": "https://www-cm-us.deere.com/en-us/john-deere-news/two-new-us-facilities",
+    "source_id": "Sbaa951116d"
+  },
+  {
+    "record_id": "R089059a2bea6",
+    "organization": "Komatsu",
+    "kind": "Facility event",
+    "period": "2026",
+    "location": "Peoria, Illinois, US",
+    "finding": "Office and customer experience center opened June 11. No production capacity inferred.",
+    "citation": "https://www.komatsu.com/en-us/newsroom/2026/komatsu-celebrates-grand-opening-of-new-peoria-facility",
+    "source_id": "S3fbf3a1bfb"
+  },
+  {
+    "record_id": "R4d4959f20461",
+    "organization": "Harley-Davidson",
+    "kind": "Facility event",
+    "period": "2019",
+    "location": "US",
+    "finding": "Harley-Davidson consolidates assembly — The 2021 filing describes consolidation from Kansas City, Missouri into York, Pennsylvania through 2019. A plant exit can also shift work within the U.S.",
+    "citation": "https://www.sec.gov/Archives/edgar/data/793952/000079395222000014/hog-20211231.htm",
+    "source_id": "S9012267864"
+  }
+]

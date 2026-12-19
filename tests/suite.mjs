@@ -6,7 +6,7 @@ const read=p=>readFileSync(p,'utf8')
 for(const path of ['index.html','apps/recovery/index.html','apps/research/index.html','intelligence/index.html']){
  const html=read(path)
  for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
- if(!url.startsWith('https:')&&!url.startsWith('#'))assert.ok(existsSync(resolve(dirname(path),url)),url)
+ if(!url.startsWith('https:')&&!url.startsWith('#'))assert.ok(existsSync(resolve(dirname(path),url.split("#")[0])),url)
  }
 }
 const models=['industry','research','recovery'].map(p=>read('apps/'+p+'/app.js'))

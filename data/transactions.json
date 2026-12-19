@@ -1,0 +1,102 @@
+[
+  {
+    "record_id": "R949195f837e1",
+    "organization": "Volvo Construction Equipment",
+    "kind": "Acquisition",
+    "period": "2026",
+    "location": "",
+    "finding": "Swecon · distribution · acquisition completed",
+    "citation": "https://www.volvogroup.com/en/news-and-media/news/2026/feb/volvo-construction-equipments-acquisition-of-swecon-is-completed.html",
+    "source_id": "Se726558997"
+  },
+  {
+    "record_id": "R946ab43ec669",
+    "organization": "Bosch Rexroth",
+    "kind": "Acquisition",
+    "period": "2023",
+    "location": "",
+    "finding": "HydraForce · acquisition completed",
+    "citation": "https://www.boschrexroth.com/en/ch/company/press/bosch-rexroth-completes-hydraforce-acquisition-15488.html",
+    "source_id": "S37d7bbbf2e"
+  },
+  {
+    "record_id": "R226e5303efd3",
+    "organization": "Oshkosh",
+    "kind": "Acquisition",
+    "period": "2023",
+    "location": "",
+    "finding": "JBT AeroTech · airport equipment · acquisition completed",
+    "citation": "https://www.oshkoshcorp.com/story/history",
+    "source_id": "S08973d75e8"
+  },
+  {
+    "record_id": "Rc0fd17966a5b",
+    "organization": "Parker Hannifin",
+    "kind": "Acquisition",
+    "period": "2022",
+    "location": "",
+    "finding": "Meggitt PLC · acquisition completed",
+    "citation": "https://investors.parker.com/news-events/press-releases/detail/15/parker-completes-acquisition-of-meggitt-plc",
+    "source_id": "S9edefe79db"
+  },
+  {
+    "record_id": "R96335a374857",
+    "organization": "Cummins",
+    "kind": "Acquisition",
+    "period": "2022",
+    "location": "",
+    "finding": "Meritor · axles and brakes · acquisition completed",
+    "citation": "https://www.cummins.com/en-eu/news/releases/2022/08/03/cummins-completes-acquisition-meritor",
+    "source_id": "Sced20c203f"
+  },
+  {
+    "record_id": "Rc9dbac42af65",
+    "organization": "Danfoss",
+    "kind": "Acquisition",
+    "period": "2021",
+    "location": "",
+    "finding": "Eaton hydraulics business · acquisition completed",
+    "citation": "https://www.eaton.com/us/en-us/company/news-insights/news-releases/2021/eaton-completes-sale-of-its-hydraulics-business-for--3-3-billion.html",
+    "source_id": "S1764a0259f"
+  },
+  {
+    "record_id": "Rdc7cdc33cd3a",
+    "organization": "Caterpillar",
+    "kind": "Acquisition",
+    "period": "2021",
+    "location": "",
+    "finding": "Weir Oil & Gas division · SPM · acquisition completed",
+    "citation": "https://investors.caterpillar.com/news/news-details/2021/Caterpillar-Acquires-Weir-Oil--Gas-Launches-SPM-Oil--Gas/default.aspx",
+    "source_id": "Sbbf0f6fce0"
+  },
+  {
+    "record_id": "R3384d83c9b3a",
+    "organization": "Interpump",
+    "kind": "Acquisition",
+    "period": "2021",
+    "location": "",
+    "finding": "White Drive Motors & Steering · three companies · acquisition completed",
+    "citation": "https://www.interpumpgroup.it/sites/default/files/documents/IP%20-%202021%20Annual%20Report.pdf#page=75",
+    "source_id": "S109cf19922"
+  },
+  {
+    "record_id": "R1ff110ecd722",
+    "organization": "Parker Hannifin",
+    "kind": "Acquisition",
+    "period": "2019",
+    "location": "",
+    "finding": "LORD Corporation · acquisition completed",
+    "citation": "https://investors.parker.com/news-events/press-releases/detail/91/parker-hannifin-completes-lord-acquisition",
+    "source_id": "S061dd02751"
+  },
+  {
+    "record_id": "R94ab8e9e3c9c",
+    "organization": "Deere",
+    "kind": "Acquisition",
+    "period": "2017",
+    "location": "",
+    "finding": "Wirtgen · road machinery operations · acquisition completed",
+    "citation": "https://www.deere.com/assets/pdfs/common/our-company/news/deere-2q19-news-release.pdf#page=19",
+    "source_id": "Sd4983f3dd7"
+  }
+]

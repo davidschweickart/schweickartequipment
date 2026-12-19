@@ -1,0 +1,59 @@
+{
+  "edition": "2026-12-19",
+  "records": 124,
+  "places": 91,
+  "organizations": 13,
+  "documents": 20,
+  "systems": 9,
+  "roles": 20,
+  "datasets": [
+    {
+      "dataset": "industrial",
+      "description": "All selected observations",
+      "rows": 124,
+      "documents": 20
+    },
+    {
+      "dataset": "footprint",
+      "description": "Manufacturing location observations",
+      "rows": 106,
+      "documents": 4
+    },
+    {
+      "dataset": "transactions",
+      "description": "Historical acquisitions",
+      "rows": 10,
+      "documents": 10
+    },
+    {
+      "dataset": "events",
+      "description": "Facility announcements and changes",
+      "rows": 3,
+      "documents": 3
+    },
+    {
+      "dataset": "trade",
+      "description": "Trade and competition proceedings",
+      "rows": 2,
+      "documents": 2
+    },
+    {
+      "dataset": "procurement",
+      "description": "Public order references",
+      "rows": 1,
+      "documents": 1
+    },
+    {
+      "dataset": "markets",
+      "description": "Reported market measures",
+      "rows": 1,
+      "documents": 1
+    },
+    {
+      "dataset": "competition",
+      "description": "Competitive set disclosures",
+      "rows": 1,
+      "documents": 1
+    }
+  ]
+}

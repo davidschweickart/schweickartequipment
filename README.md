@@ -1,11 +1,15 @@
-# Schweickart LLC · Industrial tools and research
+# Schweickart LLC · Industrial systems, agents and data
 [![Portfolio checks](https://github.com/davidschweickart/schweickartequipment/actions/workflows/verify.yml/badge.svg)](https://github.com/davidschweickart/schweickartequipment/actions/workflows/verify.yml)
 
-I’m [David Schweickart](https://davidschweickart.com). I’ve worked in logistics, commercial vehicles, heavy equipment and hydraulic components. These projects explore questions I’ve had to answer in those businesses, from checking a quoted price to finding the part that could stop several production lines.
+I’m David Schweickart. My work in logistics, equipment and industrial sales shapes the questions I investigate. Who owns a supplier? Which sites appear in multiple filings? What evidence would change a purchasing decision?
 
-[Schweickart LLC on GitHub](https://github.com/Schweickart-LLC) · **[Open the live portfolio](https://davidschweickart.github.io/schweickartequipment/)** · [Download the portfolio](https://github.com/davidschweickart/schweickartequipment/archive/refs/heads/main.zip) · [Browse all 27 projects](#project-directory) · [Release notes](CHANGELOG.md)
+**[Explore the portfolio](https://davidschweickart.github.io/schweickartequipment/)** · [Systems and handoffs](systems/) · [Agent responsibilities](data/responsibilities.csv) · [Public datasets](data/) · [Research](https://davidschweickart.github.io/schweickartequipment/#research)
 
-## Applications
+The December 19, 2026 edition documents nine systems and twenty agent roles. Its 124 public observations trace to 20 source documents. Start with the [facility announcements](data/events.csv) and compare them with the [manufacturing disclosures](data/footprint.csv). An announced site may still be years from production.
+
+## Supporting examples
+
+[All examples](https://davidschweickart.github.io/schweickartequipment/examples.html) · [Project directory](#project-directory) · [Release notes](CHANGELOG.md)
 
 - **[American Industrial Intelligence](https://davidschweickart.github.io/schweickartequipment/intelligence/)** — Look up ownership changes and compare manufacturing footprints. Export source records or test exposure by parent company.
 - **[Commercial Revenue Recovery](https://davidschweickart.github.io/schweickartequipment/apps/recovery/)** — Match three CSV files and review price changes, deductions, duplicate charges and past-due balances. Files stay on this device.

@@ -1,0 +1,22 @@
+[
+  {
+    "record_id": "R15c30286ce37",
+    "organization": "USITC",
+    "kind": "Trade",
+    "period": "2022",
+    "location": "US",
+    "finding": "Mobile access equipment from China — The USITC issued an affirmative threat determination in March. Check product scope and current orders before estimating duties.",
+    "citation": "https://www.usitc.gov/press_room/news_release/2022/er0324ll1909.htm",
+    "source_id": "S3bd3af5fae"
+  },
+  {
+    "record_id": "R07ff15281b32",
+    "organization": "Danfoss",
+    "kind": "Trade",
+    "period": "2021",
+    "location": "US",
+    "finding": "Eaton hydraulics transaction · DOJ required divestitures involving orbital motors and hydraulic steering units. Check exact models before assigning a supplier.",
+    "citation": "https://www.justice.gov/archives/opa/pr/justice-department-requires-divestitures-transaction-between-global-industrial-and",
+    "source_id": "S452383b268"
+  }
+]

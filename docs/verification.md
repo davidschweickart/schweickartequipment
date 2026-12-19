@@ -1,5 +1,7 @@
 # Verification
 
+Run `python3 scripts/catalog.py --check` to verify the public exports. Open examples.html for the interactive project directory.
+
 From the repository root run `node tests/check.mjs` using Node.js 18 or newer. No dependencies need to be installed. The script checks catalog membership, local links, JavaScript syntax, selected network patterns, pricing, RFQs and transaction records. These checks supplement manual review.
 
 ## Browser checks

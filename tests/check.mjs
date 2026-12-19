@@ -6,7 +6,7 @@ import { Script } from 'node:vm';
 
 const read = path => readFileSync(path,'utf8');
 const catalog = JSON.parse(read('catalog.json'));
-const root = read('index.html');
+const root = read('examples.html');
 const guide = read('README.md');
 const paths = new Set(catalog.map(c=>c.path));
 assert.equal(paths.size, catalog.length);
@@ -17,7 +17,7 @@ const scripts = new Map();
 
 for(const path of ['',...paths]){
   const prefix = path ? path+'/' : '';
-  const html = read(prefix+'index.html');
+  const html = path ? read(prefix+'index.html') : root;
   const md = read(prefix+'README.md');
   if(path){
     assert.ok(root.includes('href="'+path+'/index.html"'),path);
@@ -101,3 +101,12 @@ assert.throws(()=>price('A,X,9999999,9999999999,0'));
 console.log('Dashboard and flagship checks passed');
 
 await import('./suite.mjs');
+const bundle=new Script(read('systems/public.js')+'\nportfolio').runInNewContext();
+assert.equal(bundle.systems.length,bundle.stats.systems);
+assert.equal(bundle.roles.length,bundle.stats.roles);
+const observations=JSON.parse(read('data/industrial.json'));
+assert.equal(new Set(observations.map(x=>x.record_id)).size,bundle.stats.records);
+assert.equal(new Set(observations.map(x=>x.source_id)).size,bundle.stats.documents);
+for(const system of bundle.systems)for(const i of system[6])assert.ok(bundle.roles[i]);
+for(const id of ['systems','agents','data','research'])assert.ok(read('index.html').includes('id="'+id+'"'));
+new Script(read('systems/site.js'));

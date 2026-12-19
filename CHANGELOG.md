@@ -1,5 +1,10 @@
 # Release notes
 
+## 2026-12-19 · Systems and data
+
+Added workflow documentation, public role handoffs, reproducible CSV and JSON datasets and a source index. Existing interactive examples remain available under Examples.
+
+
 ## Industrial applications · 2026-12-19
 
 - Consolidated company records, invoice review and research into three applications. Preserved prior tools, with the earlier dashboard at intelligence/scenarios.html.
