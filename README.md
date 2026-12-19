@@ -2,7 +2,7 @@
 
 I’m [David Schweickart](https://davidschweickart.com). I’ve worked in logistics, commercial vehicles, heavy equipment and hydraulic components. These projects explore questions I’ve had to answer in those businesses, from checking a quoted price to finding the part that could stop several production lines.
 
-**[Open the live portfolio](https://davidschweickart.github.io/schweickartequipment/)** · [Download the portfolio](https://github.com/davidschweickart/schweickartequipment/archive/refs/heads/main.zip) · [Browse all 23 projects](#project-directory) · [Release notes](CHANGELOG.md)
+[Schweickart LLC on GitHub](https://github.com/Schweickart-LLC) · **[Open the live portfolio](https://davidschweickart.github.io/schweickartequipment/)** · [Download the portfolio](https://github.com/davidschweickart/schweickartequipment/archive/refs/heads/main.zip) · [Browse all 23 projects](#project-directory) · [Release notes](CHANGELOG.md)
 
 For offline use, extract the ZIP and open the top-level `index.html` in a browser. Search by task or filter by division. No installation, account or API key is required. Each project folder includes a guide and its own standalone HTML file.
 
@@ -10,14 +10,14 @@ For offline use, extract the ZIP and open the top-level `index.html` in a browse
 
 ## Six places to start
 
-| Question | Open the project guide |
-| --- | --- |
-| Are we billing the agreed price? | [Industrial Revenue Recovery](industrial-revenue-recovery/) |
-| How long can we keep building if deliveries stop? | [Supply Chain Exposure](projects/supply-chain-exposure/) |
-| Who acquired a particular business? | [Industrial Ownership Atlas](industrial-ownership-atlas/) |
-| Which requests for quotation became orders? | [RFQ Intelligence](rfq-intelligence/) |
-| Would a rental cost less than waiting for repairs? | [Equipment Downtime Impact](projects/equipment-downtime-impact/) |
-| How does fuel used while stationary affect truck cost? | [Vocational Fleet Economics](projects/vocational-fleet-economics/) |
+| Question | Project guide | Standalone repository |
+| --- | --- | --- |
+| Are we billing the agreed price? | [Industrial Revenue Recovery](industrial-revenue-recovery/) | [Source](https://github.com/Schweickart-LLC/industrial-revenue-recovery) |
+| How long can we keep building if deliveries stop? | [Supply Chain Exposure](projects/supply-chain-exposure/) | [Source](https://github.com/Schweickart-LLC/supply-chain-exposure) |
+| Who acquired a particular business? | [Industrial Ownership Atlas](industrial-ownership-atlas/) | [Source](https://github.com/Schweickart-LLC/industrial-ownership-atlas) |
+| Which requests for quotation became orders? | [RFQ Intelligence](rfq-intelligence/) | [Source](https://github.com/Schweickart-LLC/rfq-intelligence) |
+| Would a rental cost less than waiting for repairs? | [Equipment Downtime Impact](projects/equipment-downtime-impact/) | [Source](https://github.com/Schweickart-LLC/equipment-downtime-impact) |
+| How does fuel used while stationary affect truck cost? | [Vocational Fleet Economics](projects/vocational-fleet-economics/) | [Source](https://github.com/Schweickart-LLC/vocational-fleet-economics) |
 
 ## Project directory
 
