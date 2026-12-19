@@ -2,9 +2,9 @@
 
 I’m [David Schweickart](https://davidschweickart.com). I’ve worked in logistics, commercial vehicles, heavy equipment and hydraulic components. These projects explore questions I’ve had to answer in those businesses, from checking a quoted price to finding the part that could stop several production lines.
 
-**[Download the portfolio](https://github.com/davidschweickart/schweickartequipment/archive/refs/heads/main.zip)** · [Browse all 23 projects](#project-directory) · [Release notes](CHANGELOG.md)
+**[Open the live portfolio](https://davidschweickart.github.io/schweickartequipment/)** · [Download the portfolio](https://github.com/davidschweickart/schweickartequipment/archive/refs/heads/main.zip) · [Browse all 23 projects](#project-directory) · [Release notes](CHANGELOG.md)
 
-Extract the ZIP and open the top-level `index.html` in a browser. Search by task or filter by division. No installation, account or API key is required. Each project folder includes a guide and its own standalone HTML file.
+For offline use, extract the ZIP and open the top-level `index.html` in a browser. Search by task or filter by division. No installation, account or API key is required. Each project folder includes a guide and its own standalone HTML file.
 
 [![Example of a ten-day interruption. Of 600 valves due, a backup supplies 280 and stock covers 240, leaving a shortage of 80.](docs/outage.svg)](projects/supply-chain-exposure/)
 
@@ -23,51 +23,51 @@ Extract the ZIP and open the top-level `index.html` in a browser. Search by task
 
 ### Schweickart Industries
 
-| Project | What to try |
-| --- | --- |
-| [Industrial Revenue Recovery](industrial-revenue-recovery/) | Check unit prices against an agreement and isolate overbilling from possible shortfalls. |
-| [RFQ Intelligence](rfq-intelligence/) | Track open quotes, win rate by count and the value of awarded work. |
-| [Commercial Commitment Tracker](projects/commercial-commitment-tracker/) | Turn meeting notes into dated actions with a named owner. |
-| [Trade Show Intelligence](projects/trade-show-intelligence/) | Prioritize conversations after a show and organize the next call. |
-| [Government Contract Tracker](projects/government-contract-tracker/) | Track bid deadlines and review opportunities before committing resources. |
-| [Supply Chain Exposure](projects/supply-chain-exposure/) | Test how far safety stock and a backup supplier can cover a plant outage. |
-| [Industrial Dependency Map](projects/industrial-dependency-map/) | Trace a disruption through multiple tiers of a supply chain. |
-| [Supplier Readiness](projects/supplier-readiness/) | Check the evidence behind a supplier’s ability to take on work. |
-| [Industrial Leadership Index](projects/industrial-leadership-index/) | Change the weights behind a comparison of fictional manufacturers. |
-| [Trade Intelligence Engine](projects/trade-intelligence-engine/) | Model how a change in duty affects landed cost per unit. |
-| [Federal Register Monitor](projects/federal-register-monitor/) | Explore sample notices or run an optional live public search. |
+| Project | What to try | Demo |
+| --- | --- | --- |
+| [Industrial Revenue Recovery](industrial-revenue-recovery/) | Check unit prices against an agreement and isolate overbilling from possible shortfalls. | [Run](https://davidschweickart.github.io/schweickartequipment/industrial-revenue-recovery/) |
+| [RFQ Intelligence](rfq-intelligence/) | Track open quotes, win rate by count and the value of awarded work. | [Run](https://davidschweickart.github.io/schweickartequipment/rfq-intelligence/) |
+| [Commercial Commitment Tracker](projects/commercial-commitment-tracker/) | Turn meeting notes into dated actions with a named owner. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/commercial-commitment-tracker/) |
+| [Trade Show Intelligence](projects/trade-show-intelligence/) | Prioritize conversations after a show and organize the next call. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/trade-show-intelligence/) |
+| [Government Contract Tracker](projects/government-contract-tracker/) | Track bid deadlines and review opportunities before committing resources. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/government-contract-tracker/) |
+| [Supply Chain Exposure](projects/supply-chain-exposure/) | Test how far safety stock and a backup supplier can cover a plant outage. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/supply-chain-exposure/) |
+| [Industrial Dependency Map](projects/industrial-dependency-map/) | Trace a disruption through multiple tiers of a supply chain. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/industrial-dependency-map/) |
+| [Supplier Readiness](projects/supplier-readiness/) | Check the evidence behind a supplier’s ability to take on work. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/supplier-readiness/) |
+| [Industrial Leadership Index](projects/industrial-leadership-index/) | Change the weights behind a comparison of fictional manufacturers. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/industrial-leadership-index/) |
+| [Trade Intelligence Engine](projects/trade-intelligence-engine/) | Model how a change in duty affects landed cost per unit. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/trade-intelligence-engine/) |
+| [Federal Register Monitor](projects/federal-register-monitor/) | Explore sample notices or run an optional live public search. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/federal-register-monitor/) |
 
 ### Schweickart Equipment
 
-| Project | What to try |
-| --- | --- |
-| [Heavy Equipment Database](projects/heavy-equipment-database/) | Compare fictional machines side by side and export a shortlist. |
-| [Equipment Downtime Impact](projects/equipment-downtime-impact/) | Compare the cost of waiting for repairs with the cost of renting a substitute. |
+| Project | What to try | Demo |
+| --- | --- | --- |
+| [Heavy Equipment Database](projects/heavy-equipment-database/) | Compare fictional machines side by side and export a shortlist. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/heavy-equipment-database/) |
+| [Equipment Downtime Impact](projects/equipment-downtime-impact/) | Compare the cost of waiting for repairs with the cost of renting a substitute. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/equipment-downtime-impact/) |
 
 ### Schweickart Logistics
 
-| Project | What to try |
-| --- | --- |
-| [Vocational Fleet Economics](projects/vocational-fleet-economics/) | Stress-test ownership cost against a change in fuel price, including stationary PTO use. |
+| Project | What to try | Demo |
+| --- | --- | --- |
+| [Vocational Fleet Economics](projects/vocational-fleet-economics/) | Stress-test ownership cost against a change in fuel price, including stationary PTO use. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/vocational-fleet-economics/) |
 
 ### Schweickart Media
 
-| Project | What to try |
-| --- | --- |
-| [Industrial Ownership Atlas](industrial-ownership-atlas/) | Search completed industrial acquisitions by year, buyer or business. |
-| [Industrial Acquisition Research](projects/industrial-acquisition-research/) | Build a sourced transaction brief and separate evidence from open questions. |
-| [Industrial Newsroom](projects/industrial-newsroom/) | Assemble a weekly issue from source links and reporting notes. |
-| [American Industrial History](projects/american-industrial-history/) | Explore primary records from American industrial history. |
-| [Family History Digitization](projects/family-history-digitization/) | Record provenance, rights and context for an archival item. |
-| [Voice–Photo Engine](projects/voice-photo-engine/) | Pair a photo with narration and capture its story in a local record. |
-| [MemeCut Studio](projects/memecut-studio/) | Caption a picture on your device and export a PNG. |
+| Project | What to try | Demo |
+| --- | --- | --- |
+| [Industrial Ownership Atlas](industrial-ownership-atlas/) | Search completed industrial acquisitions by year, buyer or business. | [Run](https://davidschweickart.github.io/schweickartequipment/industrial-ownership-atlas/) |
+| [Industrial Acquisition Research](projects/industrial-acquisition-research/) | Build a sourced transaction brief and separate evidence from open questions. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/industrial-acquisition-research/) |
+| [Industrial Newsroom](projects/industrial-newsroom/) | Assemble a weekly issue from source links and reporting notes. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/industrial-newsroom/) |
+| [American Industrial History](projects/american-industrial-history/) | Explore primary records from American industrial history. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/american-industrial-history/) |
+| [Family History Digitization](projects/family-history-digitization/) | Record provenance, rights and context for an archival item. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/family-history-digitization/) |
+| [Voice–Photo Engine](projects/voice-photo-engine/) | Pair a photo with narration and capture its story in a local record. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/voice-photo-engine/) |
+| [MemeCut Studio](projects/memecut-studio/) | Caption a picture on your device and export a PNG. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/memecut-studio/) |
 
 ### Schweickart Technologies
 
-| Project | What to try |
-| --- | --- |
-| [AI Agent Orchestration](projects/ai-agent-orchestration/) | Simulate a research workflow with dependencies, failure recovery and human approval. |
-| [Magnet World](projects/magnet-world/) | Build an original scene with magnetic shapes on a snapping board. |
+| Project | What to try | Demo |
+| --- | --- | --- |
+| [AI Agent Orchestration](projects/ai-agent-orchestration/) | Simulate a research workflow with dependencies, failure recovery and human approval. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/ai-agent-orchestration/) |
+| [Magnet World](projects/magnet-world/) | Build an original scene with magnetic shapes on a snapping board. | [Run](https://davidschweickart.github.io/schweickartequipment/projects/magnet-world/) |
 
 ## Data and scope
 
