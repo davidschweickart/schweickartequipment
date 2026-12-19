@@ -1,8 +1,8 @@
 # Industrial Economic Impact
 
-[![$10,000 illustrative cost across two sectors](preview.svg)](https://davidschweickart.github.io/schweickartequipment/projects/industrial-economic-impact/)
+[![$10,000 illustrative cost across two sectors](preview.png)](https://davidschweickart.github.io/schweickartequipment/projects/industrial-economic-impact/)
 
-**[Run the example](https://davidschweickart.github.io/schweickartequipment/projects/industrial-economic-impact/)** · [Industrial dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/) · [David Schweickart](https://davidschweickart.com)
+**[Run the example](https://davidschweickart.github.io/schweickartequipment/projects/industrial-economic-impact/)** · [Watch 18 seconds](https://davidschweickart.github.io/schweickartequipment/projects/industrial-economic-impact/walkthrough.mp4) · [Industrial dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/) · [David Schweickart](https://davidschweickart.com)
 
 ## What does a disruption cost?
 

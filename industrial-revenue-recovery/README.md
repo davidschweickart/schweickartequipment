@@ -1,8 +1,8 @@
 # Industrial Revenue Recovery
 
-[![$105 potential shortfall alongside a $20 excess](preview.svg)](https://davidschweickart.github.io/schweickartequipment/industrial-revenue-recovery/)
+[![$105 potential shortfall alongside a $20 excess](preview.png)](https://davidschweickart.github.io/schweickartequipment/industrial-revenue-recovery/)
 
-**[Run the example](https://davidschweickart.github.io/schweickartequipment/industrial-revenue-recovery/)** · [Industrial dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/) · [David Schweickart](https://davidschweickart.com)
+**[Run the example](https://davidschweickart.github.io/schweickartequipment/industrial-revenue-recovery/)** · [Watch 18 seconds](https://davidschweickart.github.io/schweickartequipment/industrial-revenue-recovery/walkthrough.mp4) · [Industrial dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/) · [David Schweickart](https://davidschweickart.com)
 
 ## Which price needs review?
 

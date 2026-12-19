@@ -1,8 +1,8 @@
 # AI Agents & Automation
 
-[![2 of 4 automated steps repeated](preview.svg)](https://davidschweickart.github.io/schweickartequipment/projects/ai-agent-orchestration/)
+[![2 of 4 automated steps repeated](preview.png)](https://davidschweickart.github.io/schweickartequipment/projects/ai-agent-orchestration/)
 
-**[Run the example](https://davidschweickart.github.io/schweickartequipment/projects/ai-agent-orchestration/)** · [Industrial dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/) · [David Schweickart](https://davidschweickart.com)
+**[Run the example](https://davidschweickart.github.io/schweickartequipment/projects/ai-agent-orchestration/)** · [Watch 18 seconds](https://davidschweickart.github.io/schweickartequipment/projects/ai-agent-orchestration/walkthrough.mp4) · [Industrial dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/) · [David Schweickart](https://davidschweickart.com)
 
 ## What should run again after review?
 

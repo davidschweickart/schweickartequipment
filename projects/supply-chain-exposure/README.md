@@ -1,8 +1,8 @@
 # Supply Chain Exposure
 
-[![80 assemblies short over ten days](preview.svg)](https://davidschweickart.github.io/schweickartequipment/projects/supply-chain-exposure/)
+[![80 assemblies short over ten days](preview.png)](https://davidschweickart.github.io/schweickartequipment/projects/supply-chain-exposure/)
 
-**[Run the example](https://davidschweickart.github.io/schweickartequipment/projects/supply-chain-exposure/)** · [Industrial dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/) · [David Schweickart](https://davidschweickart.com)
+**[Run the example](https://davidschweickart.github.io/schweickartequipment/projects/supply-chain-exposure/)** · [Watch 18 seconds](https://davidschweickart.github.io/schweickartequipment/projects/supply-chain-exposure/walkthrough.mp4) · [Industrial dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/) · [David Schweickart](https://davidschweickart.com)
 
 ## When does the line stop?
 

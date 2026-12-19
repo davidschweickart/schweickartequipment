@@ -1,8 +1,8 @@
 # American Industrial Dependency
 
-[![60% of sample spend exposed](preview.svg)](https://davidschweickart.github.io/schweickartequipment/projects/american-industrial-dependency/)
+[![60% of sample spend exposed](preview.png)](https://davidschweickart.github.io/schweickartequipment/projects/american-industrial-dependency/)
 
-**[Run the example](https://davidschweickart.github.io/schweickartequipment/projects/american-industrial-dependency/)** · [Industrial dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/) · [David Schweickart](https://davidschweickart.com)
+**[Run the example](https://davidschweickart.github.io/schweickartequipment/projects/american-industrial-dependency/)** · [Watch 18 seconds](https://davidschweickart.github.io/schweickartequipment/projects/american-industrial-dependency/walkthrough.mp4) · [Industrial dashboard](https://davidschweickart.github.io/schweickartequipment/intelligence/) · [David Schweickart](https://davidschweickart.com)
 
 ## Where is the part made?
 
